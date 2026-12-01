@@ -1,15 +1,22 @@
 ## NAND2 NMOS upsizing 2->3 fins
 Before:
-Z0 rise/fall was worst at 83.1/83.9ps
-Z1 rise/fall was worst at 77.8/67.3ps
+Z0 rise/fall was worst at 62.6/63.6ps
+Z1 rise/fall was worst at 58.1/49.9ps
 
-Headline: 83.9ps delay
+Headline: 63.6ps worst delay
 
 After:
-Z0 rise/fall is 79.3/75.4
-Z1 rise/fall is 67.7/68.1
+Z0 rise/fall is 60.3/57.7
+Z1 rise/fall is 50.3/50.7
 
+Gain: 3.3ps
 
 ## OAI221 NMOS upsizing 2->3 fins
+After:
+Z0 rise/fall is 55.7/60.1
+Z1 rise/fall is 50.7/53.5
+
+Gain: 0.2ps
+
 
 

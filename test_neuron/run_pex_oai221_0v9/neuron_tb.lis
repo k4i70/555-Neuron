@@ -1,0 +1,2543 @@
+ ****** PrimeSim HSPICE -- Y-2026.03 linux64 (Feb 26 2026 10510643) ******
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: neuron_tb.sp                                                      
+  Command line options: /srv/auto/apps/synopsys-2026/hspice/Y-2026.03/hspice/linux64/hspice -i neuron_tb.sp -o neuron_tb
+  Start time: Mon Nov 30 20:25:01 2026
+ lic:  
+ lic: FLEXlm: SDK_15.3  
+ lic: USER:   agminer              HOSTNAME: linux-2622 
+ lic: HOSTID: 7f0101               PID:      1894200 
+ lic: Using FLEXlm license file: 
+ lic: 27180@synopsys.license.cae.wisc.edu 
+ lic: Checkout 1 hspice 
+ lic: License/Maintenance for hspice will expire on 23-jan-2027/2024.09 
+ lic: 1(in_use)/50(total) FLOATING license(s) on SERVER 27180@synopsys.license.cae.wisc.edu 
+ lic:   
+1****** PrimeSim HSPICE -- Y-2026.03 linux64 (Feb 26 2026 10510643) ******
+ ******  
+ * neuron exhaustive transition testbench (generated, hspice)
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xd1_b0.                         tb_inv             1.00 
+        2 xd2_b0.                         tb_inv             1.00 
+        3 xd1_b1.                         tb_inv             1.00 
+        4 xd2_b1.                         tb_inv             1.00 
+        5 xd1_wa0.                        tb_inv             1.00 
+        6 xd2_wa0.                        tb_inv             1.00 
+        7 xd1_wa1.                        tb_inv             1.00 
+        8 xd2_wa1.                        tb_inv             1.00 
+        9 xd1_wb0.                        tb_inv             1.00 
+       10 xd2_wb0.                        tb_inv             1.00 
+       11 xd1_wb1.                        tb_inv             1.00 
+       12 xd2_wb1.                        tb_inv             1.00 
+       13 xd1_xa0.                        tb_inv             1.00 
+       14 xd2_xa0.                        tb_inv             1.00 
+       15 xd1_xa1.                        tb_inv             1.00 
+       16 xd2_xa1.                        tb_inv             1.00 
+       17 xd1_xb0.                        tb_inv             1.00 
+       18 xd2_xb0.                        tb_inv             1.00 
+       19 xd1_xb1.                        tb_inv             1.00 
+       20 xd2_xb1.                        tb_inv             1.00 
+       21 xdut.                           neuron             1.00 
+       22 xl0_z0.                         tb_inv             1.00 
+       23 xl1_z0.                         tb_inv             1.00 
+       24 xl2_z0.                         tb_inv             1.00 
+       25 xl3_z0.                         tb_inv             1.00 
+       26 xl0_z1.                         tb_inv             1.00 
+       27 xl1_z1.                         tb_inv             1.00 
+       28 xl2_z1.                         tb_inv             1.00 
+       29 xl3_z1.                         tb_inv             1.00 
+       30 xdut.x_pm_neuron%xi5/xi0/net35. pm_neuron%xi5/xi0/net35
+                                                                 1.00 
+       31 xdut.x_pm_neuron%xi5/xi1/net35. pm_neuron%xi5/xi1/net35
+                                                                 1.00 
+       32 xdut.x_pm_neuron%xi5/xi4/net35. pm_neuron%xi5/xi4/net35
+                                                                 1.00 
+       33 xdut.x_pm_neuron%xi5/xi3/net35. pm_neuron%xi5/xi3/net35
+                                                                 1.00 
+       34 xdut.x_pm_neuron%xi5/xi2/net3.  pm_neuron%xi5/xi2/net3
+                                                                 1.00 
+       35 xdut.x_pm_neuron%xi5/xi2/net17. pm_neuron%xi5/xi2/net17
+                                                                 1.00 
+       36 xdut.x_pm_neuron%xi5/xi5/net3.  pm_neuron%xi5/xi5/net3
+                                                                 1.00 
+       37 xdut.x_pm_neuron%xi5/xi5/net17. pm_neuron%xi5/xi5/net17
+                                                                 1.00 
+       38 xdut.x_pm_neuron%xi2/xi2/net3.  pm_neuron%xi2/xi2/net3
+                                                                 1.00 
+       39 xdut.x_pm_neuron%xi2/xi2/net42. pm_neuron%xi2/xi2/net42
+                                                                 1.00 
+       40 xdut.x_pm_neuron%xi2/xi2/net40. pm_neuron%xi2/xi2/net40
+                                                                 1.00 
+       41 xdut.x_pm_neuron%xi2/xi2/net43. pm_neuron%xi2/xi2/net43
+                                                                 1.00 
+       42 xdut.x_pm_neuron%xi3/xi2/net3.  pm_neuron%xi3/xi2/net3
+                                                                 1.00 
+       43 xdut.x_pm_neuron%xi3/xi2/net42. pm_neuron%xi3/xi2/net42
+                                                                 1.00 
+       44 xdut.x_pm_neuron%xi3/xi2/net40. pm_neuron%xi3/xi2/net40
+                                                                 1.00 
+       45 xdut.x_pm_neuron%xi3/xi2/net43. pm_neuron%xi3/xi2/net43
+                                                                 1.00 
+       46 xdut.x_pm_neuron%xi2/net3.      pm_neuron%xi2/net3
+                                                                 1.00 
+       47 xdut.x_pm_neuron%net19.         pm_neuron%net19    1.00 
+       48 xdut.x_pm_neuron%net21.         pm_neuron%net21    1.00 
+       49 xdut.x_pm_neuron%net6.          pm_neuron%net6     1.00 
+       50 xdut.x_pm_neuron%net20.         pm_neuron%net20    1.00 
+       51 xdut.x_pm_neuron%xi3/net3.      pm_neuron%xi3/net3
+                                                                 1.00 
+       52 xdut.x_pm_neuron%xi4/net6.      pm_neuron%xi4/net6
+                                                                 1.00 
+       53 xdut.x_pm_neuron%r2.            pm_neuron%r2       1.00 
+       54 xdut.x_pm_neuron%r1.            pm_neuron%r1       1.00 
+       55 xdut.x_pm_neuron%xi4/net9.      pm_neuron%xi4/net9
+                                                                 1.00 
+       56 xdut.x_pm_neuron%v2.            pm_neuron%v2       1.00 
+       57 xdut.x_pm_neuron%xi4/net1.      pm_neuron%xi4/net1
+                                                                 1.00 
+       58 xdut.x_pm_neuron%xa1.           pm_neuron%xa1      1.00 
+       59 xdut.x_pm_neuron%xa0.           pm_neuron%xa0      1.00 
+       60 xdut.x_pm_neuron%wa1.           pm_neuron%wa1      1.00 
+       61 xdut.x_pm_neuron%wa0.           pm_neuron%wa0      1.00 
+       62 xdut.x_pm_neuron%xi5/net13.     pm_neuron%xi5/net13
+                                                                 1.00 
+       63 xdut.x_pm_neuron%wb1.           pm_neuron%wb1      1.00 
+       64 xdut.x_pm_neuron%xb1.           pm_neuron%xb1      1.00 
+       65 xdut.x_pm_neuron%xi5/net14.     pm_neuron%xi5/net14
+                                                                 1.00 
+       66 xdut.x_pm_neuron%xb0.           pm_neuron%xb0      1.00 
+       67 xdut.x_pm_neuron%wb0.           pm_neuron%wb0      1.00 
+       68 xdut.x_pm_neuron%b1.            pm_neuron%b1       1.00 
+       69 xdut.x_pm_neuron%xi2/xi1/net27. pm_neuron%xi2/xi1/net27
+                                                                 1.00 
+       70 xdut.x_pm_neuron%xi2/xi1/net23. pm_neuron%xi2/xi1/net23
+                                                                 1.00 
+       71 xdut.x_pm_neuron%b0.            pm_neuron%b0       1.00 
+       72 xdut.x_pm_neuron%v1.            pm_neuron%v1       1.00 
+       73 xdut.x_pm_neuron%v3.            pm_neuron%v3       1.00 
+       74 xdut.x_pm_neuron%xi4/xi1/net40. pm_neuron%xi4/xi1/net40
+                                                                 1.00 
+       75 xdut.x_pm_neuron%z0.            pm_neuron%z0       1.00 
+       76 xdut.x_pm_neuron%z1.            pm_neuron%z1       1.00 
+       77 xdut.x_pm_neuron%z2.            pm_neuron%z2       1.00 
+       78 xdut.x_pm_neuron%xi2/xi1/net5.  pm_neuron%xi2/xi1/net5
+                                                                 1.00 
+       79 xdut.x_pm_neuron%xi2/xi1/net1.  pm_neuron%xi2/xi1/net1
+                                                                 1.00 
+       80 xdut.x_pm_neuron%xi3/xi1/net7.  pm_neuron%xi3/xi1/net7
+                                                                 1.00 
+       81 xdut.x_pm_neuron%xi3/xi1/net3.  pm_neuron%xi3/xi1/net3
+                                                                 1.00 
+       82 xdut.x_pm_neuron%xi3/xi3/net1.  pm_neuron%xi3/xi3/net1
+                                                                 1.00 
+       83 xdut.x_pm_neuron%xi3/xi3/net5.  pm_neuron%xi3/xi3/net5
+                                                                 1.00 
+       84 xdut.x_pm_neuron%xi4/xi1/net42. pm_neuron%xi4/xi1/net42
+                                                                 1.00 
+       85 xdut.x_pm_neuron%xi4/xi1/net9.  pm_neuron%xi4/xi1/net9
+                                                                 1.00 
+       86 xdut.x_pm_neuron%xi4/xi1/net39. pm_neuron%xi4/xi1/net39
+                                                                 1.00 
+       87 xdut.x_pm_neuron%xi4/xi0/net5.  pm_neuron%xi4/xi0/net5
+                                                                 1.00 
+ 
+  **info**: .option gmin=1e-12 is scaled to gmin=1e-15 for BSIM-CMG.
+  **info**: .option gmindc=1e-12 is scaled to gmindc=1e-15 for BSIM-CMG.
+
+ ******  
+ * neuron exhaustive transition testbench (generated, hspice)
+
+ ****** mos   model parameters tnom=  25.000 temp=  25.000 ******
+ Model file: /srv/auto/apps/asap7pdk/2022-fixed/asap7PDK_r1p7/models/hspice/7nm_TT_160803.pm
+ Model line:           99
+ Model Name: nmos_rvt 
+ BSIM-MG BULK Model(Level72)
+   VERSION =    107  
+   L = 2.1e-08 
+   D =  4e-08 
+   TFIN = 6.5e-09 
+   FPITCH = 2.7e-08 
+   NF = 1 
+   NFIN =      1 
+   NGCON = 1 
+   ASEO =      0 
+   ADEO =      0 
+   PSEO =      0 
+   PDEO =      0 
+   ASEJ =      0 
+   ADEJ =      0 
+   PSEJ =      0 
+   PDEJ =      0 
+   CGSP =      0 
+   CGDP =      0 
+   CDSP =      0 
+   NRS =      0 
+   NRD =      0 
+   LRSD = 2.1e-08 
+   XL =  1e-09 
+   DTEMP =      0 
+   DELVTRAND =      0 
+   U0MULT =      1 
+   IDS0MULT =      1 
+   DEVTYPE = 1 
+   BULKMOD = 1 
+   COREMOD = 0 
+   GEOMOD = 1 
+   RDSMOD = 0 
+   ASYMMOD = 0 
+   IGCMOD = 1 
+   IGBMOD = 0 
+   GIDLMOD = 1 
+   IIMOD = 0 
+   NQSMOD = 0 
+   SHMOD = 0 
+   RGATEMOD = 0 
+   RGEOMOD = 0 
+   CGEOMOD = 0 
+   CAPMOD = 0 
+   LINT = -2e-09 
+   LL =      0 
+   LLN =      1 
+   DLC =      0 
+   DLCACC =      0 
+   DLBIN =      0 
+   LLC =      0 
+   EOT =  1e-09 
+   TOXP = 2.1e-09 
+   EOTBOX = 1.4e-07 
+   HFIN = 3.2e-08 
+   FECH =      1 
+   DELTAW =      0 
+   FECHCV =      1 
+   DELTAWCV =      0 
+   NBODY =  1e+22 
+   NSD =  2e+26 
+   PHIG =  4.372 
+   EPSROX =    3.9 
+   EPSRSUB =   11.9 
+   EASUB =   4.05 
+   NI0SUB = 1.1e+16 
+   BG0SUB =   1.17 
+   NC0SUB = 2.86e+25 
+   NGATE =      0 
+   CIT =      0 
+   CDSC =   0.01 
+   CDSCD =   0.01 
+   CDSCDR =   0.01 
+   DVT0 =   0.05 
+   DVT1 =   0.48 
+   PHIN =   0.05 
+   ETA0 =  0.062 
+   ETA0R =  0.062 
+   DSUB =   0.35 
+   K1RSCE =      0 
+   LPE0 =      0 
+   DVTSHIFT =      0 
+   PHIBE =    0.7 
+   K0 =      0 
+   K0SI =      1 
+   K1 =      0 
+   K1SAT =      0 
+   QMFACTOR =    2.5 
+   QMTCENIV =      0 
+   QMTCENCV =      0 
+   QMTCENCVA =      0 
+   AQMTCEN =      0 
+   BQMTCEN = 1.2e-08 
+   ETAQM =   0.54 
+   QM0 =  0.001 
+   PQM =   0.66 
+   QM0ACC =  0.001 
+   PQMACC =   0.66 
+   VSAT =  7e+04 
+   AVSAT =      0 
+   BVSAT =  1e-07 
+   VSAT1 =  7e+04 
+   VSAT1R =  7e+04 
+   AVSAT1 =      0 
+   BVSAT1 =  1e-07 
+   DELTAVSAT =   0.28 
+   PSAT =      2 
+   APSAT =      0 
+   BPSAT =      1 
+   KSATIV =      2 
+   VSATCV =  7e+04 
+   AVSATCV =      0 
+   BVSATCV =  1e-07 
+   MEXP =      4 
+   AMEXP =      0 
+   BMEXP =      1 
+   PTWG =     30 
+   PTWGR =     30 
+   APTWG =      0 
+   BPTWG =  1e-07 
+   AT =  0.001 
+   TMEXP =      0 
+   PTWGT =  0.004 
+   U0 = 0.0252 
+   ETAMOB =      2 
+   UP =      0 
+   LPA =      1 
+   UA =   0.55 
+   AUA =      0 
+   BUA =  1e-07 
+   UC =      0 
+   EU =    1.2 
+   AEU =      0 
+   BEU =  1e-07 
+   UD =      0 
+   AUD =      0 
+   BUD =  5e-08 
+   UCS =      1 
+   UTE =   -0.7 
+   UTL =      0 
+   EMOBT =      0 
+   UA1 = 0.001032 
+   UC1 = 5.6e-11 
+   UD1 =      0 
+   UCSTE = -0.004775 
+   RDSWMIN =      0 
+   RDSW =    200 
+   ARDSW =      0 
+   BRDSW =  1e-07 
+   RSWMIN =      0 
+   RSW =     50 
+   ARSW =      0 
+   BRSW =  1e-07 
+   RDWMIN =      0 
+   RDW =     50 
+   ARDW =      0 
+   BRDW =  1e-07 
+   RSDR =      0 
+   RSDRR =      0 
+   RDDR =      0 
+   RDDRR =      0 
+   PRSDR =      1 
+   PRDDR =      1 
+   PRWGS =      0 
+   PRWGD =      0 
+   WR =      1 
+   PRT =      0 
+   TRSDR =      0 
+   TRDDR =      0 
+   PDIBL1 =      0 
+   PDIBL1R =      0 
+   PDIBL2 =  0.002 
+   DROUT =      1 
+   PVAG =      0 
+   PCLM =   0.05 
+   APCLM =      0 
+   BPCLM =  1e-07 
+   PCLMG =      0 
+   PCLMCV =   0.05 
+   A1 =      0 
+   A2 =      0 
+   RGEXT =      0 
+   RGFIN =  0.001 
+   RSHS =      0 
+   RSHD =      0 
+   HEPI =  1e-08 
+   TSILI =  1e-08 
+   RHOC =  1e-12 
+   RHORSD =      1 
+   CRATIO =    0.5 
+   DELTAPRSD =      0 
+   SDTERM = 0 
+   LSP = 4.4e-09 
+   EPSRSP =    3.9 
+   TGATE =  3e-08 
+   TMASK =  3e-08 
+   ASILIEND =      0 
+   ARSDEND =      0 
+   PRSDEND =      0 
+   NSDE =  2e+25 
+   RGEOA =      1 
+   RGEOB =      0 
+   RGEOC =      0 
+   RGEOD =      0 
+   RGEOE =      0 
+   CGEOA =      1 
+   CGEOB =      0 
+   CGEOC =      0 
+   CGEOD =      0 
+   CGEOE =      1 
+   AIGBINV = 0.0111 
+   BIGBINV = 0.000949 
+   CIGBINV =  0.006 
+   EIGBINV =    1.1 
+   NIGBINV =      3 
+   AIGBACC = 0.0136 
+   BIGBACC = 0.00171 
+   CIGBACC =  0.075 
+   NIGBACC =      1 
+   AIGC =  0.014 
+   BIGC =  0.005 
+   CIGC =   0.25 
+   PIGCD =      1 
+   DLCIGS =  1e-09 
+   AIGS = 0.0115 
+   BIGS = 0.00332 
+   CIGS =   0.35 
+   DLCIGD =  1e-09 
+   AIGD = 0.0115 
+   BIGD = 0.00332 
+   CIGD =   0.35 
+   TOXREF = 1.2e-09 
+   NTOX =      1 
+   POXEDGE =    1.1 
+   AGISL =  1e-12 
+   BGISL =  1e+07 
+   CGISL =    0.5 
+   EGISL =   0.35 
+   PGISL =      1 
+   AGIDL =  1e-12 
+   BGIDL =  1e+07 
+   CGIDL =    0.5 
+   EGIDL =   0.35 
+   PGIDL =      1 
+   ALPHA0 =      0 
+   ALPHA1 =      0 
+   BETA0 =      0 
+   BETAII0 =      0 
+   BETAII1 =      0 
+   BETAII2 =    0.1 
+   ESATII =  1e+07 
+   LII =  5e-10 
+   SII0 =    0.5 
+   SII1 =    0.1 
+   SII2 =      0 
+   SIID =      0 
+   EOTACC =  1e-10 
+   DELVFBACC =      0 
+   CFS =      0 
+   CFD =      0 
+   COVS =      0 
+   COVD =      0 
+   CGSO = 1.6e-10 
+   CGDO = 1.6e-10 
+   CGSL =      0 
+   CGDL =      0 
+   CKAPPAS =    0.6 
+   CKAPPAD =    0.6 
+   CGBO =      0 
+   CGBN =      0 
+   CGBL =      0 
+   CKAPPAB =    0.6 
+   CSDESW =      0 
+   CJS = 0.0005 
+   CJD = 0.0005 
+   CJSWS =  5e-10 
+   CJSWD =  5e-10 
+   CJSWGS =      0 
+   CJSWGD =      0 
+   PBS =      1 
+   PBD =      1 
+   PBSWS =      1 
+   PBSWD =      1 
+   PBSWGS =      1 
+   PBSWGD =      1 
+   MJS =    0.5 
+   MJD =    0.5 
+   MJSWS =   0.33 
+   MJSWD =   0.33 
+   MJSWGS =   0.33 
+   MJSWGD =   0.33 
+   SJS =      0 
+   SJD =      0 
+   SJSWS =      0 
+   SJSWD =      0 
+   SJSWGS =      0 
+   SJSWGD =      0 
+   MJS2 =  0.125 
+   MJD2 =  0.125 
+   MJSWS2 =  0.083 
+   MJSWD2 =  0.083 
+   MJSWGS2 =  0.083 
+   MJSWGD2 =  0.083 
+   JSS = 0.0001 
+   JSD = 0.0001 
+   JSWS =      0 
+   JSWD =      0 
+   JSWGS =      0 
+   JSWGD =      0 
+   NJS =      1 
+   NJD =      1 
+   IJTHSFWD =    0.1 
+   IJTHDFWD =    0.1 
+   IJTHSREV =    0.1 
+   IJTHDREV =    0.1 
+   BVS =     10 
+   BVD =     10 
+   XJBVS =      1 
+   XJBVD =      1 
+   JTSS =      0 
+   JTSD =      0 
+   JTSSWS =      0 
+   JTSSWD =      0 
+   JTSSWGS =      0 
+   JTSSWGD =      0 
+   JTWEFF =      0 
+   NJTS =     20 
+   NJTSD =     20 
+   NJTSSW =     20 
+   NJTSSWD =     20 
+   NJTSSWG =     20 
+   NJTSSWGD =     20 
+   VTSS =     10 
+   VTSD =     10 
+   VTSSWS =     10 
+   VTSSWD =     10 
+   VTSSWGS =     10 
+   VTSSWGD =     10 
+   LINTIGEN =      0 
+   NTGEN =      1 
+   AIGEN =      0 
+   BIGEN =      0 
+   XRCRG1 =     12 
+   XRCRG2 =      1 
+   NSEG = 5 
+   EF =      1 
+   EM = 4.1e+07 
+   NOIA = 6.25e+39 
+   NOIB = 3.125e+24 
+   NOIC = 8.75e+07 
+   NTNOI =      1 
+   TNOM =     25 
+   TBGASUB = 0.000473 
+   TBGBSUB =    636 
+   KT1 =      0 
+   KT1L =      0 
+   TSS =      0 
+   IIT =   -0.5 
+   TII =      0 
+   TGIDL = -0.007 
+   IGT =    2.5 
+   TCJ =      0 
+   TCJSW =      0 
+   TCJSWG =      0 
+   TPB =      0 
+   TPBSW =      0 
+   TPBSWG =      0 
+   XTIS =      3 
+   XTID =      3 
+   XTSS =   0.02 
+   XTSD =   0.02 
+   XTSSWS =   0.02 
+   XTSSWD =   0.02 
+   XTSSWGS =   0.02 
+   XTSSWGD =   0.02 
+   TNJTS =      0 
+   TNJTSD =      0 
+   TNJTSSW =      0 
+   TNJTSSWD =      0 
+   TNJTSSWG =      0 
+   TNJTSSWGD =      0 
+   RTH0 =  0.225 
+   CTH0 = 1.243e-06 
+   WTH0 = 2.6e-07 
+   LNBODY =      0 
+   NNBODY =      0 
+   PNBODY =      0 
+   LPHIG =      0 
+   NPHIG =      0 
+   PPHIG =      0 
+   LNGATE =      0 
+   NNGATE =      0 
+   PNGATE =      0 
+   LCIT =      0 
+   NCIT =      0 
+   PCIT =      0 
+   LCDSC =      0 
+   NCDSC =      0 
+   PCDSC =      0 
+   LCDSCD =  5e-05 
+   NCDSCD =      0 
+   PCDSCD =      0 
+   LCDSCDR =  5e-05 
+   NCDSCDR =      0 
+   PCDSCDR =      0 
+   LDVT0 =      0 
+   NDVT0 =      0 
+   PDVT0 =      0 
+   LDVT1 =      0 
+   NDVT1 =      0 
+   PDVT1 =      0 
+   LPHIN =      0 
+   NPHIN =      0 
+   PPHIN =      0 
+   LETA0 =      0 
+   NETA0 =      0 
+   PETA0 =      0 
+   LETA0R =      0 
+   NETA0R =      0 
+   PETA0R =      0 
+   LDSUB =      0 
+   NDSUB =      0 
+   PDSUB =      0 
+   LK1RSCE =      0 
+   NK1RSCE =      0 
+   PK1RSCE =      0 
+   LLPE0 =      0 
+   NLPE0 =      0 
+   PLPE0 =      0 
+   LDVTSHIFT =      0 
+   NDVTSHIFT =      0 
+   PDVTSHIFT =      0 
+   LPHIBE =      0 
+   NPHIBE =      0 
+   PPHIBE =      0 
+   LK0 =      0 
+   NK0 =      0 
+   PK0 =      0 
+   LK0SI =      0 
+   NK0SI =      0 
+   PK0SI =      0 
+   LK1 =      0 
+   NK1 =      0 
+   PK1 =      0 
+   LK1SAT =      0 
+   NK1SAT =      0 
+   PK1SAT =      0 
+   LDVTB =      0 
+   NDVTB =      0 
+   PDVTB =      0 
+   LLPEB =      0 
+   NLPEB =      0 
+   PLPEB =      0 
+   LQMFACTOR =      0 
+   NQMFACTOR =      0 
+   PQMFACTOR =      0 
+   LQMTCENIV =      0 
+   NQMTCENIV =      0 
+   PQMTCENIV =      0 
+   LQMTCENCV =      0 
+   NQMTCENCV =      0 
+   PQMTCENCV =      0 
+   LQMTCENCVA =      0 
+   NQMTCENCVA =      0 
+   PQMTCENCVA =      0 
+   LVSAT =      0 
+   NVSAT =      0 
+   PVSAT =      0 
+   LVSAT1 =      0 
+   NVSAT1 =      0 
+   PVSAT1 =      0 
+   LVSAT1R =      0 
+   NVSAT1R =      0 
+   PVSAT1R =      0 
+   LPSAT =      0 
+   NPSAT =      0 
+   PPSAT =      0 
+   LDELTAVSAT =      0 
+   NDELTAVSAT =      0 
+   PDELTAVSAT =      0 
+   LKSATIV =      0 
+   NKSATIV =      0 
+   PKSATIV =      0 
+   LVSATCV =      0 
+   NVSATCV =      0 
+   PVSATCV =      0 
+   LMEXP =      0 
+   NMEXP =      0 
+   PMEXP =      0 
+   LPTWG =      0 
+   NPTWG =      0 
+   PPTWG =      0 
+   LPTWGR =      0 
+   NPTWGR =      0 
+   PPTWGR =      0 
+   LU0 =      0 
+   NU0 =      0 
+   PU0 =      0 
+   LETAMOB =      0 
+   NETAMOB =      0 
+   PETAMOB =      0 
+   LUP =      0 
+   NUP =      0 
+   PUP =      0 
+   LUA =      0 
+   NUA =      0 
+   PUA =      0 
+   LUC =      0 
+   NUC =      0 
+   PUC =      0 
+   LEU =      0 
+   NEU =      0 
+   PEU =      0 
+   LUD =      0 
+   NUD =      0 
+   PUD =      0 
+   LUCS =      0 
+   NUCS =      0 
+   PUCS =      0 
+   LPCLM =      0 
+   NPCLM =      0 
+   PPCLM =      0 
+   LPCLMG =      0 
+   NPCLMG =      0 
+   PPCLMG =      0 
+   LPCLMCV =      0 
+   NPCLMCV =      0 
+   PPCLMCV =      0 
+   LA1 =      0 
+   NA1 =      0 
+   PA1 =      0 
+   LA2 =      0 
+   NA2 =      0 
+   PA2 =      0 
+   LRDSW =    0.2 
+   NRDSW =      0 
+   PRDSW =      0 
+   LRSW =      0 
+   NRSW =      0 
+   PRSW =      0 
+   LRDW =      0 
+   NRDW =      0 
+   PRDW =      0 
+   LPRWGS =      0 
+   NPRWGS =      0 
+   PPRWGS =      0 
+   LPRWGD =      0 
+   NPRWGD =      0 
+   PPRWGD =      0 
+   LWR =      0 
+   NWR =      0 
+   PWR =      0 
+   LPDIBL1 =      0 
+   NPDIBL1 =      0 
+   PPDIBL1 =      0 
+   LPDIBL1R =      0 
+   NPDIBL1R =      0 
+   PPDIBL1R =      0 
+   LPDIBL2 =      0 
+   NPDIBL2 =      0 
+   PPDIBL2 =      0 
+   LDROUT =      0 
+   NDROUT =      0 
+   PDROUT =      0 
+   LPVAG =      0 
+   NPVAG =      0 
+   PPVAG =      0 
+   LAIGBINV =      0 
+   NAIGBINV =      0 
+   PAIGBINV =      0 
+   LBIGBINV =      0 
+   NBIGBINV =      0 
+   PBIGBINV =      0 
+   LCIGBINV =      0 
+   NCIGBINV =      0 
+   PCIGBINV =      0 
+   LEIGBINV =      0 
+   NEIGBINV =      0 
+   PEIGBINV =      0 
+   LNIGBINV =      0 
+   NNIGBINV =      0 
+   PNIGBINV =      0 
+   LAIGBACC =      0 
+   NAIGBACC =      0 
+   PAIGBACC =      0 
+   LBIGBACC =      0 
+   NBIGBACC =      0 
+   PBIGBACC =      0 
+   LCIGBACC =      0 
+   NCIGBACC =      0 
+   PCIGBACC =      0 
+   LNIGBACC =      0 
+   NNIGBACC =      0 
+   PNIGBACC =      0 
+   LAIGC =      0 
+   NAIGC =      0 
+   PAIGC =      0 
+   LBIGC =      0 
+   NBIGC =      0 
+   PBIGC =      0 
+   LCIGC =      0 
+   NCIGC =      0 
+   PCIGC =      0 
+   LPIGCD =      0 
+   NPIGCD =      0 
+   PPIGCD =      0 
+   LAIGS =      0 
+   NAIGS =      0 
+   PAIGS =      0 
+   LBIGS =      0 
+   NBIGS =      0 
+   PBIGS =      0 
+   LCIGS =      0 
+   NCIGS =      0 
+   PCIGS =      0 
+   LAIGD =      0 
+   NAIGD =      0 
+   PAIGD =      0 
+   LBIGD =      0 
+   NBIGD =      0 
+   PBIGD =      0 
+   LCIGD =      0 
+   NCIGD =      0 
+   PCIGD =      0 
+   LNTOX =      0 
+   NNTOX =      0 
+   PNTOX =      0 
+   LPOXEDGE =      0 
+   NPOXEDGE =      0 
+   PPOXEDGE =      0 
+   LAGISL =      0 
+   NAGISL =      0 
+   PAGISL =      0 
+   LBGISL =      0 
+   NBGISL =      0 
+   PBGISL =      0 
+   LCGISL =      0 
+   NCGISL =      0 
+   PCGISL =      0 
+   LEGISL =      0 
+   NEGISL =      0 
+   PEGISL =      0 
+   LPGISL =      0 
+   NPGISL =      0 
+   PPGISL =      0 
+   LAGIDL =      0 
+   NAGIDL =      0 
+   PAGIDL =      0 
+   LBGIDL =      0 
+   NBGIDL =      0 
+   PBGIDL =      0 
+   LCGIDL =      0 
+   NCGIDL =      0 
+   PCGIDL =      0 
+   LEGIDL =      0 
+   NEGIDL =      0 
+   PEGIDL =      0 
+   LPGIDL =      0 
+   NPGIDL =      0 
+   PPGIDL =      0 
+   LALPHA0 =      0 
+   NALPHA0 =      0 
+   PALPHA0 =      0 
+   LALPHA1 =      0 
+   NALPHA1 =      0 
+   PALPHA1 =      0 
+   LBETA0 =      0 
+   NBETA0 =      0 
+   PBETA0 =      0 
+   LBETAII0 =      0 
+   NBETAII0 =      0 
+   PBETAII0 =      0 
+   LBETAII1 =      0 
+   NBETAII1 =      0 
+   PBETAII1 =      0 
+   LBETAII2 =      0 
+   NBETAII2 =      0 
+   PBETAII2 =      0 
+   LESATII =      0 
+   NESATII =      0 
+   PESATII =      0 
+   LLII =      0 
+   NLII =      0 
+   PLII =      0 
+   LSII0 =      0 
+   NSII0 =      0 
+   PSII0 =      0 
+   LSII1 =      0 
+   NSII1 =      0 
+   PSII1 =      0 
+   LSII2 =      0 
+   NSII2 =      0 
+   PSII2 =      0 
+   LSIID =      0 
+   NSIID =      0 
+   PSIID =      0 
+   LCFS =      0 
+   NCFS =      0 
+   PCFS =      0 
+   LCFD =      0 
+   NCFD =      0 
+   PCFD =      0 
+   LCOVS =      0 
+   NCOVS =      0 
+   PCOVS =      0 
+   LCOVD =      0 
+   NCOVD =      0 
+   PCOVD =      0 
+   LCGSL =      0 
+   NCGSL =      0 
+   PCGSL =      0 
+   LCGDL =      0 
+   NCGDL =      0 
+   PCGDL =      0 
+   LCKAPPAS =      0 
+   NCKAPPAS =      0 
+   PCKAPPAS =      0 
+   LCKAPPAD =      0 
+   NCKAPPAD =      0 
+   PCKAPPAD =      0 
+   LCGBL =      0 
+   NCGBL =      0 
+   PCGBL =      0 
+   LCKAPPAB =      0 
+   NCKAPPAB =      0 
+   PCKAPPAB =      0 
+   LNTGEN =      0 
+   NNTGEN =      0 
+   PNTGEN =      0 
+   LAIGEN =      0 
+   NAIGEN =      0 
+   PAIGEN =      0 
+   LBIGEN =      0 
+   NBIGEN =      0 
+   PBIGEN =      0 
+   LXRCRG1 =      0 
+   NXRCRG1 =      0 
+   PXRCRG1 =      0 
+   LXRCRG2 =      0 
+   NXRCRG2 =      0 
+   PXRCRG2 =      0 
+   LINTNOI =      0 
+   LUTE =      0 
+   NUTE =      0 
+   PUTE =      0 
+   LUTL =      0 
+   NUTL =      0 
+   PUTL =      0 
+   LEMOBT =      0 
+   NEMOBT =      0 
+   PEMOBT =      0 
+   LUA1 =      0 
+   NUA1 =      0 
+   PUA1 =      0 
+   LUC1 =      0 
+   NUC1 =      0 
+   PUC1 =      0 
+   LUD1 =      0 
+   NUD1 =      0 
+   PUD1 =      0 
+   LUCSTE =      0 
+   NUCSTE =      0 
+   PUCSTE =      0 
+   LPTWGT =      0 
+   NPTWGT =      0 
+   PPTWGT =      0 
+   LAT =      0 
+   NAT =      0 
+   PAT =      0 
+   LSTTHETASAT =      0 
+   NSTTHETASAT =      0 
+   PSTTHETASAT =      0 
+   LPRT =      0 
+   NPRT =      0 
+   PPRT =      0 
+   LKT1 =      0 
+   NKT1 =      0 
+   PKT1 =      0 
+   LTSS =      0 
+   NTSS =      0 
+   PTSS =      0 
+   LIIT =      0 
+   NIIT =      0 
+   PIIT =      0 
+   LTII =      0 
+   NTII =      0 
+   PTII =      0 
+   LTGIDL =      0 
+   NTGIDL =      0 
+   PTGIDL =      0 
+   LIGT =      0 
+   NIGT =      0 
+   PIGT =      0 
+   Imin =  1e-15 
+   K01 =      0 
+   K0SI1 =      0 
+   K1SI =      1 
+   K1SI1 =      0 
+   K11 =      0 
+   K1SAT1 =      0 
+   DELTAVSATCV =   0.28 
+   PSATCV =      2 
+   APSATCV =      0 
+   BPSATCV =      1 
+   A11 =      0 
+   A21 =      0 
+   AIGBINV1 =      0 
+   AIGBACC1 =      0 
+   AIGC1 =      0 
+   AIGS1 =      0 
+   AIGD1 =      0 
+   TOXG = 1.8e-09 
+   ALPHA01 =      0 
+   ALPHA11 =      0 
+   ALPHAII0 =      0 
+   ALPHAII01 =      0 
+   ALPHAII1 =      0 
+   ALPHAII11 =      0 
+   LK01 =      0 
+   NK01 =      0 
+   PK01 =      0 
+   LK0SI1 =      0 
+   NK0SI1 =      0 
+   PK0SI1 =      0 
+   LK1SI =      0 
+   NK1SI =      0 
+   PK1SI =      0 
+   LK1SI1 =      0 
+   NK1SI1 =      0 
+   PK1SI1 =      0 
+   LK11 =      0 
+   NK11 =      0 
+   PK11 =      0 
+   LK1SAT1 =      0 
+   NK1SAT1 =      0 
+   PK1SAT1 =      0 
+   LPSATCV =      0 
+   NPSATCV =      0 
+   PPSATCV =      0 
+   LDELTAVSATCV =      0 
+   NDELTAVSATCV =      0 
+   PDELTAVSATCV =      0 
+   LA11 =      0 
+   NA11 =      0 
+   PA11 =      0 
+   LA21 =      0 
+   NA21 =      0 
+   PA21 =      0 
+   LAIGBINV1 =      0 
+   NAIGBINV1 =      0 
+   PAIGBINV1 =      0 
+   LAIGBACC1 =      0 
+   NAIGBACC1 =      0 
+   PAIGBACC1 =      0 
+   LAIGC1 =      0 
+   NAIGC1 =      0 
+   PAIGC1 =      0 
+   LAIGS1 =      0 
+   NAIGS1 =      0 
+   PAIGS1 =      0 
+   LAIGD1 =      0 
+   NAIGD1 =      0 
+   PAIGD1 =      0 
+   LALPHAII0 =      0 
+   NALPHAII0 =      0 
+   PALPHAII0 =      0 
+   LALPHAII1 =      0 
+   NALPHAII1 =      0 
+   PALPHAII1 =      0 
+   CGEO1SW = 0 
+   NBODYN1 =      0 
+   NBODYN2 =  1e+05 
+   PHIGL =      0 
+   PHIGN1 =      0 
+   PHIGN2 =  1e+05 
+   CDSCN1 =      0 
+   CDSCN2 =  1e+05 
+   CDSCDN1 =      0 
+   CDSCDN2 =  1e+05 
+   CDSCDRN1 =      0 
+   CDSCDRN2 =  1e+05 
+   DVT1SS =   0.48 
+   ETA0N1 =      0 
+   ETA0N2 =  1e+05 
+   TETA0 =      0 
+   TETA0R =      0 
+   DVTP0 =      0 
+   DVTP1 =      0 
+   VSATN1 =      0 
+   VSATN2 =  1e+05 
+   VSAT1N1 =      0 
+   VSAT1N2 =  1e+05 
+   VSAT1RN1 =      0 
+   VSAT1RN2 =  1e+05 
+   MEXPR =      4 
+   AMEXPR =      0 
+   BMEXPR =      1 
+   TMEXPR =      0 
+   U0N1 =      0 
+   U0N2 =  1e+05 
+   CHARGEWF =      0 
+   LDVT1SS =      0 
+   NDVT1SS =      0 
+   PDVT1SS =      0 
+   LMEXPR =      0 
+   NMEXPR =      0 
+   PMEXPR =      0 
+ Model file: /srv/auto/apps/asap7pdk/2022-fixed/asap7PDK_r1p7/models/hspice/7nm_TT_160803.pm
+ Model line:          355
+ Model Name: pmos_rvt 
+ BSIM-MG BULK Model(Level72)
+   VERSION =    107  
+   L = 2.1e-08 
+   D =  4e-08 
+   TFIN = 6.5e-09 
+   FPITCH = 2.7e-08 
+   NF = 1 
+   NFIN =      1 
+   NGCON = 1 
+   ASEO =      0 
+   ADEO =      0 
+   PSEO =      0 
+   PDEO =      0 
+   ASEJ =      0 
+   ADEJ =      0 
+   PSEJ =      0 
+   PDEJ =      0 
+   CGSP =      0 
+   CGDP =      0 
+   CDSP =      0 
+   NRS =      0 
+   NRD =      0 
+   LRSD = 2.1e-08 
+   XL =  1e-09 
+   DTEMP =      0 
+   DELVTRAND =      0 
+   U0MULT =      1 
+   IDS0MULT =      1 
+   DEVTYPE = 0 
+   BULKMOD = 1 
+   COREMOD = 0 
+   GEOMOD = 1 
+   RDSMOD = 0 
+   ASYMMOD = 0 
+   IGCMOD = 1 
+   IGBMOD = 0 
+   GIDLMOD = 1 
+   IIMOD = 0 
+   NQSMOD = 0 
+   SHMOD = 0 
+   RGATEMOD = 0 
+   RGEOMOD = 0 
+   CGEOMOD = 0 
+   CAPMOD = 0 
+   LINT = -2.5e-09 
+   LL =      0 
+   LLN =      1 
+   DLC =      0 
+   DLCACC =      0 
+   DLBIN =      0 
+   LLC =      0 
+   EOT =  1e-09 
+   TOXP = 2.1e-09 
+   EOTBOX = 1.4e-07 
+   HFIN = 3.2e-08 
+   FECH =      1 
+   DELTAW =      0 
+   FECHCV =      1 
+   DELTAWCV =      0 
+   NBODY =  1e+22 
+   NSD =  2e+26 
+   PHIG =  4.811 
+   EPSROX =    3.9 
+   EPSRSUB =   11.9 
+   EASUB =   4.05 
+   NI0SUB = 1.1e+16 
+   BG0SUB =   1.17 
+   NC0SUB = 2.86e+25 
+   NGATE =      0 
+   CIT =      0 
+   CDSC = 0.003469 
+   CDSCD = 0.001486 
+   CDSCDR = 0.001486 
+   DVT0 =   0.05 
+   DVT1 =    0.4 
+   PHIN =   0.05 
+   ETA0 =   0.09 
+   ETA0R =   0.09 
+   DSUB =   0.24 
+   K1RSCE =      0 
+   LPE0 =      0 
+   DVTSHIFT =      0 
+   PHIBE =    0.7 
+   K0 =      0 
+   K0SI =      1 
+   K1 =      0 
+   K1SAT =      0 
+   QMFACTOR =      0 
+   QMTCENIV =      0 
+   QMTCENCV =      0 
+   QMTCENCVA =      0 
+   AQMTCEN =      0 
+   BQMTCEN = 1.2e-08 
+   ETAQM =   0.54 
+   QM0 = 2.183e-12 
+   PQM =   0.66 
+   QM0ACC =  0.001 
+   PQMACC =   0.66 
+   VSAT =  6e+04 
+   AVSAT =      0 
+   BVSAT =  1e-07 
+   VSAT1 =  6e+04 
+   VSAT1R =  6e+04 
+   AVSAT1 =      0 
+   BVSAT1 =  1e-07 
+   DELTAVSAT =   0.22 
+   PSAT =      2 
+   APSAT =      0 
+   BPSAT =      1 
+   KSATIV =  1.592 
+   VSATCV =  6e+04 
+   AVSATCV =      0 
+   BVSATCV =  1e-07 
+   MEXP =  2.491 
+   AMEXP =      0 
+   BMEXP =      1 
+   PTWG =     25 
+   PTWGR =     25 
+   APTWG =      0 
+   BPTWG =  1e-07 
+   AT =  0.001 
+   TMEXP =      0 
+   PTWGT =  0.004 
+   U0 = 0.0209 
+   ETAMOB =      4 
+   UP =      0 
+   LPA =      1 
+   UA =  1.133 
+   AUA =      0 
+   BUA =  1e-07 
+   UC =      0 
+   EU =   0.05 
+   AEU =      0 
+   BEU =  1e-07 
+   UD = 0.0105 
+   AUD =      0 
+   BUD =  5e-08 
+   UCS = 0.2672 
+   UTE =   -1.2 
+   UTL =      0 
+   EMOBT =      0 
+   UA1 = 0.001032 
+   UC1 = 5.6e-11 
+   UD1 =      0 
+   UCSTE = -0.004775 
+   RDSWMIN =      0 
+   RDSW =    200 
+   ARDSW =      0 
+   BRDSW =  1e-07 
+   RSWMIN =      0 
+   RSW =     50 
+   ARSW =      0 
+   BRSW =  1e-07 
+   RDWMIN =      0 
+   RDW =     50 
+   ARDW =      0 
+   BRDW =  1e-07 
+   RSDR =      0 
+   RSDRR =      0 
+   RDDR =      0 
+   RDDRR =      0 
+   PRSDR =      1 
+   PRDDR =      1 
+   PRWGS =      0 
+   PRWGD =      0 
+   WR =      1 
+   PRT =      0 
+   TRSDR =      0 
+   TRDDR =      0 
+   PDIBL1 =    800 
+   PDIBL1R =    800 
+   PDIBL2 = 0.005704 
+   DROUT =   4.97 
+   PVAG =    200 
+   PCLM =   0.01 
+   APCLM =      0 
+   BPCLM =  1e-07 
+   PCLMG =      1 
+   PCLMCV =   0.01 
+   A1 =      0 
+   A2 =      0 
+   RGEXT =      0 
+   RGFIN =  0.001 
+   RSHS =      0 
+   RSHD =      0 
+   HEPI =  1e-08 
+   TSILI =  1e-08 
+   RHOC =  1e-12 
+   RHORSD =      1 
+   CRATIO =    0.5 
+   DELTAPRSD =      0 
+   SDTERM = 0 
+   LSP = 4.4e-09 
+   EPSRSP =    3.9 
+   TGATE =  3e-08 
+   TMASK =  3e-08 
+   ASILIEND =      0 
+   ARSDEND =      0 
+   PRSDEND =      0 
+   NSDE =  2e+25 
+   RGEOA =      1 
+   RGEOB =      0 
+   RGEOC =      0 
+   RGEOD =      0 
+   RGEOE =      0 
+   CGEOA =      1 
+   CGEOB =      0 
+   CGEOC =      0 
+   CGEOD =      0 
+   CGEOE =      1 
+   AIGBINV = 0.0111 
+   BIGBINV = 0.000949 
+   CIGBINV =  0.006 
+   EIGBINV =    1.1 
+   NIGBINV =      3 
+   AIGBACC = 0.0136 
+   BIGBACC = 0.00171 
+   CIGBACC =  0.075 
+   NIGBACC =      1 
+   AIGC =  0.007 
+   BIGC = 0.0015 
+   CIGC =      1 
+   PIGCD =      1 
+   DLCIGS =  5e-09 
+   AIGS =  0.006 
+   BIGS = 0.001944 
+   CIGS =      1 
+   DLCIGD =  5e-09 
+   AIGD =  0.006 
+   BIGD = 0.001944 
+   CIGD =      1 
+   TOXREF = 1.2e-09 
+   NTOX =      1 
+   POXEDGE =  1.152 
+   AGISL =  2e-12 
+   BGISL = 1.5e+08 
+   CGISL =    0.5 
+   EGISL =  1.142 
+   PGISL =      1 
+   AGIDL =  2e-12 
+   BGIDL = 1.5e+08 
+   CGIDL =    0.5 
+   EGIDL =  1.142 
+   PGIDL =      1 
+   ALPHA0 =      0 
+   ALPHA1 =      0 
+   BETA0 =      0 
+   BETAII0 =      0 
+   BETAII1 =      0 
+   BETAII2 =    0.1 
+   ESATII =  1e+07 
+   LII =  5e-10 
+   SII0 =    0.5 
+   SII1 =    0.1 
+   SII2 =      0 
+   SIID =      0 
+   EOTACC =  3e-10 
+   DELVFBACC =      0 
+   CFS =      0 
+   CFD =      0 
+   COVS =      0 
+   COVD =      0 
+   CGSO = 1.6e-10 
+   CGDO = 1.6e-10 
+   CGSL =      0 
+   CGDL =      0 
+   CKAPPAS =    0.6 
+   CKAPPAD =    0.6 
+   CGBO =      0 
+   CGBN =      0 
+   CGBL =      0 
+   CKAPPAB =    0.6 
+   CSDESW =      0 
+   CJS = 0.0005 
+   CJD = 0.0005 
+   CJSWS =  5e-10 
+   CJSWD =  5e-10 
+   CJSWGS =      0 
+   CJSWGD =      0 
+   PBS =      1 
+   PBD =      1 
+   PBSWS =      1 
+   PBSWD =      1 
+   PBSWGS =      1 
+   PBSWGD =      1 
+   MJS =    0.5 
+   MJD =    0.5 
+   MJSWS =   0.33 
+   MJSWD =   0.33 
+   MJSWGS =   0.33 
+   MJSWGD =   0.33 
+   SJS =      0 
+   SJD =      0 
+   SJSWS =      0 
+   SJSWD =      0 
+   SJSWGS =      0 
+   SJSWGD =      0 
+   MJS2 =  0.125 
+   MJD2 =  0.125 
+   MJSWS2 =  0.083 
+   MJSWD2 =  0.083 
+   MJSWGS2 =  0.083 
+   MJSWGD2 =  0.083 
+   JSS = 0.0001 
+   JSD = 0.0001 
+   JSWS =      0 
+   JSWD =      0 
+   JSWGS =      0 
+   JSWGD =      0 
+   NJS =      1 
+   NJD =      1 
+   IJTHSFWD =    0.1 
+   IJTHDFWD =    0.1 
+   IJTHSREV =    0.1 
+   IJTHDREV =    0.1 
+   BVS =     10 
+   BVD =     10 
+   XJBVS =      1 
+   XJBVD =      1 
+   JTSS =      0 
+   JTSD =      0 
+   JTSSWS =      0 
+   JTSSWD =      0 
+   JTSSWGS =      0 
+   JTSSWGD =      0 
+   JTWEFF =      0 
+   NJTS =     20 
+   NJTSD =     20 
+   NJTSSW =     20 
+   NJTSSWD =     20 
+   NJTSSWG =     20 
+   NJTSSWGD =     20 
+   VTSS =     10 
+   VTSD =     10 
+   VTSSWS =     10 
+   VTSSWD =     10 
+   VTSSWGS =     10 
+   VTSSWGD =     10 
+   LINTIGEN =      0 
+   NTGEN =      1 
+   AIGEN =      0 
+   BIGEN =      0 
+   XRCRG1 =     12 
+   XRCRG2 =      1 
+   NSEG = 5 
+   EF =      1 
+   EM = 4.1e+07 
+   NOIA = 6.25e+39 
+   NOIB = 3.125e+24 
+   NOIC = 8.75e+07 
+   NTNOI =      1 
+   TNOM =     25 
+   TBGASUB = 0.000473 
+   TBGBSUB =    636 
+   KT1 =      0 
+   KT1L =      0 
+   TSS =      0 
+   IIT =   -0.5 
+   TII =      0 
+   TGIDL = -0.007 
+   IGT =    2.5 
+   TCJ =      0 
+   TCJSW =      0 
+   TCJSWG =      0 
+   TPB =      0 
+   TPBSW =      0 
+   TPBSWG =      0 
+   XTIS =      3 
+   XTID =      3 
+   XTSS =   0.02 
+   XTSD =   0.02 
+   XTSSWS =   0.02 
+   XTSSWD =   0.02 
+   XTSSWGS =   0.02 
+   XTSSWGD =   0.02 
+   TNJTS =      0 
+   TNJTSD =      0 
+   TNJTSSW =      0 
+   TNJTSSWD =      0 
+   TNJTSSWG =      0 
+   TNJTSSWGD =      0 
+   RTH0 =   0.15 
+   CTH0 = 1.243e-06 
+   WTH0 = 2.6e-07 
+   LNBODY =      0 
+   NNBODY =      0 
+   PNBODY =      0 
+   LPHIG =      0 
+   NPHIG =      0 
+   PPHIG =      0 
+   LNGATE =      0 
+   NNGATE =      0 
+   PNGATE =      0 
+   LCIT =      0 
+   NCIT =      0 
+   PCIT =      0 
+   LCDSC =      0 
+   NCDSC =      0 
+   PCDSC =      0 
+   LCDSCD =      0 
+   NCDSCD =      0 
+   PCDSCD =      0 
+   LCDSCDR =      0 
+   NCDSCDR =      0 
+   PCDSCDR =      0 
+   LDVT0 =      0 
+   NDVT0 =      0 
+   PDVT0 =      0 
+   LDVT1 =      0 
+   NDVT1 =      0 
+   PDVT1 =      0 
+   LPHIN =      0 
+   NPHIN =      0 
+   PPHIN =      0 
+   LETA0 =      0 
+   NETA0 =      0 
+   PETA0 =      0 
+   LETA0R =      0 
+   NETA0R =      0 
+   PETA0R =      0 
+   LDSUB =      0 
+   NDSUB =      0 
+   PDSUB =      0 
+   LK1RSCE =      0 
+   NK1RSCE =      0 
+   PK1RSCE =      0 
+   LLPE0 =      0 
+   NLPE0 =      0 
+   PLPE0 =      0 
+   LDVTSHIFT =      0 
+   NDVTSHIFT =      0 
+   PDVTSHIFT =      0 
+   LPHIBE =      0 
+   NPHIBE =      0 
+   PPHIBE =      0 
+   LK0 =      0 
+   NK0 =      0 
+   PK0 =      0 
+   LK0SI =      0 
+   NK0SI =      0 
+   PK0SI =      0 
+   LK1 =      0 
+   NK1 =      0 
+   PK1 =      0 
+   LK1SAT =      0 
+   NK1SAT =      0 
+   PK1SAT =      0 
+   LDVTB =      0 
+   NDVTB =      0 
+   PDVTB =      0 
+   LLPEB =      0 
+   NLPEB =      0 
+   PLPEB =      0 
+   LQMFACTOR =      0 
+   NQMFACTOR =      0 
+   PQMFACTOR =      0 
+   LQMTCENIV =      0 
+   NQMTCENIV =      0 
+   PQMTCENIV =      0 
+   LQMTCENCV =      0 
+   NQMTCENCV =      0 
+   PQMTCENCV =      0 
+   LQMTCENCVA =      0 
+   NQMTCENCVA =      0 
+   PQMTCENCVA =      0 
+   LVSAT =   1441 
+   NVSAT =      0 
+   PVSAT =      0 
+   LVSAT1 =   1441 
+   NVSAT1 =      0 
+   PVSAT1 =      0 
+   LVSAT1R =   1441 
+   NVSAT1R =      0 
+   PVSAT1R =      0 
+   LPSAT =      0 
+   NPSAT =      0 
+   PPSAT =      0 
+   LDELTAVSAT =      0 
+   NDELTAVSAT =      0 
+   PDELTAVSAT =      0 
+   LKSATIV =      0 
+   NKSATIV =      0 
+   PKSATIV =      0 
+   LVSATCV =      0 
+   NVSATCV =      0 
+   PVSATCV =      0 
+   LMEXP =      0 
+   NMEXP =      0 
+   PMEXP =      0 
+   LPTWG =      0 
+   NPTWG =      0 
+   PPTWG =      0 
+   LPTWGR =      0 
+   NPTWGR =      0 
+   PPTWGR =      0 
+   LU0 =      0 
+   NU0 =      0 
+   PU0 =      0 
+   LETAMOB =      0 
+   NETAMOB =      0 
+   PETAMOB =      0 
+   LUP =      0 
+   NUP =      0 
+   PUP =      0 
+   LUA =      0 
+   NUA =      0 
+   PUA =      0 
+   LUC =      0 
+   NUC =      0 
+   PUC =      0 
+   LEU =      0 
+   NEU =      0 
+   PEU =      0 
+   LUD =      0 
+   NUD =      0 
+   PUD =      0 
+   LUCS =      0 
+   NUCS =      0 
+   PUCS =      0 
+   LPCLM =      0 
+   NPCLM =      0 
+   PPCLM =      0 
+   LPCLMG =      0 
+   NPCLMG =      0 
+   PPCLMG =      0 
+   LPCLMCV =      0 
+   NPCLMCV =      0 
+   PPCLMCV =      0 
+   LA1 =      0 
+   NA1 =      0 
+   PA1 =      0 
+   LA2 =      0 
+   NA2 =      0 
+   PA2 =      0 
+   LRDSW =    1.3 
+   NRDSW =      0 
+   PRDSW =      0 
+   LRSW =      0 
+   NRSW =      0 
+   PRSW =      0 
+   LRDW =      0 
+   NRDW =      0 
+   PRDW =      0 
+   LPRWGS =      0 
+   NPRWGS =      0 
+   PPRWGS =      0 
+   LPRWGD =      0 
+   NPRWGD =      0 
+   PPRWGD =      0 
+   LWR =      0 
+   NWR =      0 
+   PWR =      0 
+   LPDIBL1 =      0 
+   NPDIBL1 =      0 
+   PPDIBL1 =      0 
+   LPDIBL1R =      0 
+   NPDIBL1R =      0 
+   PPDIBL1R =      0 
+   LPDIBL2 =      0 
+   NPDIBL2 =      0 
+   PPDIBL2 =      0 
+   LDROUT =      0 
+   NDROUT =      0 
+   PDROUT =      0 
+   LPVAG =      0 
+   NPVAG =      0 
+   PPVAG =      0 
+   LAIGBINV =      0 
+   NAIGBINV =      0 
+   PAIGBINV =      0 
+   LBIGBINV =      0 
+   NBIGBINV =      0 
+   PBIGBINV =      0 
+   LCIGBINV =      0 
+   NCIGBINV =      0 
+   PCIGBINV =      0 
+   LEIGBINV =      0 
+   NEIGBINV =      0 
+   PEIGBINV =      0 
+   LNIGBINV =      0 
+   NNIGBINV =      0 
+   PNIGBINV =      0 
+   LAIGBACC =      0 
+   NAIGBACC =      0 
+   PAIGBACC =      0 
+   LBIGBACC =      0 
+   NBIGBACC =      0 
+   PBIGBACC =      0 
+   LCIGBACC =      0 
+   NCIGBACC =      0 
+   PCIGBACC =      0 
+   LNIGBACC =      0 
+   NNIGBACC =      0 
+   PNIGBACC =      0 
+   LAIGC =      0 
+   NAIGC =      0 
+   PAIGC =      0 
+   LBIGC =      0 
+   NBIGC =      0 
+   PBIGC =      0 
+   LCIGC =      0 
+   NCIGC =      0 
+   PCIGC =      0 
+   LPIGCD =      0 
+   NPIGCD =      0 
+   PPIGCD =      0 
+   LAIGS =      0 
+   NAIGS =      0 
+   PAIGS =      0 
+   LBIGS =      0 
+   NBIGS =      0 
+   PBIGS =      0 
+   LCIGS =      0 
+   NCIGS =      0 
+   PCIGS =      0 
+   LAIGD =      0 
+   NAIGD =      0 
+   PAIGD =      0 
+   LBIGD =      0 
+   NBIGD =      0 
+   PBIGD =      0 
+   LCIGD =      0 
+   NCIGD =      0 
+   PCIGD =      0 
+   LNTOX =      0 
+   NNTOX =      0 
+   PNTOX =      0 
+   LPOXEDGE =      0 
+   NPOXEDGE =      0 
+   PPOXEDGE =      0 
+   LAGISL =      0 
+   NAGISL =      0 
+   PAGISL =      0 
+   LBGISL =      0 
+   NBGISL =      0 
+   PBGISL =      0 
+   LCGISL =      0 
+   NCGISL =      0 
+   PCGISL =      0 
+   LEGISL =      0 
+   NEGISL =      0 
+   PEGISL =      0 
+   LPGISL =      0 
+   NPGISL =      0 
+   PPGISL =      0 
+   LAGIDL =      0 
+   NAGIDL =      0 
+   PAGIDL =      0 
+   LBGIDL =      0 
+   NBGIDL =      0 
+   PBGIDL =      0 
+   LCGIDL =      0 
+   NCGIDL =      0 
+   PCGIDL =      0 
+   LEGIDL =      0 
+   NEGIDL =      0 
+   PEGIDL =      0 
+   LPGIDL =      0 
+   NPGIDL =      0 
+   PPGIDL =      0 
+   LALPHA0 =      0 
+   NALPHA0 =      0 
+   PALPHA0 =      0 
+   LALPHA1 =      0 
+   NALPHA1 =      0 
+   PALPHA1 =      0 
+   LBETA0 =      0 
+   NBETA0 =      0 
+   PBETA0 =      0 
+   LBETAII0 =      0 
+   NBETAII0 =      0 
+   PBETAII0 =      0 
+   LBETAII1 =      0 
+   NBETAII1 =      0 
+   PBETAII1 =      0 
+   LBETAII2 =      0 
+   NBETAII2 =      0 
+   PBETAII2 =      0 
+   LESATII =      0 
+   NESATII =      0 
+   PESATII =      0 
+   LLII =      0 
+   NLII =      0 
+   PLII =      0 
+   LSII0 =      0 
+   NSII0 =      0 
+   PSII0 =      0 
+   LSII1 =      0 
+   NSII1 =      0 
+   PSII1 =      0 
+   LSII2 =      0 
+   NSII2 =      0 
+   PSII2 =      0 
+   LSIID =      0 
+   NSIID =      0 
+   PSIID =      0 
+   LCFS =      0 
+   NCFS =      0 
+   PCFS =      0 
+   LCFD =      0 
+   NCFD =      0 
+   PCFD =      0 
+   LCOVS =      0 
+   NCOVS =      0 
+   PCOVS =      0 
+   LCOVD =      0 
+   NCOVD =      0 
+   PCOVD =      0 
+   LCGSL =      0 
+   NCGSL =      0 
+   PCGSL =      0 
+   LCGDL =      0 
+   NCGDL =      0 
+   PCGDL =      0 
+   LCKAPPAS =      0 
+   NCKAPPAS =      0 
+   PCKAPPAS =      0 
+   LCKAPPAD =      0 
+   NCKAPPAD =      0 
+   PCKAPPAD =      0 
+   LCGBL =      0 
+   NCGBL =      0 
+   PCGBL =      0 
+   LCKAPPAB =      0 
+   NCKAPPAB =      0 
+   PCKAPPAB =      0 
+   LNTGEN =      0 
+   NNTGEN =      0 
+   PNTGEN =      0 
+   LAIGEN =      0 
+   NAIGEN =      0 
+   PAIGEN =      0 
+   LBIGEN =      0 
+   NBIGEN =      0 
+   PBIGEN =      0 
+   LXRCRG1 =      0 
+   NXRCRG1 =      0 
+   PXRCRG1 =      0 
+   LXRCRG2 =      0 
+   NXRCRG2 =      0 
+   PXRCRG2 =      0 
+   LINTNOI =      0 
+   LUTE =      0 
+   NUTE =      0 
+   PUTE =      0 
+   LUTL =      0 
+   NUTL =      0 
+   PUTL =      0 
+   LEMOBT =      0 
+   NEMOBT =      0 
+   PEMOBT =      0 
+   LUA1 =      0 
+   NUA1 =      0 
+   PUA1 =      0 
+   LUC1 =      0 
+   NUC1 =      0 
+   PUC1 =      0 
+   LUD1 =      0 
+   NUD1 =      0 
+   PUD1 =      0 
+   LUCSTE =      0 
+   NUCSTE =      0 
+   PUCSTE =      0 
+   LPTWGT =      0 
+   NPTWGT =      0 
+   PPTWGT =      0 
+   LAT =      0 
+   NAT =      0 
+   PAT =      0 
+   LSTTHETASAT =      0 
+   NSTTHETASAT =      0 
+   PSTTHETASAT =      0 
+   LPRT =      0 
+   NPRT =      0 
+   PPRT =      0 
+   LKT1 =      0 
+   NKT1 =      0 
+   PKT1 =      0 
+   LTSS =      0 
+   NTSS =      0 
+   PTSS =      0 
+   LIIT =      0 
+   NIIT =      0 
+   PIIT =      0 
+   LTII =      0 
+   NTII =      0 
+   PTII =      0 
+   LTGIDL =      0 
+   NTGIDL =      0 
+   PTGIDL =      0 
+   LIGT =      0 
+   NIGT =      0 
+   PIGT =      0 
+   Imin =  1e-15 
+   K01 =      0 
+   K0SI1 =      0 
+   K1SI =      1 
+   K1SI1 =      0 
+   K11 =      0 
+   K1SAT1 =      0 
+   DELTAVSATCV =   0.22 
+   PSATCV =      2 
+   APSATCV =      0 
+   BPSATCV =      1 
+   A11 =      0 
+   A21 =      0 
+   AIGBINV1 =      0 
+   AIGBACC1 =      0 
+   AIGC1 =      0 
+   AIGS1 =      0 
+   AIGD1 =      0 
+   TOXG = 1.9e-09 
+   ALPHA01 =      0 
+   ALPHA11 =      0 
+   ALPHAII0 =      0 
+   ALPHAII01 =      0 
+   ALPHAII1 =      0 
+   ALPHAII11 =      0 
+   LK01 =      0 
+   NK01 =      0 
+   PK01 =      0 
+   LK0SI1 =      0 
+   NK0SI1 =      0 
+   PK0SI1 =      0 
+   LK1SI =      0 
+   NK1SI =      0 
+   PK1SI =      0 
+   LK1SI1 =      0 
+   NK1SI1 =      0 
+   PK1SI1 =      0 
+   LK11 =      0 
+   NK11 =      0 
+   PK11 =      0 
+   LK1SAT1 =      0 
+   NK1SAT1 =      0 
+   PK1SAT1 =      0 
+   LPSATCV =      0 
+   NPSATCV =      0 
+   PPSATCV =      0 
+   LDELTAVSATCV =      0 
+   NDELTAVSATCV =      0 
+   PDELTAVSATCV =      0 
+   LA11 =      0 
+   NA11 =      0 
+   PA11 =      0 
+   LA21 =      0 
+   NA21 =      0 
+   PA21 =      0 
+   LAIGBINV1 =      0 
+   NAIGBINV1 =      0 
+   PAIGBINV1 =      0 
+   LAIGBACC1 =      0 
+   NAIGBACC1 =      0 
+   PAIGBACC1 =      0 
+   LAIGC1 =      0 
+   NAIGC1 =      0 
+   PAIGC1 =      0 
+   LAIGS1 =      0 
+   NAIGS1 =      0 
+   PAIGS1 =      0 
+   LAIGD1 =      0 
+   NAIGD1 =      0 
+   PAIGD1 =      0 
+   LALPHAII0 =      0 
+   NALPHAII0 =      0 
+   PALPHAII0 =      0 
+   LALPHAII1 =      0 
+   NALPHAII1 =      0 
+   PALPHAII1 =      0 
+   CGEO1SW = 0 
+   NBODYN1 =      0 
+   NBODYN2 =  1e+05 
+   PHIGL =      0 
+   PHIGN1 =      0 
+   PHIGN2 =  1e+05 
+   CDSCN1 =      0 
+   CDSCN2 =  1e+05 
+   CDSCDN1 =      0 
+   CDSCDN2 =  1e+05 
+   CDSCDRN1 =      0 
+   CDSCDRN2 =  1e+05 
+   DVT1SS =    0.4 
+   ETA0N1 =      0 
+   ETA0N2 =  1e+05 
+   TETA0 =      0 
+   TETA0R =      0 
+   DVTP0 =      0 
+   DVTP1 =      0 
+   VSATN1 =      0 
+   VSATN2 =  1e+05 
+   VSAT1N1 =      0 
+   VSAT1N2 =  1e+05 
+   VSAT1RN1 =      0 
+   VSAT1RN2 =  1e+05 
+   MEXPR =  2.491 
+   AMEXPR =      0 
+   BMEXPR =      1 
+   TMEXPR =      0 
+   U0N1 =      0 
+   U0N2 =  1e+05 
+   CHARGEWF =      0 
+   LDVT1SS =      0 
+   NDVT1SS =      0 
+   PDVT1SS =      0 
+   LMEXPR =      0 
+   NMEXPR =      0 
+   PMEXPR =      0 
+  **info** (neuron_tb.sp:17) DC voltage reset to initial transient source value in source 0:v_b0. new dc=0.0000D+00
+  **warning** (/userspace/agminer/ece555/pex_cli/NEURON/NEURON.pex.netlist:2139) Both nodes of element xdut.x_pm_neuron%xa0.r16 are connected together; Line ignored.
+             
+ Summary of Linear Res Distribution Info
+ ---------------------------------------
+ |Range          |Total     |Percent(%)|
+ |---------------+----------+----------|
+ |1e-02  ~  1e-01|3         |0.2486    |
+ |1e-01  ~  1e+00|225       |18.6413   |
+ |1e+00  ~  1e+03|979       |81.1102   |
+ ---------------------------------------
+              
+             
+ Summary of Linear Cap Distribution Info
+ ---------------------------------------
+ |Range          |Total     |Percent(%)|
+ |---------------+----------+----------|
+ |1e-19  ~  1e-18|755       |43.4407   |
+ |1e-18  ~  1e-17|729       |41.9448   |
+ |1e-17  ~  1e-16|253       |14.5570   |
+ |1e-16  ~  1e-15|1         |0.0575    |
+ ---------------------------------------
+              
+             
+ Summary of Detailed RC Type Statistics
+ -------------------------
+ |Element Type|Number    |
+ |------------+----------|
+ |Constant Res|1207      |
+ |            |          |
+ |Constant Cap|1738      |
+ -------------------------
+              
+  
+      
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2.0000    
+  Opening plot unit= 15
+ file=neuron_tb.pa0
+
+  dc   first L1 norm       =  9.181e-14
+  dc   first RF max norm   =  1.994e-05
+  dc   max L1 norm         =  9.181e-14
+  dc   max RF max norm     =  1.994e-05
+  Number of refinement used in TRAN= 0
+ 
+
+  ******  BTF Information  ******
+  Total number of diagonal blocks                    =        3
+  Number of non-trivil diagonal block                =        2
+  N of largest non-trivil diagonal block             =     1275
+  Solver of largest non-trivil diagonal block        = HSP_RIGHT
+  Threads count of largest non-trivil diagonal block =        1
+  Threads count for DC using single thread
+  The block using different solver between DC and TRAN
+  Solver for DC is                                 = HSP_RIGHT
+  Number of fill-ins for this solver               = 2982
+  Solver for TRAN is                               = HSP_RIGHT
+  Number of fill-ins for this solver               = 2982
+  Threads count of tran solver                     = 1
+  Test info of hss = wall_time 3.24965e-04, cpu_time 0.00000e+00, ticks 8.653220e+05, NFLOPs= 30995
+  Test info of hspright = wall_time 2.69413e-05, cpu_time 0.00000e+00, ticks 6.643200e+04, NFLOPs= 17971
+  Test info of hspmt = wall_time 4.61578e-05, cpu_time 0.00000e+00, ticks 1.189166e+05, NFLOPs= 4473
+ ******  
+ * neuron exhaustive transition testbench (generated, hspice)
+
+ ****** operating point information tnom=  25.000 temp=  25.000 ******
+ ****** operating point status is voltage   simulation time is   0.000e+00
+     node    =voltage       node    =voltage       node    =voltage
+
+ + 0:b0      = 1.569e-07  0:b1      = 1.569e-07  0:lo0_z0  = 9.000e-01
+ + 0:lo0_z1  = 9.000e-01  0:lo1_z0  = 9.000e-01  0:lo1_z1  = 9.000e-01
+ + 0:lo2_z0  = 9.000e-01  0:lo2_z1  = 9.000e-01  0:lo3_z0  = 9.000e-01
+ + 0:lo3_z1  = 9.000e-01  0:mid_b0  = 9.000e-01  0:mid_b1  = 9.000e-01
+ + 0:mid_wa0 = 9.000e-01  0:mid_wa1 = 9.000e-01  0:mid_wb0 = 9.000e-01
+ + 0:mid_wb1 = 9.000e-01  0:mid_xa0 = 9.000e-01  0:mid_xa1 = 9.000e-01
+ + 0:mid_xb0 = 9.000e-01  0:mid_xb1 = 9.000e-01  0:src_b0  = 0.000e+00
+ + 0:src_b1  = 0.000e+00  0:src_wa0 = 0.000e+00  0:src_wa1 = 0.000e+00
+ + 0:src_wb0 = 0.000e+00  0:src_wb1 = 0.000e+00  0:src_xa0 = 0.000e+00
+ + 0:src_xa1 = 0.000e+00  0:src_xb0 = 0.000e+00  0:src_xb1 = 0.000e+00
+ + 0:vdd     = 9.000e-01  0:vss     = 0.000e+00  0:wa0     = 1.569e-07
+ + 0:wa1     = 1.581e-07  0:wb0     = 1.569e-07  0:wb1     = 1.581e-07
+ + 0:xa0     = 1.555e-07  0:xa1     = 1.566e-07  0:xb0     = 1.555e-07
+ + 0:xb1     = 1.566e-07  0:z0      = 9.242e-07  0:z1      = 2.459e-07
+ + 0:z2      = 5.887e-09 21:n_xi2/ne= 9.000e-01 21:n_xi2/xi= 8.640e-01
+ +21:n_net19_= 9.000e-01 21:n_r1_xi2= 3.772e-07 21:n_net21_= 9.000e-01
+ +21:n_xi2/xi= 8.640e-01 21:n_r1_xi2= 3.772e-07 21:n_net6_x= 9.000e-01
+ +21:n_xi2/xi= 8.640e-01 21:n_xi2/xi= 8.640e-01 21:n_net20_= 9.000e-01
+ +21:n_v1_xi3= 2.100e-06 21:n_xi3/ne= 9.000e-01 21:n_v1_xi3= 2.100e-06
+ +21:n_net19_= 9.000e-01 21:n_v1_xi3= 2.094e-06 21:n_net20_= 9.000e-01
+ +21:n_xi3/xi= 8.857e-01 21:n_xi3/ne= 9.000e-01 21:n_xi3/xi= 8.500e-01
+ +21:n_net19_= 9.000e-01 21:n_xi3/xi= 8.857e-01 21:n_v3_xi3= 1.861e-08
+ +21:n_net20_= 9.000e-01 21:n_xi3/xi= 8.500e-01 21:n_xi4/xi= 3.588e-02
+ +21:n_xi4/ne= 9.000e-01 21:n_z0_xi4= 9.365e-07 21:n_r2_xi4= 1.460e-07
+ +21:n_xi4/xi= 3.588e-02 21:n_z0_xi4= 9.365e-07 21:n_r1_xi4= 3.701e-07
+ +21:n_xi4/xi= 3.588e-02 21:n_xi4/xi= 3.588e-02 21:n_xi4/ne= 9.000e-01
+ +21:n_xi4/xi= 9.000e-01 21:n_xi4/xi= 9.000e-01 21:n_r1_xi4= 3.701e-07
+ +21:n_xi4/xi= 9.000e-01 21:n_v2_xi4= 1.498e-07 21:n_z1_xi4= 2.521e-07
+ +21:n_xi4/ne= 9.000e-01 21:n_xi4/xi= 9.000e-01 21:n_xi2/xi= 1.449e-07
+ +21:n_xi2/ne= 9.000e-01 21:n_xi2/xi= 1.481e-07 21:n_xi2/ne= 9.000e-01
+ +21:n_xi2/xi= 2.373e-07 21:n_net19_= 9.000e-01 21:n_xi2/xi= 1.481e-07
+ +21:n_xi2/xi= 2.373e-07 21:n_net19_= 9.000e-01 21:n_xi2/xi= 1.536e-07
+ +21:n_xi2/xi= 2.443e-07 21:n_net21_= 9.000e-01 21:n_xi2/xi= 1.536e-07
+ +21:n_r1_xi2= 3.632e-07 21:n_net6_x= 9.000e-01 21:n_xi2/xi= 2.443e-07
+ +21:n_r1_xi2= 3.632e-07 21:n_net20_= 9.000e-01 21:n_xi2/xi= 2.480e-07
+ +21:n_xi3/xi= 7.035e-07 21:n_xi3/ne= 9.000e-01 21:n_xi3/xi= 1.395e-06
+ +21:n_net19_= 9.000e-01 21:n_xi3/xi= 7.036e-07 21:n_v1_xi3= 2.075e-06
+ +21:n_net20_= 9.000e-01 21:n_xi3/xi= 1.396e-06 21:n_v3_xi3= 1.728e-08
+ +21:n_xi3/ne= 9.000e-01 21:n_v3_xi3= 1.728e-08 21:n_net19_= 9.000e-01
+ +21:n_v3_xi3= 1.759e-08 21:n_net20_= 9.000e-01 21:n_xi4/xi= 4.539e-07
+ +21:n_xi4/ne= 9.000e-01 21:n_xi4/xi= 4.619e-07 21:n_r2_xi4= 1.460e-07
+ +21:n_z0_xi4= 9.121e-07 21:n_r1_xi4= 3.701e-07 21:n_xi4/xi= 4.619e-07
+ +21:n_z0_xi4= 9.120e-07 21:n_xi4/ne= 9.000e-01 21:n_xi4/xi= 4.699e-07
+ +21:n_z1_xi4= 2.409e-07 21:n_r1_xi4= 3.701e-07 21:n_z0_xi4= 9.199e-07
+ +21:n_v2_xi4= 1.498e-07 21:n_xi4/xi= 4.699e-07 21:n_z1_xi4= 2.408e-07
+ +21:n_xi4/ne= 9.000e-01 21:n_xi5/ne= 9.000e-01 21:n_xa1_xi= 1.567e-07
+ +21:n_xi5/ne= 9.000e-01 21:n_wa1_xi= 1.581e-07 21:n_xi5/xi= 3.167e-02
+ +21:n_xa1_xi= 1.566e-07 21:n_xi5/ne= 9.000e-01 21:n_wa1_xi= 1.581e-07
+ +21:n_xi5/xi= 3.167e-02 21:n_net20_= 9.000e-01 21:n_xa0_xi= 1.555e-07
+ +21:n_net20_= 9.000e-01 21:n_wa0_xi= 1.569e-07 21:n_xi5/xi= 3.167e-02
+ +21:n_xa0_xi= 1.555e-07 21:n_net20_= 9.000e-01 21:n_wa0_xi= 1.570e-07
+ +21:n_xi5/xi= 3.167e-02 21:n_net19_= 9.000e-01 21:n_xb0_xi= 1.555e-07
+ +21:n_net19_= 9.000e-01 21:n_wb0_xi= 1.569e-07 21:n_xi5/xi= 3.167e-02
+ +21:n_xb0_xi= 1.555e-07 21:n_net19_= 9.000e-01 21:n_wb0_xi= 1.570e-07
+ +21:n_xi5/xi= 3.167e-02 21:n_xi5/ne= 9.000e-01 21:n_xb1_xi= 1.567e-07
+ +21:n_xi5/ne= 9.000e-01 21:n_wb1_xi= 1.583e-07 21:n_xi5/xi= 3.167e-02
+ +21:n_xb1_xi= 1.567e-07 21:n_xi5/ne= 9.000e-01 21:n_wb1_xi= 1.583e-07
+ +21:n_xi5/xi= 3.167e-02 21:n_xi5/xi= 9.000e-01 21:n_wa1_xi= 1.582e-07
+ +21:n_net6_x= 9.000e-01 21:n_xa1_xi= 1.567e-07 21:n_xi5/xi= 9.000e-01
+ +21:n_net6_x= 9.000e-01 21:n_xi5/ne= 9.000e-01 21:n_xi5/xi= 8.469e-01
+ +21:n_wa1_xi= 1.582e-07 21:n_xi5/xi= 8.469e-01 21:n_xa1_xi= 1.568e-07
+ +21:n_net6_x= 9.000e-01 21:n_xi5/ne= 9.000e-01 21:n_xi5/xi= 8.469e-01
+ +21:n_xi5/xi= 9.000e-01 21:n_wb1_xi= 1.581e-07 21:n_net21_= 9.000e-01
+ +21:n_xb1_xi= 1.567e-07 21:n_xi5/xi= 9.000e-01 21:n_net21_= 9.000e-01
+ +21:n_xi5/ne= 9.000e-01 21:n_xi5/xi= 8.469e-01 21:n_wb1_xi= 1.581e-07
+ +21:n_xi5/xi= 8.469e-01 21:n_xb1_xi= 1.567e-07 21:n_net21_= 9.000e-01
+ +21:n_xi5/ne= 9.000e-01 21:n_xi5/xi= 8.469e-01 21:n_xi2/ne= 9.000e-01
+ +21:n_b1_xi2= 1.570e-07 21:n_xi2/ne= 9.000e-01 21:n_b1_xi2= 1.570e-07
+ +21:n_xi3/ne= 9.000e-01 21:n_b0_xi3= 1.570e-07 21:n_xi3/ne= 9.000e-01
+ +21:n_b0_xi3= 1.570e-07 21:n_xi4/ne= 9.000e-01 21:n_v3_xi4= 1.815e-08
+ +21:n_xi4/ne= 9.000e-01 21:n_v3_xi4= 1.817e-08 21:n_xi4/ne= 9.000e-01
+ +21:n_v1_xi4= 2.087e-06 21:n_xi4/ne= 9.000e-01 21:n_v1_xi4= 2.087e-06
+ +21:n_xi4/ne= 9.000e-01 21:n_v2_xi4= 1.499e-07 21:n_xi4/ne= 9.000e-01
+ +21:n_v2_xi4= 1.499e-07 21:n_xi2/xi= 8.762e-01 21:n_xi2/ne= 9.000e-01
+ +21:n_xi2/xi= 8.640e-01 21:n_xi2/ne= 9.000e-01 21:n_r2_xi2= 1.519e-07
+ +21:n_net6_x= 9.000e-01 21:n_xi2/xi= 8.640e-01 21:n_r2_xi2= 1.519e-07
+ +21:n_net21_= 9.000e-01 21:n_xi2/xi= 8.762e-01 21:n_xi2/xi= 8.762e-01
+ +21:n_net6_x= 9.000e-01 21:n_xi2/xi= 5.232e-08 21:n_xi2/ne= 9.000e-01
+ +21:n_xi2/xi= 7.720e-08 21:n_xi2/ne= 9.000e-01 21:n_r2_xi2= 1.426e-07
+ +21:n_net6_x= 9.000e-01 21:n_xi2/xi= 7.721e-08 21:n_r2_xi2= 1.426e-07
+ +21:n_net21_= 9.000e-01 21:n_xi2/xi= 5.399e-08 21:n_xi2/xi= 5.398e-08
+ +21:n_net6_x= 9.000e-01 21:n_xi3/xi= 8.762e-01 21:n_xi3/ne= 9.000e-01
+ +21:n_xi3/xi= 8.640e-01 21:n_xi3/ne= 9.000e-01 21:n_v2_xi3= 1.547e-07
+ +21:n_net20_= 9.000e-01 21:n_xi3/xi= 8.640e-01 21:n_v2_xi3= 1.547e-07
+ +21:n_net19_= 9.000e-01 21:n_xi3/xi= 8.762e-01 21:n_xi3/xi= 8.762e-01
+ +21:n_net20_= 9.000e-01 21:n_xi3/xi= 5.327e-08 21:n_xi3/ne= 9.000e-01
+ +21:n_xi3/xi= 7.865e-08 21:n_xi3/ne= 9.000e-01 21:n_v2_xi3= 1.455e-07
+ +21:n_net20_= 9.000e-01 21:n_xi3/xi= 7.867e-08 21:n_v2_xi3= 1.455e-07
+ +21:n_net19_= 9.000e-01 21:n_xi3/xi= 5.498e-08 21:n_xi3/xi= 5.496e-08
+ +21:n_net20_= 9.000e-01 21:n_xi5/xi= 3.167e-02 21:n_xi5/xi= 3.167e-02
+ +21:n_xi5/xi= 3.167e-02 21:n_xi5/xi= 3.167e-02 21:n_xi5/xi= 8.469e-01
+ +21:n_xi5/xi= 8.469e-01 21:n_xi5/xi= 8.469e-01 21:n_xi5/xi= 9.000e-01
+ +21:n_xi5/xi= 8.469e-01 21:n_xi5/xi= 8.469e-01 21:n_xi5/xi= 8.469e-01
+ +21:n_xi5/xi= 9.000e-01 21:n_xi2/xi= 5.233e-08 21:n_xi2/xi= 5.398e-08
+ +21:n_xi2/xi= 5.362e-08 21:n_xi2/xi= 8.762e-01 21:n_xi2/xi= 8.762e-01
+ +21:n_xi2/xi= 8.762e-01 21:n_xi2/xi= 7.720e-08 21:n_xi2/xi= 8.640e-01
+ +21:n_xi3/xi= 5.327e-08 21:n_xi3/xi= 5.496e-08 21:n_xi3/xi= 5.460e-08
+ +21:n_xi3/xi= 8.762e-01 21:n_xi3/xi= 8.762e-01 21:n_xi3/xi= 8.762e-01
+ +21:n_xi3/xi= 7.866e-08 21:n_xi3/xi= 8.640e-01 21:n_xi2/ne= 9.000e-01
+ +21:n_xi2/ne= 9.000e-01 21:n_xi2/ne= 9.000e-01 21:n_xi2/ne= 9.000e-01
+ +21:n_xi2/ne= 9.000e-01 21:n_xi2/ne= 9.000e-01 21:n_xi2/ne= 9.000e-01
+ +21:n_xi2/ne= 9.000e-01 21:n_xi2/ne= 9.000e-01 21:n_xi2/ne= 9.000e-01
+ +21:n_xi2/ne= 9.000e-01 21:n_xi2/ne= 9.000e-01 21:n_xi2/ne= 9.000e-01
+ +21:n_xi2/ne= 9.000e-01 21:n_xi2/ne= 9.000e-01 21:n_xi2/ne= 9.000e-01
+ +21:n_xi2/ne= 9.000e-01 21:n_xi2/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01
+ +21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01
+ +21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01
+ +21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01
+ +21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01
+ +21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01
+ +21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01
+ +21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01 21:n_xi3/ne= 9.000e-01
+ +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
+ +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
+ +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
+ +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
+ +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
+ +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
+ +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
+ +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
+ +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
+ +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
+ +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
+ +21:n_xi5/ne= 9.000e-01 21:n_xi5/ne= 9.000e-01 21:n_xi5/ne= 9.000e-01
+ +21:n_xi5/ne= 9.000e-01 21:n_xi5/ne= 9.000e-01 21:n_xi5/ne= 9.000e-01
+ +21:n_xi5/ne= 9.000e-01 21:n_xi5/ne= 9.000e-01 21:n_xi5/ne= 9.000e-01
+ +21:n_xi5/ne= 9.000e-01 21:n_xi5/ne= 9.000e-01 21:n_xi5/ne= 9.000e-01
+ +21:n_xi5/ne= 9.000e-01 21:n_xi5/ne= 9.000e-01 21:n_xi5/ne= 9.000e-01
+ +21:n_xi2/xi= 1.449e-07 21:n_xi2/xi= 1.481e-07 21:n_xi2/xi= 1.536e-07
+ +21:n_xi2/xi= 1.514e-07 21:n_xi2/xi= 2.480e-07 21:n_xi2/xi= 2.391e-07
+ +21:n_xi2/xi= 2.439e-07 21:n_xi2/xi= 2.452e-07 21:n_xi2/xi= 2.466e-07
+ +21:n_xi4/xi= 4.539e-07 21:n_xi4/xi= 4.619e-07 21:n_xi4/xi= 4.699e-07
+ +21:n_xi4/xi= 4.664e-07 21:n_xi2/xi= 8.640e-01 21:n_xi2/xi= 8.640e-01
+ +21:n_xi3/xi= 7.036e-07 21:n_xi3/xi= 1.395e-06 21:n_xi3/xi= 8.857e-01
+ +21:n_xi3/xi= 8.500e-01 21:n_xi4/xi= 3.588e-02 21:n_xi4/xi= 3.588e-02
+ +21:n_xi4/xi= 9.000e-01 21:n_xi4/xi= 9.000e-01 21:n_r1_xi2= 3.826e-07
+ +21:n_b0_c_2= 1.569e-07 21:n_b0_c_2= 1.569e-07 21:n_b0_c_2= 1.569e-07
+ +21:n_b1_c_2= 1.569e-07 21:n_b1_c_2= 1.569e-07 21:n_b1_c_2= 1.569e-07
+ +21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01
+ +21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01
+ +21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01
+ +21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01
+ +21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01
+ +21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01
+ +21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01
+ +21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01
+ +21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01
+ +21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01 21:n_net19_= 9.000e-01
+ +21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01
+ +21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01
+ +21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01
+ +21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01
+ +21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01
+ +21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01
+ +21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01
+ +21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01
+ +21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01 21:n_net20_= 9.000e-01
+ +21:n_net21_= 9.000e-01 21:n_net21_= 9.000e-01 21:n_net21_= 9.000e-01
+ +21:n_net21_= 9.000e-01 21:n_net21_= 9.000e-01 21:n_net21_= 9.000e-01
+ +21:n_net21_= 9.000e-01 21:n_net21_= 9.000e-01 21:n_net21_= 9.000e-01
+ +21:n_net21_= 9.000e-01 21:n_net21_= 9.000e-01 21:n_net21_= 9.000e-01
+ +21:n_net21_= 9.000e-01 21:n_net21_= 9.000e-01 21:n_net21_= 9.000e-01
+ +21:n_net21_= 9.000e-01 21:n_net21_= 9.000e-01 21:n_net6_c= 9.000e-01
+ +21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01
+ +21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01
+ +21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01
+ +21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01
+ +21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01
+ +21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01
+ +21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01 21:n_net6_c= 9.000e-01
+ +21:n_net6_c= 9.000e-01 21:n_r1_c_1= 3.825e-07 21:n_r1_c_1= 3.724e-07
+ +21:n_r1_c_1= 3.680e-07 21:n_r1_c_1= 3.700e-07 21:n_r1_c_1= 3.700e-07
+ +21:n_r1_c_1= 3.700e-07 21:n_r1_c_1= 3.700e-07 21:n_r1_c_1= 3.772e-07
+ +21:n_r1_c_1= 3.694e-07 21:n_r1_c_1= 3.711e-07 21:n_r1_c_1= 3.632e-07
+ +21:n_r1_c_1= 3.700e-07 21:n_r1_c_1= 3.701e-07 21:n_r1_c_1= 3.701e-07
+ +21:n_r1_c_1= 3.701e-07 21:n_r1_c_1= 3.701e-07 21:n_r1_c_1= 3.701e-07
+ +21:n_r1_c_1= 3.701e-07 21:n_r1_c_1= 3.701e-07 21:n_r1_c_1= 3.701e-07
+ +21:n_r1_c_1= 3.701e-07 21:n_r1_c_1= 3.701e-07 21:n_r1_c_1= 3.701e-07
+ +21:n_r2_c_1= 1.460e-07 21:n_r2_c_1= 1.426e-07 21:n_r2_c_1= 1.508e-07
+ +21:n_r2_c_1= 1.483e-07 21:n_r2_c_1= 1.458e-07 21:n_r2_c_1= 1.480e-07
+ +21:n_r2_c_1= 1.460e-07 21:n_r2_c_1= 1.460e-07 21:n_r2_c_1= 1.460e-07
+ +21:n_r2_c_1= 1.460e-07 21:n_r2_c_1= 1.460e-07 21:n_v1_c_2= 2.100e-06
+ +21:n_v1_c_2= 2.091e-06 21:n_v1_c_2= 2.087e-06 21:n_v1_c_2= 2.086e-06
+ +21:n_v1_c_2= 2.076e-06 21:n_v1_c_2= 2.094e-06 21:n_v1_c_2= 2.086e-06
+ +21:n_v1_c_2= 2.086e-06 21:n_v1_c_2= 2.086e-06 21:n_v1_c_2= 2.087e-06
+ +21:n_v1_c_2= 2.086e-06 21:n_v1_c_2= 2.082e-06 21:n_v1_c_2= 2.087e-06
+ +21:n_v1_c_2= 2.087e-06 21:n_v1_c_2= 2.087e-06 21:n_v1_c_2= 2.087e-06
+ +21:n_v2_c_1= 1.456e-07 21:n_v2_c_1= 1.537e-07 21:n_v2_c_1= 1.511e-07
+ +21:n_v2_c_1= 1.508e-07 21:n_v2_c_1= 1.496e-07 21:n_v2_c_1= 1.497e-07
+ +21:n_v2_c_1= 1.498e-07 21:n_v2_c_1= 1.497e-07 21:n_v2_c_1= 1.498e-07
+ +21:n_v2_c_1= 1.488e-07 21:n_v2_c_1= 1.498e-07 21:n_v2_c_1= 1.498e-07
+ +21:n_v2_c_1= 1.498e-07 21:n_v2_c_1= 1.498e-07 21:n_v2_c_1= 1.498e-07
+ +21:n_v2_c_1= 1.498e-07 21:n_v2_c_1= 1.498e-07 21:n_v2_c_1= 1.498e-07
+ +21:n_v2_c_1= 1.498e-07 21:n_v3_c_2= 1.728e-08 21:n_v3_c_2= 1.860e-08
+ +21:n_v3_c_2= 1.774e-08 21:n_v3_c_2= 1.759e-08 21:n_v3_c_2= 1.781e-08
+ +21:n_v3_c_2= 1.817e-08 21:n_v3_c_2= 1.812e-08 21:n_v3_c_2= 1.828e-08
+ +21:n_v3_c_2= 1.810e-08 21:n_v3_c_2= 1.815e-08 21:n_v3_c_2= 1.813e-08
+ +21:n_wa0_c_= 1.569e-07 21:n_wa1_c_= 1.581e-07 21:n_wa1_c_= 1.581e-07
+ +21:n_wa1_c_= 1.582e-07 21:n_wa1_c_= 1.582e-07 21:n_wb0_c_= 1.569e-07
+ +21:n_wb1_c_= 1.581e-07 21:n_wb1_c_= 1.582e-07 21:n_wb1_c_= 1.582e-07
+ +21:n_wb1_c_= 1.581e-07 21:n_wb1_c_= 1.583e-07 21:n_xa0_c_= 1.555e-07
+ +21:n_xa1_c_= 1.567e-07 21:n_xa1_c_= 1.567e-07 21:n_xa1_c_= 1.567e-07
+ +21:n_xa1_c_= 1.566e-07 21:n_xb0_c_= 1.555e-07 21:n_xb1_c_= 1.567e-07
+ +21:n_xb1_c_= 1.567e-07 21:n_xb1_c_= 1.567e-07 21:n_xb1_c_= 1.567e-07
+ +21:n_z0_c_2= 9.365e-07 21:n_z0_c_2= 9.264e-07 21:n_z0_c_2= 9.121e-07
+ +21:n_z0_c_2= 9.202e-07 21:n_z0_c_2= 9.199e-07 21:n_z0_c_2= 9.212e-07
+ +21:n_z1_c_2= 2.409e-07 21:n_z1_c_2= 2.466e-07 21:n_z1_c_2= 2.504e-07
+ +21:n_z1_c_2= 2.482e-07 21:n_z1_c_2= 2.521e-07 21:n_z1_c_2= 2.442e-07
+ +21:n_z2_xi6= 5.887e-09 21:net1    = 5.887e-09 34:12      = 8.469e-01
+ +34:18      = 8.469e-01 34:19      = 8.469e-01 34:20      = 8.469e-01
+ +34:21      = 8.469e-01 34:22      = 8.469e-01 36:12      = 8.469e-01
+ +36:18      = 8.469e-01 36:19      = 8.469e-01 36:20      = 8.469e-01
+ +36:21      = 8.469e-01 36:22      = 8.469e-01 38:12      = 5.269e-08
+ +38:18      = 5.277e-08 38:19      = 5.308e-08 38:20      = 5.323e-08
+ +38:21      = 5.331e-08 38:22      = 5.335e-08 38:23      = 5.347e-08
+ +38:24      = 5.354e-08 39:12      = 8.762e-01 39:18      = 8.762e-01
+ +39:19      = 8.762e-01 39:20      = 8.762e-01 39:21      = 8.762e-01
+ +39:22      = 8.762e-01 39:23      = 8.762e-01 39:24      = 8.762e-01
+ +42:12      = 5.364e-08 42:18      = 5.372e-08 42:19      = 5.404e-08
+ +42:20      = 5.420e-08 42:21      = 5.428e-08 42:22      = 5.432e-08
+ +42:23      = 5.444e-08 42:24      = 5.452e-08 43:12      = 8.762e-01
+ +43:18      = 8.762e-01 43:19      = 8.762e-01 43:20      = 8.762e-01
+ +43:21      = 8.762e-01 43:22      = 8.762e-01 43:23      = 8.762e-01
+ +43:24      = 8.762e-01 46:11      = 9.000e-01 46:13      = 9.000e-01
+ +46:14      = 9.000e-01 46:33      = 9.000e-01 46:77      = 9.000e-01
+ +46:78      = 9.000e-01 46:80      = 9.000e-01 46:81      = 9.000e-01
+ +46:82      = 9.000e-01 46:87      = 9.000e-01 46:92      = 9.000e-01
+ +46:94      = 9.000e-01 46:96      = 9.000e-01 46:99      = 9.000e-01
+ +46:101     = 9.000e-01 46:102     = 9.000e-01 46:105     = 9.000e-01
+ +46:107     = 9.000e-01 46:108     = 9.000e-01 46:110     = 9.000e-01
+ +46:111     = 9.000e-01 46:112     = 9.000e-01 46:113     = 9.000e-01
+ +46:131     = 9.000e-01 47:11      = 9.000e-01 47:12      = 9.000e-01
+ +47:13      = 9.000e-01 47:78      = 9.000e-01 47:79      = 9.000e-01
+ +47:80      = 9.000e-01 47:81      = 9.000e-01 47:82      = 9.000e-01
+ +47:84      = 9.000e-01 47:85      = 9.000e-01 47:86      = 9.000e-01
+ +47:87      = 9.000e-01 47:88      = 9.000e-01 47:89      = 9.000e-01
+ +47:90      = 9.000e-01 47:91      = 9.000e-01 47:93      = 9.000e-01
+ +47:94      = 9.000e-01 47:95      = 9.000e-01 47:96      = 9.000e-01
+ +47:97      = 9.000e-01 47:98      = 9.000e-01 47:99      = 9.000e-01
+ +47:100     = 9.000e-01 47:101     = 9.000e-01 47:105     = 9.000e-01
+ +47:108     = 9.000e-01 47:110     = 9.000e-01 47:113     = 9.000e-01
+ +47:114     = 9.000e-01 47:115     = 9.000e-01 47:119     = 9.000e-01
+ +47:120     = 9.000e-01 47:121     = 9.000e-01 47:123     = 9.000e-01
+ +47:124     = 9.000e-01 47:125     = 9.000e-01 47:126     = 9.000e-01
+ +47:129     = 9.000e-01 47:130     = 9.000e-01 47:135     = 9.000e-01
+ +47:136     = 9.000e-01 47:139     = 9.000e-01 47:141     = 9.000e-01
+ +47:143     = 9.000e-01 47:148     = 9.000e-01 47:152     = 9.000e-01
+ +47:156     = 9.000e-01 47:177     = 9.000e-01 47:179     = 9.000e-01
+ +47:185     = 9.000e-01 47:186     = 9.000e-01 47:190     = 9.000e-01
+ +47:191     = 9.000e-01 47:193     = 9.000e-01 47:198     = 9.000e-01
+ +47:199     = 9.000e-01 47:200     = 9.000e-01 47:201     = 9.000e-01
+ +47:202     = 9.000e-01 48:10      = 9.000e-01 48:11      = 9.000e-01
+ +48:13      = 9.000e-01 48:14      = 9.000e-01 48:56      = 9.000e-01
+ +48:57      = 9.000e-01 48:58      = 9.000e-01 48:59      = 9.000e-01
+ +48:63      = 9.000e-01 48:64      = 9.000e-01 48:66      = 9.000e-01
+ +48:69      = 9.000e-01 48:72      = 9.000e-01 48:73      = 9.000e-01
+ +48:74      = 9.000e-01 48:75      = 9.000e-01 48:78      = 9.000e-01
+ +48:83      = 9.000e-01 48:84      = 9.000e-01 48:85      = 9.000e-01
+ +48:86      = 9.000e-01 48:87      = 9.000e-01 48:90      = 9.000e-01
+ +48:93      = 9.000e-01 48:94      = 9.000e-01 48:95      = 9.000e-01
+ +48:96      = 9.000e-01 48:98      = 9.000e-01 48:99      = 9.000e-01
+ +48:100     = 9.000e-01 48:101     = 9.000e-01 48:102     = 9.000e-01
+ +48:103     = 9.000e-01 48:104     = 9.000e-01 48:105     = 9.000e-01
+ +48:107     = 9.000e-01 48:112     = 9.000e-01 48:120     = 9.000e-01
+ +48:121     = 9.000e-01 48:122     = 9.000e-01 48:123     = 9.000e-01
+ +48:124     = 9.000e-01 48:125     = 9.000e-01 48:126     = 9.000e-01
+ +48:127     = 9.000e-01 48:139     = 9.000e-01 48:140     = 9.000e-01
+ +48:141     = 9.000e-01 48:142     = 9.000e-01 49:11      = 9.000e-01
+ +49:12      = 9.000e-01 49:13      = 9.000e-01 49:33      = 9.000e-01
+ +49:36      = 9.000e-01 49:38      = 9.000e-01 49:81      = 9.000e-01
+ +49:82      = 9.000e-01 49:83      = 9.000e-01 49:84      = 9.000e-01
+ +49:85      = 9.000e-01 49:86      = 9.000e-01 49:88      = 9.000e-01
+ +49:89      = 9.000e-01 49:90      = 9.000e-01 49:91      = 9.000e-01
+ +49:92      = 9.000e-01 49:93      = 9.000e-01 49:94      = 9.000e-01
+ +49:95      = 9.000e-01 49:96      = 9.000e-01 49:102     = 9.000e-01
+ +49:106     = 9.000e-01 49:111     = 9.000e-01 49:114     = 9.000e-01
+ +49:115     = 9.000e-01 49:116     = 9.000e-01 49:122     = 9.000e-01
+ +49:128     = 9.000e-01 49:133     = 9.000e-01 49:134     = 9.000e-01
+ +49:135     = 9.000e-01 49:136     = 9.000e-01 49:138     = 9.000e-01
+ +49:139     = 9.000e-01 49:141     = 9.000e-01 49:147     = 9.000e-01
+ +49:155     = 9.000e-01 49:156     = 9.000e-01 49:172     = 9.000e-01
+ +49:173     = 9.000e-01 49:174     = 9.000e-01 50:10      = 9.000e-01
+ +50:11      = 9.000e-01 50:13      = 9.000e-01 50:14      = 9.000e-01
+ +50:31      = 9.000e-01 50:33      = 9.000e-01 50:36      = 9.000e-01
+ +50:38      = 9.000e-01 50:98      = 9.000e-01 50:99      = 9.000e-01
+ +50:100     = 9.000e-01 50:101     = 9.000e-01 50:102     = 9.000e-01
+ +50:104     = 9.000e-01 50:105     = 9.000e-01 50:106     = 9.000e-01
+ +50:108     = 9.000e-01 50:112     = 9.000e-01 50:113     = 9.000e-01
+ +50:118     = 9.000e-01 50:122     = 9.000e-01 50:123     = 9.000e-01
+ +50:125     = 9.000e-01 50:131     = 9.000e-01 50:132     = 9.000e-01
+ +50:133     = 9.000e-01 50:134     = 9.000e-01 50:136     = 9.000e-01
+ +50:137     = 9.000e-01 50:138     = 9.000e-01 50:139     = 9.000e-01
+ +50:141     = 9.000e-01 50:143     = 9.000e-01 50:146     = 9.000e-01
+ +50:149     = 9.000e-01 50:150     = 9.000e-01 50:151     = 9.000e-01
+ +50:152     = 9.000e-01 50:153     = 9.000e-01 50:155     = 9.000e-01
+ +50:158     = 9.000e-01 50:159     = 9.000e-01 50:160     = 9.000e-01
+ +50:163     = 9.000e-01 50:164     = 9.000e-01 50:165     = 9.000e-01
+ +50:166     = 9.000e-01 50:168     = 9.000e-01 50:169     = 9.000e-01
+ +50:172     = 9.000e-01 50:204     = 9.000e-01 50:218     = 9.000e-01
+ +50:219     = 9.000e-01 51:11      = 9.000e-01 51:13      = 9.000e-01
+ +51:14      = 9.000e-01 51:33      = 9.000e-01 51:79      = 9.000e-01
+ +51:80      = 9.000e-01 51:82      = 9.000e-01 51:83      = 9.000e-01
+ +51:84      = 9.000e-01 51:86      = 9.000e-01 51:87      = 9.000e-01
+ +51:89      = 9.000e-01 51:97      = 9.000e-01 51:102     = 9.000e-01
+ +51:105     = 9.000e-01 51:110     = 9.000e-01 51:112     = 9.000e-01
+ +51:113     = 9.000e-01 51:115     = 9.000e-01 51:118     = 9.000e-01
+ +51:119     = 9.000e-01 51:120     = 9.000e-01 51:121     = 9.000e-01
+ +51:122     = 9.000e-01 51:127     = 9.000e-01 51:128     = 9.000e-01
+ +51:129     = 9.000e-01 51:130     = 9.000e-01 51:131     = 9.000e-01
+ +51:137     = 9.000e-01 52:11      = 9.000e-01 52:12      = 9.000e-01
+ +52:13      = 9.000e-01 52:38      = 9.000e-01 52:39      = 9.000e-01
+ +52:41      = 9.000e-01 52:42      = 9.000e-01 52:45      = 9.000e-01
+ +52:46      = 9.000e-01 52:50      = 9.000e-01 52:55      = 9.000e-01
+ +52:62      = 9.000e-01 52:63      = 9.000e-01 53:10      = 1.519e-07
+ +53:11      = 1.443e-07 53:12      = 1.432e-07 53:13      = 1.497e-07
+ +53:40      = 1.489e-07 53:41      = 1.488e-07 53:42      = 1.485e-07
+ +53:46      = 1.452e-07 53:47      = 1.453e-07 53:48      = 1.455e-07
+ +53:49      = 1.482e-07 53:50      = 1.458e-07 53:60      = 1.460e-07
+ +53:62      = 1.460e-07 53:63      = 1.460e-07 53:71      = 1.460e-07
+ +53:72      = 1.460e-07 53:74      = 1.478e-07 53:75      = 1.474e-07
+ +53:76      = 1.472e-07 53:77      = 1.468e-07 53:78      = 1.468e-07
+ +53:79      = 1.466e-07 53:80      = 1.466e-07 53:81      = 1.463e-07
+ +53:82      = 1.461e-07 53:95      = 1.460e-07 53:96      = 1.460e-07
+ +53:97      = 1.460e-07 53:98      = 1.460e-07 53:99      = 1.460e-07
+ +53:100     = 1.460e-07 53:101     = 1.460e-07 53:102     = 1.460e-07
+ +53:103     = 1.460e-07 54:34      = 3.808e-07 54:38      = 3.763e-07
+ +54:40      = 3.784e-07 54:41      = 3.778e-07 54:42      = 3.772e-07
+ +54:43      = 3.771e-07 54:44      = 3.767e-07 54:45      = 3.757e-07
+ +54:46      = 3.746e-07 54:47      = 3.741e-07 54:48      = 3.735e-07
+ +54:51      = 3.658e-07 54:54      = 3.659e-07 54:55      = 3.664e-07
+ +54:56      = 3.669e-07 54:57      = 3.678e-07 54:58      = 3.682e-07
+ +54:59      = 3.699e-07 54:61      = 3.701e-07 54:62      = 3.723e-07
+ +54:64      = 3.716e-07 54:66      = 3.700e-07 54:69      = 3.701e-07
+ +54:72      = 3.701e-07 54:73      = 3.701e-07 54:76      = 3.700e-07
+ +54:81      = 3.701e-07 54:83      = 3.701e-07 54:86      = 3.700e-07
+ +54:87      = 3.700e-07 54:89      = 3.700e-07 54:90      = 3.700e-07
+ +54:91      = 3.700e-07 54:92      = 3.700e-07 54:93      = 3.700e-07
+ +54:94      = 3.700e-07 54:97      = 3.701e-07 54:99      = 3.701e-07
+ +54:105     = 3.701e-07 54:107     = 3.701e-07 54:127     = 3.700e-07
+ +54:134     = 3.701e-07 54:144     = 3.701e-07 54:145     = 3.701e-07
+ +54:151     = 3.701e-07 55:11      = 9.000e-01 55:13      = 9.000e-01
+ +55:14      = 9.000e-01 55:37      = 9.000e-01 55:38      = 9.000e-01
+ +55:40      = 9.000e-01 55:41      = 9.000e-01 55:42      = 9.000e-01
+ +55:43      = 9.000e-01 55:47      = 9.000e-01 55:49      = 9.000e-01
+ +55:50      = 9.000e-01 55:52      = 9.000e-01 55:53      = 9.000e-01
+ +55:56      = 9.000e-01 55:57      = 9.000e-01 55:58      = 9.000e-01
+ +55:59      = 9.000e-01 55:60      = 9.000e-01 55:62      = 9.000e-01
+ +55:66      = 9.000e-01 55:71      = 9.000e-01 55:73      = 9.000e-01
+ +55:74      = 9.000e-01 56:20      = 1.547e-07 56:21      = 1.473e-07
+ +56:22      = 1.462e-07 56:23      = 1.526e-07 56:56      = 1.517e-07
+ +56:57      = 1.516e-07 56:58      = 1.514e-07 56:62      = 1.482e-07
+ +56:63      = 1.483e-07 56:64      = 1.485e-07 56:65      = 1.511e-07
+ +56:66      = 1.497e-07 56:68      = 1.506e-07 56:69      = 1.503e-07
+ +56:70      = 1.501e-07 56:71      = 1.496e-07 56:72      = 1.488e-07
+ +56:74      = 1.493e-07 56:75      = 1.491e-07 56:76      = 1.497e-07
+ +56:80      = 1.497e-07 56:83      = 1.497e-07 56:84      = 1.497e-07
+ +56:85      = 1.498e-07 56:86      = 1.498e-07 56:87      = 1.498e-07
+ +56:88      = 1.498e-07 56:89      = 1.498e-07 56:91      = 1.498e-07
+ +56:94      = 1.498e-07 56:95      = 1.498e-07 56:96      = 1.498e-07
+ +56:97      = 1.498e-07 56:98      = 1.498e-07 56:99      = 1.498e-07
+ +56:102     = 1.498e-07 56:103     = 1.498e-07 56:105     = 1.498e-07
+ +56:110     = 1.498e-07 56:111     = 1.498e-07 56:112     = 1.498e-07
+ +56:113     = 1.498e-07 57:11      = 9.000e-01 57:13      = 9.000e-01
+ +57:14      = 9.000e-01 57:41      = 9.000e-01 57:42      = 9.000e-01
+ +57:47      = 9.000e-01 57:48      = 9.000e-01 57:51      = 9.000e-01
+ +57:52      = 9.000e-01 57:65      = 9.000e-01 57:66      = 9.000e-01
+ +58:9       = 1.566e-07 58:34      = 1.567e-07 58:35      = 1.566e-07
+ +58:39      = 1.567e-07 58:40      = 1.567e-07 58:41      = 1.567e-07
+ +58:42      = 1.567e-07 58:43      = 1.567e-07 58:44      = 1.567e-07
+ +58:51      = 1.566e-07 58:56      = 1.567e-07 59:9       = 1.555e-07
+ +60:34      = 1.581e-07 60:40      = 1.581e-07 61:9       = 1.569e-07
+ +62:11      = 9.000e-01 62:12      = 9.000e-01 62:13      = 9.000e-01
+ +62:23      = 9.000e-01 62:49      = 9.000e-01 62:50      = 9.000e-01
+ +62:51      = 9.000e-01 62:54      = 9.000e-01 62:55      = 9.000e-01
+ +62:56      = 9.000e-01 62:58      = 9.000e-01 62:60      = 9.000e-01
+ +62:61      = 9.000e-01 62:66      = 9.000e-01 62:67      = 9.000e-01
+ +62:71      = 9.000e-01 62:72      = 9.000e-01 62:73      = 9.000e-01
+ +62:74      = 9.000e-01 63:9       = 1.582e-07 63:19      = 1.581e-07
+ +63:34      = 1.581e-07 63:40      = 1.581e-07 63:41      = 1.581e-07
+ +63:42      = 1.582e-07 63:43      = 1.582e-07 63:44      = 1.582e-07
+ +63:51      = 1.581e-07 63:60      = 1.582e-07 64:34      = 1.566e-07
+ +64:40      = 1.566e-07 65:10      = 9.000e-01 65:11      = 9.000e-01
+ +65:13      = 9.000e-01 65:14      = 9.000e-01 65:48      = 9.000e-01
+ +65:49      = 9.000e-01 65:50      = 9.000e-01 65:53      = 9.000e-01
+ +65:54      = 9.000e-01 65:55      = 9.000e-01 65:57      = 9.000e-01
+ +65:59      = 9.000e-01 65:60      = 9.000e-01 65:64      = 9.000e-01
+ +65:65      = 9.000e-01 65:66      = 9.000e-01 65:75      = 9.000e-01
+ +65:76      = 9.000e-01 65:77      = 9.000e-01 65:78      = 9.000e-01
+ +65:79      = 9.000e-01 65:80      = 9.000e-01 65:81      = 9.000e-01
+ +66:9       = 1.555e-07 67:9       = 1.569e-07 68:9       = 1.569e-07
+ +68:24      = 1.569e-07 69:17      = 1.465e-07 69:21      = 1.486e-07
+ +69:23      = 1.468e-07 69:24      = 1.483e-07 69:28      = 1.491e-07
+ +69:29      = 1.498e-07 69:30      = 1.510e-07 70:5       = 2.373e-07
+ +70:10      = 2.443e-07 70:17      = 2.410e-07 70:21      = 2.434e-07
+ +70:23      = 2.424e-07 70:24      = 2.426e-07 70:25      = 2.430e-07
+ +70:29      = 2.437e-07 70:30      = 2.440e-07 70:31      = 2.442e-07
+ +71:23      = 1.569e-07 71:24      = 1.569e-07 72:9       = 2.087e-06
+ +72:35      = 2.097e-06 72:39      = 2.092e-06 72:41      = 2.096e-06
+ +72:42      = 2.095e-06 72:43      = 2.094e-06 72:44      = 2.093e-06
+ +72:45      = 2.093e-06 72:46      = 2.082e-06 72:48      = 2.086e-06
+ +72:49      = 2.091e-06 72:51      = 2.089e-06 72:52      = 2.090e-06
+ +72:56      = 2.081e-06 72:60      = 2.082e-06 72:62      = 2.086e-06
+ +72:65      = 2.086e-06 72:66      = 2.086e-06 72:67      = 2.086e-06
+ +72:69      = 2.087e-06 72:73      = 2.087e-06 72:78      = 2.086e-06
+ +72:81      = 2.086e-06 72:82      = 2.086e-06 72:83      = 2.086e-06
+ +72:85      = 2.086e-06 72:88      = 2.086e-06 72:89      = 2.086e-06
+ +72:90      = 2.086e-06 72:105     = 2.086e-06 72:108     = 2.087e-06
+ +72:109     = 2.087e-06 72:110     = 2.087e-06 73:34      = 1.746e-08
+ +73:38      = 1.768e-08 73:40      = 1.749e-08 73:41      = 1.753e-08
+ +73:42      = 1.761e-08 73:43      = 1.765e-08 73:44      = 1.767e-08
+ +73:45      = 1.775e-08 73:46      = 1.809e-08 73:48      = 1.787e-08
+ +73:49      = 1.787e-08 73:50      = 1.800e-08 73:51      = 1.811e-08
+ +73:52      = 1.828e-08 73:54      = 1.818e-08 73:55      = 1.823e-08
+ +73:57      = 1.810e-08 73:59      = 1.836e-08 73:63      = 1.831e-08
+ +73:68      = 1.812e-08 73:69      = 1.812e-08 74:17      = 4.574e-07
+ +74:21      = 4.619e-07 74:23      = 4.581e-07 74:24      = 4.589e-07
+ +74:25      = 4.604e-07 74:26      = 4.612e-07 74:27      = 4.615e-07
+ +74:31      = 4.623e-07 74:32      = 4.627e-07 74:33      = 4.634e-07
+ +74:34      = 4.638e-07 74:35      = 4.638e-07 74:36      = 4.649e-07
+ +74:37      = 4.657e-07 75:18      = 9.332e-07 75:21      = 9.328e-07
+ +75:22      = 9.314e-07 75:23      = 9.303e-07 75:24      = 9.296e-07
+ +75:25      = 9.285e-07 75:26      = 9.282e-07 75:27      = 9.275e-07
+ +75:30      = 9.155e-07 75:34      = 9.199e-07 75:36      = 9.180e-07
+ +75:37      = 9.184e-07 75:38      = 9.191e-07 75:39      = 9.204e-07
+ +75:40      = 9.262e-07 75:44      = 9.219e-07 75:45      = 9.235e-07
+ +75:46      = 9.237e-07 75:47      = 9.246e-07 75:48      = 9.248e-07
+ +75:49      = 9.255e-07 76:13      = 2.427e-07 76:16      = 2.431e-07
+ +76:17      = 2.435e-07 76:18      = 2.437e-07 76:19      = 2.482e-07
+ +76:20      = 2.443e-07 76:24      = 2.461e-07 76:25      = 2.460e-07
+ +76:26      = 2.447e-07 76:28      = 2.487e-07 76:32      = 2.484e-07
+ +77:4       = 5.887e-09 77:6       = 5.887e-09 77:7       = 5.887e-09
+ +77:15      = 5.887e-09 77:22      = 5.887e-09 77:23      = 5.887e-09
+
+
+          ***** job concluded
+ ******  
+ * neuron exhaustive transition testbench (generated, hspice)
+
+ ****** job statistics summary tnom=  25.000 temp=  25.000 ******
+  
+ ******  Machine Information  ******
+ CPU:
+ model name	: Intel(R) Core(TM) i5-14600
+ cpu MHz	: 800.000
+ CPU(s)		: 20
+  
+ OS:
+ Linux version 6.12.117+deb13-amd64 (debian-kernel@lists.debian.org) (x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12)
+
+ System loadavg : 1.46 1.46 1.01 1/1692 1894807
+
+
+  ******  PrimeSim HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    20
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =    1297 # elements   =    3112
+  # resistors   =    1208 # capacitors =    1738 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =      12
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =     154 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.05           1          23
+  transient         89.44      972401      512089      176242 rev=      4783
+  readin             0.10
+  errchk             0.02
+  setup              0.02
+  output             0.00
+
+
+           peak memory used        494.94 megabytes
+           total cpu time           89.62 seconds
+           total elapsed time       89.71 seconds
+           job started at     20:25:01 11/30/2026
+           job ended   at     20:26:31 11/30/2026
+           job total runtime        89.71 seconds
+
+
+ lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        0.06(s)

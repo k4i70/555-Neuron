@@ -1,0 +1,129 @@
+==============================================================================
+Netlist: /userspace/agminer/ece555/pex_cli/NEURON/NEURON.pex.netlist
+Functional check: 4860 events, 0 mismatches, 0 output glitches
+
+Worst delay per output/transition (input pin 50% -> output 50%), VDD=0.90
+  Z0 rise : worst   55.7 ps  mean  48.2  n=796
+  Z0 fall : worst   60.1 ps  mean  46.9  n=796
+  Z1 rise : worst   50.7 ps  mean  42.5  n=378
+  Z1 fall : worst   53.5 ps  mean  44.1  n=378
+
+Worst delay per source operand -> output
+  XB       -> Z0 :   60.1 ps
+  WB       -> Z0 :   59.6 ps
+  XA       -> Z0 :   57.7 ps
+  WA       -> Z0 :   57.5 ps
+  XA+XB    -> Z0 :   56.0 ps
+  XB       -> Z1 :   53.5 ps
+  WB+XA+XB -> Z0 :   52.7 ps
+  B        -> Z0 :   52.5 ps
+  XA       -> Z1 :   52.4 ps
+  WA+WB+XA+XB -> Z0 :   52.2 ps
+  WB       -> Z1 :   50.8 ps
+  WA       -> Z1 :   50.5 ps
+  XA+XB    -> Z1 :   49.4 ps
+  B+WA+WB+XA+XB -> Z0 :   46.3 ps
+  WB+XA+XB -> Z1 :   46.1 ps
+  B        -> Z1 :   42.0 ps
+
+Top critical paths (unique gate/pin/direction sequences)
+#1    60.1 ps  Z0 fall  (from XB1, ops XB: (0, 0, -1, 0, -1) -> (0, 0, -1, 0, 1))
+      FRONT2/XI3(NAND2)            pin A  PUN   5.8 ps  slew 7.9
+      FRONT2/XI5(OAI21)            pin A  PDN  12.3 ps  slew 22.9
+      NCNT/XI1(OAI221)             pin C  PUN  19.8 ps  slew 30.0
+      OUT/XI1(OAI32)               pin A  PDN  22.2 ps  slew 36.0
+#2    59.6 ps  Z0 fall  (from WB1, ops WB: (0, 1, -1, 0, -1) -> (0, 1, 1, 0, -1))
+      FRONT2/XI3(NAND2)            pin B  PUN   5.2 ps  slew 6.5
+      FRONT2/XI5(OAI21)            pin A  PDN  11.6 ps  slew 20.9
+      NCNT/XI1(OAI221)             pin C  PUN  19.3 ps  slew 29.8
+      OUT/XI1(OAI32)               pin A  PDN  23.6 ps  slew 35.6
+#3    57.7 ps  Z0 fall  (from XA1, ops XA: (0, -1, 1, -1, 0) -> (0, -1, 1, 1, 0))
+      FRONT2/XI0(NAND2)            pin A  PUN   5.7 ps  slew 7.9
+      FRONT2/XI2(OAI21)            pin A  PDN  14.0 ps  slew 29.0
+      NCNT/XI1(OAI221)             pin A  PUN  16.9 ps  slew 26.8
+      OUT/XI1(OAI32)               pin A  PDN  21.2 ps  slew 34.7
+#4    57.6 ps  Z0 fall  (from WB1, ops WB: (0, 0, 1, 0, 1) -> (0, 0, -1, 0, 1))
+      FRONT2/XI5(OAI21)            pin C  PDN  14.2 ps  slew 23.9
+      NCNT/XI1(OAI221)             pin C  PUN  19.7 ps  slew 29.9
+      OUT/XI1(OAI32)               pin A  PDN  23.6 ps  slew 35.4
+#5    57.5 ps  Z0 fall  (from WA1, ops WA: (0, -1, 0, -1, 0) -> (0, 1, 0, -1, 0))
+      FRONT2/XI0(NAND2)            pin B  PUN   5.1 ps  slew 6.4
+      FRONT2/XI2(OAI21)            pin A  PDN  13.5 ps  slew 26.9
+      NCNT/XI1(OAI221)             pin A  PUN  16.4 ps  slew 25.6
+      OUT/XI1(OAI32)               pin A  PDN  22.5 ps  slew 34.7
+#6    56.7 ps  Z0 fall  (from XA0, ops XA: (1, -1, 0, 0, 0) -> (1, -1, 0, -1, 0))
+      FRONT2/XI1(NAND2)            pin A  PDN  13.3 ps  slew 28.8
+      UCNT/XI2(MAJI5M)             pin A  PUN  19.0 ps  slew 26.9
+      OUT/XI1(OAI32)               pin C  PDN  24.4 ps  slew 40.3
+#7    56.1 ps  Z0 fall  (from WA0, ops WA: (1, 0, 0, -1, 0) -> (1, -1, 0, -1, 0))
+      FRONT2/XI1(NAND2)            pin B  PDN  12.7 ps  slew 28.7
+      UCNT/XI2(MAJI5M)             pin A  PUN  19.1 ps  slew 27.3
+      OUT/XI1(OAI32)               pin C  PDN  24.4 ps  slew 40.3
+#8    55.7 ps  Z0 rise  (from XA0, ops XA: (0, -1, -1, 1, -1) -> (0, -1, -1, 0, -1))
+      FRONT2/XI1(NAND2)            pin A  PUN   9.6 ps  slew 21.3
+      UCNT/XI2(MAJI5M)             pin A  PDN  20.5 ps  slew 30.3
+      OUT/XI1(OAI32)               pin C  PUN  25.6 ps  slew 44.9
+#9    55.5 ps  Z0 fall  (from XB1, ops XB: (0, 1, 1, 0, 1) -> (0, 1, 1, 0, -1))
+      FRONT2/XI5(OAI21)            pin B  PDN  13.2 ps  slew 20.3
+      NCNT/XI1(OAI221)             pin C  PUN  19.0 ps  slew 29.8
+      OUT/XI1(OAI32)               pin A  PDN  23.2 ps  slew 35.9
+#10   55.4 ps  Z0 rise  (from XA1, ops XA+XB: (0, -1, -1, 1, 1) -> (0, -1, -1, -1, 0))
+      FRONT2/XI0(NAND2)            pin A  PDN   6.6 ps  slew 9.8
+      FRONT2/XI2(OAI21)            pin A  PUN   8.0 ps  slew 14.7
+      NCNT/XI2(MAJI5M)             pin A  PDN  13.9 ps  slew 18.3
+      OUT/XI1(OAI32)               pin D  PUN  26.1 ps  slew 44.0
+#11   55.0 ps  Z0 fall  (from XA1, ops XA+XB: (0, 1, 0, 1, 1) -> (0, 1, 0, -1, 0))
+      FRONT2/XI2(OAI21)            pin B  PDN  15.2 ps  slew 27.1
+      NCNT/XI1(OAI221)             pin A  PUN  16.4 ps  slew 25.7
+      OUT/XI1(OAI32)               pin A  PDN  22.2 ps  slew 34.8
+#12   55.0 ps  Z0 fall  (from WA1, ops WA: (0, 1, 0, 1, 1) -> (0, -1, 0, 1, 1))
+      FRONT2/XI2(OAI21)            pin C  PDN  16.2 ps  slew 28.5
+      NCNT/XI1(OAI221)             pin A  PUN  16.7 ps  slew 25.7
+      OUT/XI1(OAI32)               pin A  PDN  22.0 ps  slew 34.7
+#13   54.8 ps  Z0 rise  (from WA0, ops WA: (0, 1, -1, -1, -1) -> (0, 0, -1, -1, -1))
+      FRONT2/XI1(NAND2)            pin B  PUN   9.2 ps  slew 19.9
+      UCNT/XI2(MAJI5M)             pin A  PDN  20.2 ps  slew 30.4
+      OUT/XI1(OAI32)               pin C  PUN  25.4 ps  slew 44.7
+#14   54.7 ps  Z0 fall  (from XB0, ops XB: (1, 0, -1, 0, 0) -> (1, 0, -1, 0, -1))
+      FRONT2/XI4(NAND2)            pin A  PDN  13.8 ps  slew 27.5
+      UCNT/XI2(MAJI5M)             pin C  PUN  16.7 ps  slew 26.8
+      OUT/XI1(OAI32)               pin C  PDN  24.2 ps  slew 40.3
+#15   54.2 ps  Z0 fall  (from WB0, ops WB: (1, 0, 0, 0, -1) -> (1, 0, -1, 0, -1))
+      FRONT2/XI4(NAND2)            pin B  PDN  13.2 ps  slew 27.6
+      UCNT/XI2(MAJI5M)             pin C  PUN  16.7 ps  slew 26.9
+      OUT/XI1(OAI32)               pin C  PDN  24.2 ps  slew 40.2
+
+Gate criticality (stages on arcs >= 85% of worst = 60.1 ps; 397 arcs)
+  OUT/XI1(OAI32)               PDN  on  204 arcs  avg  22.3 ps  max  25.4 ps
+  OUT/XI1(OAI32)               PUN  on  129 arcs  avg  24.9 ps  max  28.9 ps
+  NCNT/XI1(OAI221)             PUN  on  110 arcs  avg  18.4 ps  max  22.8 ps
+  UCNT/XI2(MAJI5M)             PUN  on  112 arcs  avg  17.4 ps  max  19.4 ps
+  UCNT/XI2(MAJI5M)             PDN  on   84 arcs  avg  18.3 ps  max  21.2 ps
+  FRONT2/XI2(OAI21)            PDN  on   54 arcs  avg  14.8 ps  max  16.4 ps
+  FRONT2/XI1(NAND2)            PDN  on   58 arcs  avg  12.8 ps  max  13.6 ps
+  FRONT2/XI4(NAND2)            PDN  on   55 arcs  avg  13.4 ps  max  14.1 ps
+  FRONT2/XI5(OAI21)            PDN  on   55 arcs  avg  12.9 ps  max  14.7 ps
+  FRONT2/XI1(NAND2)            PUN  on   43 arcs  avg   9.4 ps  max   9.7 ps
+  FRONT2/XI4(NAND2)            PUN  on   41 arcs  avg   9.6 ps  max  10.0 ps
+  NCNT/XI2(MAJI5M)             PDN  on   26 arcs  avg  14.9 ps  max  16.8 ps
+  OUT/XI0(NOR)                 PDN  on   18 arcs  avg  15.3 ps  max  16.4 ps
+  FRONT2/XI2(OAI21)            PUN  on   23 arcs  avg  10.4 ps  max  13.9 ps
+  NCNT/XI1(OAI221)             PDN  on   14 arcs  avg  15.6 ps  max  16.4 ps
+  FRONT2/XI3(NAND2)            PUN  on   34 arcs  avg   5.6 ps  max   5.8 ps
+  FRONT2/XI5(OAI21)            PUN  on   17 arcs  avg  10.2 ps  max  12.3 ps
+  FRONT2/XI0(NAND2)            PUN  on   24 arcs  avg   5.4 ps  max   5.7 ps
+  FRONT2/XI0(NAND2)            PDN  on   13 arcs  avg   6.5 ps  max   6.7 ps
+  FRONT2/XI3(NAND2)            PDN  on    6 arcs  avg   6.6 ps  max   6.8 ps
+
+Per-gate worst stage delay (all events)
+  OUT/XI1(OAI32)               PUN  28.9 ps  PDN  25.4 ps   fins n=10 p=15
+  NCNT/XI1(OAI221)             PUN  22.9 ps  PDN  16.5 ps   fins n=21 p=15
+  UCNT/XI2(MAJI5M)             PUN  19.4 ps  PDN  21.2 ps   fins n=10 p=15
+  NCNT/XI2(MAJI5M)             PUN  15.6 ps  PDN  17.2 ps   fins n=10 p=15
+  OUT/XI0(NOR)                 PUN  16.4 ps  PDN  16.4 ps   fins n=4 p=6
+  FRONT2/XI2(OAI21)            PUN  13.9 ps  PDN  16.4 ps   fins n=6 p=9
+  FRONT2/XI5(OAI21)            PUN  12.3 ps  PDN  14.8 ps   fins n=6 p=9
+  FRONT2/XI4(NAND2)            PUN  10.1 ps  PDN  14.1 ps   fins n=6 p=6
+  FRONT2/XI1(NAND2)            PUN  10.1 ps  PDN  13.7 ps   fins n=6 p=6
+  FRONT2/XI3(NAND2)            PUN   5.8 ps  PDN   6.8 ps   fins n=6 p=6
+  FRONT2/XI0(NAND2)            PUN   5.7 ps  PDN   6.7 ps   fins n=6 p=6

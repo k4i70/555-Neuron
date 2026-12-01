@@ -4,7 +4,7 @@
 * Library Name:  555-Neuron
 * Top Cell Name: NEURON
 * View Name:     schematic
-* Netlisted on:  Nov 30 19:41:53 2026
+* Netlisted on:  Nov 30 20:21:45 2026
 ************************************************************************
 
 *.EQUATION
@@ -50,11 +50,11 @@ MM3 Y A net1 VDD pmos_rvt w=81.0n l=20n nfin=3
 MM2 Y C net5 VDD pmos_rvt w=81.0n l=20n nfin=3
 MM1 net5 D VDD VDD pmos_rvt w=81.0n l=20n nfin=3
 MM0 net1 B VDD VDD pmos_rvt w=81.0n l=20n nfin=3
-MM9 net23 D net27 VSS nmos_rvt w=108.00n l=20n nfin=4
-MM8 Y B net23 VSS nmos_rvt w=54.0n l=20n nfin=2
-MM7 net27 E VSS VSS nmos_rvt w=108.00n l=20n nfin=4
-MM6 net23 C net27 VSS nmos_rvt w=54.0n l=20n nfin=2
-MM5 Y A net23 VSS nmos_rvt w=54.0n l=20n nfin=2
+MM9 net23 D net27 VSS nmos_rvt w=162.00n l=20n nfin=6
+MM8 Y B net23 VSS nmos_rvt w=81.0n l=20n nfin=3
+MM7 net27 E VSS VSS nmos_rvt w=162.00n l=20n nfin=6
+MM6 net23 C net27 VSS nmos_rvt w=81.0n l=20n nfin=3
+MM5 Y A net23 VSS nmos_rvt w=81.0n l=20n nfin=3
 .ENDS
 
 ************************************************************************
@@ -193,8 +193,8 @@ XI2 V2 net1 VDD VSS / INV
 
 .SUBCKT NAND2 A B VDD VSS Y
 *.PININFO A:I B:I Y:O VDD:B VSS:B
-MM0 Y A net35 VSS nmos_rvt w=54.0n l=20n nfin=2
-MM1 net35 B VSS VSS nmos_rvt w=54.0n l=20n nfin=2
+MM0 Y A net35 VSS nmos_rvt w=81.0n l=20n nfin=3
+MM1 net35 B VSS VSS nmos_rvt w=81.0n l=20n nfin=3
 MM4 Y B VDD VDD pmos_rvt w=81.0n l=20n nfin=3
 MM3 Y A VDD VDD pmos_rvt w=81.0n l=20n nfin=3
 .ENDS
