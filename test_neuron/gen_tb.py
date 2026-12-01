@@ -14,7 +14,7 @@ usage: gen_tb.py <sim netlist> [vdd] [golden cdl]
 import itertools, json, os, re, sys
 import cdl as C, pex as P
 
-VDD = float(sys.argv[2]) if len(sys.argv) > 2 else 0.7
+VDD = float(sys.argv[2]) if len(sys.argv) > 2 else 0.9
 CDL = sys.argv[1] if len(sys.argv) > 1 else 'NEURON.cdl'
 GOLD = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'NEURON.cdl')
 PEX = P.is_pex(CDL)

@@ -9,7 +9,7 @@ B=${0:A:h}          # folder containing this script
 abs() { [[ $1 = /* ]] && echo $1 || echo $B/$1; }
 SIM=$(abs $1) GOLD=$(abs $2) RUN=$(abs $3)
 module load synopsys/hspice/2026.03 >/dev/null 2>&1
-mkdir -p "$RUN" && cd "$RUN" && python3 "$B/gen_tb.py" "$SIM" 0.7 "$GOLD" || exit 1
+mkdir -p "$RUN" && cd "$RUN" && python3 "$B/gen_tb.py" "$SIM" 0.9 "$GOLD" || exit 1
 hspice -i neuron_tb.sp -o neuron_tb > hspice.out 2>&1   # -> neuron_tb.tr0, neuron_tb.lis
 cd "$B" && python3 analyze.py "$GOLD" "$RUN" > "$RUN/report.txt" 2>"$RUN/analyze.err"
 [ -n "$KEEP_TR0" ] || rm -f "$RUN/neuron_tb.tr0"
