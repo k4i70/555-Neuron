@@ -2,3 +2,4 @@
 - [ ] Make nmos all 3 fins
 - [ ] NOR3 6 -> 3 gates
 - [ ] Remove dummy gates
+- [ ] Move pulldown layout into the output stage, saves 1 gate
