@@ -87,7 +87,7 @@ for g in gates:
 
 # friendly hierarchical names
 HN = {'xdut.XI0': 'FRONT_A', 'xdut.XI1': 'FRONT_B', 'xdut.XI2': 'NCNT',
-      'xdut.XI3': 'UCNT', 'xdut.XI4': 'OUT'}
+      'xdut.XI3': 'UCNT', 'xdut.XI4': 'OUT', 'xdut.XI5': 'FRONT2'}
 def gname(g):
     p = g['path']
     for k, v in HN.items():

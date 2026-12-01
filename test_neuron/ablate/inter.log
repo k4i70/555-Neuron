@@ -1,0 +1,2 @@
+events 4860 tstop 972.4 ns (PEX, 17 probed nets)
+ablate/run_inter done: Functional check: 4860 events, 0 mismatches, 0 output glitches

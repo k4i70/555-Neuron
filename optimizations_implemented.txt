@@ -1,0 +1,9 @@
+NAND2 NMOS upsizing 2->3 fins
+Before:
+Z0 rise/fall was worst at 83.1/83.9ps
+Z1 rise/fall was worst at 77.8/67.3ps
+
+Headline: 83.0ps delay
+
+
+

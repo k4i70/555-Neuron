@@ -1,0 +1,2301 @@
+* Design:	NEURON
+* Created:	"Mon Nov 30 2026"
+* Vendor:	"Mentor Graphics Corporation"
+* Program:	"Calibre xACT 3D"
+* Version:	"v2017.4_19.14"
+* Corner Name: typical_27
+* Nominal Temperature: 25C
+* Circuit Temperature: 27C
+* 
+* Integrated TICER reduction is not enabled.
+* SHORT DELAY THRESHOLD: 2e-15
+* Fill Mode: NG
+* PEX REDUCE CC ABSOLUTE : 1
+* PEX REDUCE CC RELATIVE : 0.01
+* Delta transform mode : 344834
+
+* .include "NEURON.pex.netlist.pex"
+
+* Start of included file NEURON.pex.netlist.pex
+
+.subckt PM_NEURON%B1 VSS 18 6 12 3 1 4 5
+r1 18 19 1e-3
+r2 18 5 1e-3
+r3 17 19 1e-3
+r4 4 15 1e-3
+r5 4 17 1e-3
+r6 14 15 1e-3
+r7 1 9 1e-3
+r8 1 14 1e-3
+r9 12 11 1e-3
+r10 10 11 1e-3
+r11 9 10 1e-3
+r12 9 14 1e-3
+r13 8 9 1e-3
+r14 7 8 1e-3
+r15 6 7 1e-3
+r16 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI2/XI1/NET1 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI2/XI1/NET5 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI3/XI1/NET7 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI4/NET6 VSS 20 36 40 43 9 1 18 15 13 16 10 11 4 3
+r1 11 4 1e-3
+r2 43 11 1e-3
+r3 40 39 1e-3
+r4 38 39 1e-3
+r5 36 37 1e-3
+r6 34 37 1e-3
+r7 9 34 1e-3
+r8 9 38 1e-3
+r9 4 32 1e-3
+r10 1 29 1e-3
+r11 1 9 1e-3
+r12 32 33 1e-3
+r13 13 27 1e-3
+r14 13 33 1e-3
+r15 29 30 1e-3
+r16 15 26 1e-3
+r17 15 30 1e-3
+r18 17 25 1e-3
+r19 17 27 1e-3
+r20 18 26 1e-3
+r21 14 24 1e-3
+r22 14 25 1e-3
+r23 14 18 1e-3
+r24 16 23 1e-3
+r25 16 24 1e-3
+r26 22 23 1e-3
+r27 12 22 1e-3
+r28 3 12 1e-3
+r29 10 3 1e-3
+r30 20 10 1e-3
+.ends
+
+.subckt PM_NEURON%XI3/XI1/NET3 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI2/XI1/NET23 VSS 16 17 30 31 33 10 1 13 11 12 3 2
+r1 12 3 1e-3
+r2 33 12 1e-3
+r3 31 29 1e-3
+r4 2 29 1e-3
+r5 11 2 1e-3
+r6 30 11 1e-3
+r7 3 27 1e-3
+r8 2 22 1e-3
+r9 26 27 1e-3
+r10 25 26 1e-3
+r11 24 25 1e-3
+r12 23 24 1e-3
+r13 22 23 1e-3
+r14 21 22 1e-3
+r15 20 21 1e-3
+r16 19 20 1e-3
+r17 18 19 1e-3
+r18 13 18 1e-3
+r19 1 13 1e-3
+r20 17 15 1e-3
+r21 1 15 1e-3
+r22 10 1 1e-3
+r23 16 10 1e-3
+.ends
+
+.subckt PM_NEURON%XI3/XI3/NET1 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI3/XI3/NET5 VSS 6 7 3 1
+r1 6 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 7 3 1e-3
+.ends
+
+.subckt PM_NEURON%V3 VSS 24 30 53 55 58 59 13 3 20 5 15 21 14 16 4 18 22 19 12
++ 23 1
+r1 59 57 1e-3
+r2 3 57 1e-3
+r3 13 3 1e-3
+r4 58 13 1e-3
+r5 14 4 1e-3
+r6 55 14 1e-3
+r7 15 5 1e-3
+r8 53 15 1e-3
+r9 3 50 1e-3
+r10 4 20 1e-3
+r11 5 43 1e-3
+r12 50 51 1e-3
+r13 49 51 1e-3
+r14 48 49 1e-3
+r15 47 48 1e-3
+r16 46 47 1e-3
+r17 20 45 1e-3
+r18 20 46 1e-3
+r19 43 44 1e-3
+r20 16 42 1e-3
+r21 16 44 1e-3
+r22 17 39 1e-3
+r23 17 45 1e-3
+r24 41 42 1e-3
+r25 40 41 1e-3
+r26 22 40 1e-3
+r27 38 39 1e-3
+r28 37 38 1e-3
+r29 36 37 1e-3
+r30 21 36 1e-3
+r31 18 23 1e-3
+r32 18 21 1e-3
+r33 18 22 1e-3
+r34 23 34 1e-3
+r35 33 34 1e-3
+r36 32 33 1e-3
+r37 19 32 1e-3
+r38 1 27 1e-3
+r39 1 32 1e-3
+r40 30 29 1e-3
+r41 28 29 1e-3
+r42 27 28 1e-3
+r43 26 27 1e-3
+r44 25 26 1e-3
+r45 24 25 1e-3
+r46 24 12 1e-3
+.ends
+
+.subckt PM_NEURON%V1 VSS 32 38 80 82 85 86 14 23 21 16 22 5 29 18 3 28 15 19 25
++ 24 13 17 4 27 20 26 12 1
+r1 86 84 1e-3
+r2 3 84 1e-3
+r3 14 3 1e-3
+r4 85 14 1e-3
+r5 15 5 1e-3
+r6 82 15 1e-3
+r7 3 77 1e-3
+r8 5 21 1e-3
+r9 13 4 1e-3
+r10 80 13 1e-3
+r11 77 78 1e-3
+r12 76 78 1e-3
+r13 75 76 1e-3
+r14 74 75 1e-3
+r15 73 74 1e-3
+r16 21 72 1e-3
+r17 21 73 1e-3
+r18 4 70 1e-3
+r19 18 69 1e-3
+r20 18 72 1e-3
+r21 70 71 1e-3
+r22 16 22 1e-3
+r23 16 71 1e-3
+r24 68 69 1e-3
+r25 67 68 1e-3
+r26 66 67 1e-3
+r27 23 65 1e-3
+r28 23 66 1e-3
+r29 22 65 1e-3
+r30 64 65 1e-3
+r31 17 63 1e-3
+r32 17 64 1e-3
+r33 62 63 1e-3
+r34 61 62 1e-3
+r35 60 61 1e-3
+r36 24 60 1e-3
+r37 58 59 1e-3
+r38 58 61 1e-3
+r39 57 59 1e-3
+r40 28 57 1e-3
+r41 27 54 1e-3
+r42 27 28 1e-3
+r43 53 54 1e-3
+r44 52 53 1e-3
+r45 51 52 1e-3
+r46 29 50 1e-3
+r47 29 51 1e-3
+r48 49 50 1e-3
+r49 46 47 1e-3
+r50 46 49 1e-3
+r51 45 47 1e-3
+r52 25 45 1e-3
+r53 19 26 1e-3
+r54 19 25 1e-3
+r55 26 43 1e-3
+r56 20 41 1e-3
+r57 20 43 1e-3
+r58 40 41 1e-3
+r59 1 35 1e-3
+r60 1 40 1e-3
+r61 38 37 1e-3
+r62 36 37 1e-3
+r63 35 36 1e-3
+r64 35 40 1e-3
+r65 34 35 1e-3
+r66 33 34 1e-3
+r67 32 33 1e-3
+r68 32 12 1e-3
+.ends
+
+.subckt PM_NEURON%XI4/XI0/NET5 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%Z1 VSS 23 15 16 31 7 1 2 9 11 8 12
+r1 8 2 1e-3
+r2 31 8 1e-3
+r3 2 28 1e-3
+r4 28 29 1e-3
+r5 9 27 1e-3
+r6 9 29 1e-3
+r7 26 27 1e-3
+r8 25 26 1e-3
+r9 23 24 1e-3
+r10 23 22 1e-3
+r11 22 25 1e-3
+r12 21 24 1e-3
+r13 12 21 1e-3
+r14 10 20 1e-3
+r15 10 12 1e-3
+r16 19 20 1e-3
+r17 18 19 1e-3
+r18 17 18 1e-3
+r19 11 17 1e-3
+r20 1 11 1e-3
+r21 16 14 1e-3
+r22 1 14 1e-3
+r23 7 1 1e-3
+r24 15 7 1e-3
+.ends
+
+.subckt PM_NEURON%XA0 VSS 4 15 5 11 3 1
+r1 4 13 1e-3
+r2 1 8 1e-3
+r3 1 13 1e-3
+r4 11 10 1e-3
+r5 9 10 1e-3
+r6 8 9 1e-3
+r7 7 8 1e-3
+r8 6 7 1e-3
+r9 5 6 1e-3
+r10 5 3 1e-3
+r11 4 15 1e-3
+.ends
+
+.subckt PM_NEURON%WA0 VSS 4 5 11 3 1
+r1 4 13 1e-3
+r2 1 8 1e-3
+r3 1 13 1e-3
+r4 11 10 1e-3
+r5 9 10 1e-3
+r6 8 9 1e-3
+r7 7 8 1e-3
+r8 6 7 1e-3
+r9 5 6 1e-3
+r10 5 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI5/XI1/NET35 VSS 6 7 1 3
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI4/NET1 VSS 20 34 37 41 9 12 1 16 15 10 11 13 14 4 3
+r1 41 40 1e-3
+r2 39 40 1e-3
+r3 37 38 1e-3
+r4 35 38 1e-3
+r5 9 35 1e-3
+r6 9 39 1e-3
+r7 11 3 1e-3
+r8 34 11 1e-3
+r9 1 31 1e-3
+r10 1 9 1e-3
+r11 3 29 1e-3
+r12 15 31 1e-3
+r13 29 30 1e-3
+r14 12 26 1e-3
+r15 12 30 1e-3
+r16 28 31 1e-3
+r17 27 28 1e-3
+r18 16 27 1e-3
+r19 16 25 1e-3
+r20 25 26 1e-3
+r21 24 25 1e-3
+r22 14 23 1e-3
+r23 14 24 1e-3
+r24 22 23 1e-3
+r25 13 22 1e-3
+r26 13 19 1e-3
+r27 4 19 1e-3
+r28 10 19 1e-3
+r29 20 10 1e-3
+.ends
+
+.subckt PM_NEURON%XI4/NET9 VSS 25 43 57 60 18 20 21 15 17 13 9 1 16 19 14 4 12
++ 3 11 10
+r1 60 59 1e-3
+r2 57 58 1e-3
+r3 9 58 1e-3
+r4 9 59 1e-3
+r5 1 54 1e-3
+r6 1 9 1e-3
+r7 16 54 1e-3
+r8 51 54 1e-3
+r9 50 51 1e-3
+r10 19 49 1e-3
+r11 19 50 1e-3
+r12 48 49 1e-3
+r13 47 48 1e-3
+r14 46 47 1e-3
+r15 45 46 1e-3
+r16 44 45 1e-3
+r17 21 44 1e-3
+r18 18 41 1e-3
+r19 18 21 1e-3
+r20 11 3 1e-3
+r21 43 11 1e-3
+r22 40 41 1e-3
+r23 39 40 1e-3
+r24 20 38 1e-3
+r25 20 39 1e-3
+r26 3 12 1e-3
+r27 37 38 1e-3
+r28 17 37 1e-3
+r29 12 36 1e-3
+r30 14 33 1e-3
+r31 14 36 1e-3
+r32 14 17 1e-3
+r33 32 33 1e-3
+r34 31 32 1e-3
+r35 30 31 1e-3
+r36 29 30 1e-3
+r37 28 29 1e-3
+r38 15 27 1e-3
+r39 15 28 1e-3
+r40 26 27 1e-3
+r41 13 26 1e-3
+r42 4 13 1e-3
+r43 10 4 1e-3
+r44 25 10 1e-3
+.ends
+
+.subckt PM_NEURON%XI4/XI1/NET40 VSS 15 32 33 36 37 10 13 1 11 2 12 3
+r1 37 35 1e-3
+r2 3 35 1e-3
+r3 12 3 1e-3
+r4 36 12 1e-3
+r5 33 31 1e-3
+r6 2 31 1e-3
+r7 11 2 1e-3
+r8 32 11 1e-3
+r9 3 29 1e-3
+r10 2 21 1e-3
+r11 28 29 1e-3
+r12 27 28 1e-3
+r13 26 27 1e-3
+r14 25 26 1e-3
+r15 24 25 1e-3
+r16 23 24 1e-3
+r17 22 23 1e-3
+r18 21 22 1e-3
+r19 20 21 1e-3
+r20 19 20 1e-3
+r21 18 19 1e-3
+r22 17 18 1e-3
+r23 16 17 1e-3
+r24 13 16 1e-3
+r25 1 13 1e-3
+r26 15 14 1e-3
+r27 10 14 1e-3
+r28 1 10 1e-3
+.ends
+
+.subckt PM_NEURON%XI4/XI1/NET42 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI4/XI1/NET9 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI4/XI1/NET39 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI5/XI3/NET35 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI5/XI0/NET35 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XB0 VSS 13 5 11 3 4 1
+r1 14 15 1e-3
+r2 13 14 1e-3
+r3 13 4 1e-3
+r4 1 8 1e-3
+r5 1 15 1e-3
+r6 11 10 1e-3
+r7 9 10 1e-3
+r8 8 9 1e-3
+r9 7 8 1e-3
+r10 6 7 1e-3
+r11 5 6 1e-3
+r12 5 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI5/XI4/NET35 VSS 6 7 1 3
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%WB0 VSS 4 5 12 3 1
+r1 4 14 1e-3
+r2 1 9 1e-3
+r3 1 14 1e-3
+r4 12 11 1e-3
+r5 10 11 1e-3
+r6 9 10 1e-3
+r7 8 9 1e-3
+r8 7 8 1e-3
+r9 6 7 1e-3
+r10 5 6 1e-3
+r11 5 3 1e-3
+.ends
+
+.subckt PM_NEURON%Z0 VSS 31 20 21 37 49 50 12 15 1 2 16 10 11 17 3
+r1 50 48 1e-3
+r2 1 48 1e-3
+r3 12 1 1e-3
+r4 49 12 1e-3
+r5 1 46 1e-3
+r6 45 46 1e-3
+r7 44 45 1e-3
+r8 43 44 1e-3
+r9 42 43 1e-3
+r10 41 42 1e-3
+r11 40 41 1e-3
+r12 39 40 1e-3
+r13 38 39 1e-3
+r14 15 38 1e-3
+r15 14 35 1e-3
+r16 14 15 1e-3
+r17 11 3 1e-3
+r18 37 11 1e-3
+r19 34 35 1e-3
+r20 33 34 1e-3
+r21 32 33 1e-3
+r22 31 32 1e-3
+r23 31 30 1e-3
+r24 29 30 1e-3
+r25 28 29 1e-3
+r26 27 28 1e-3
+r27 17 27 1e-3
+r28 3 26 1e-3
+r29 13 26 1e-3
+r30 13 17 1e-3
+r31 25 26 1e-3
+r32 24 25 1e-3
+r33 23 24 1e-3
+r34 22 23 1e-3
+r35 16 22 1e-3
+r36 2 16 1e-3
+r37 21 19 1e-3
+r38 2 19 1e-3
+r39 10 2 1e-3
+r40 20 10 1e-3
+.ends
+
+.subckt PM_NEURON%XI5/XI2/NET3 VSS 11 20 21 2 8 1 9 7
+r1 21 19 1e-3
+r2 2 19 1e-3
+r3 8 2 1e-3
+r4 20 8 1e-3
+r5 2 17 1e-3
+r6 16 17 1e-3
+r7 15 16 1e-3
+r8 14 15 1e-3
+r9 13 14 1e-3
+r10 12 13 1e-3
+r11 9 12 1e-3
+r12 1 9 1e-3
+r13 11 10 1e-3
+r14 7 10 1e-3
+r15 1 7 1e-3
+.ends
+
+.subckt PM_NEURON%XI5/NET13 VSS 21 46 50 54 55 9 16 1 17 15 14 11 3 10 4
+r1 55 53 1e-3
+r2 3 53 1e-3
+r3 11 3 1e-3
+r4 54 11 1e-3
+r5 50 49 1e-3
+r6 48 49 1e-3
+r7 46 47 1e-3
+r8 44 47 1e-3
+r9 9 44 1e-3
+r10 9 48 1e-3
+r11 3 42 1e-3
+r12 1 38 1e-3
+r13 1 9 1e-3
+r14 42 43 1e-3
+r15 41 43 1e-3
+r16 40 41 1e-3
+r17 14 40 1e-3
+r18 37 38 1e-3
+r19 36 37 1e-3
+r20 35 36 1e-3
+r21 16 35 1e-3
+r22 13 30 1e-3
+r23 13 14 1e-3
+r24 34 36 1e-3
+r25 33 34 1e-3
+r26 32 33 1e-3
+r27 31 32 1e-3
+r28 17 31 1e-3
+r29 17 25 1e-3
+r30 29 30 1e-3
+r31 28 29 1e-3
+r32 27 28 1e-3
+r33 26 27 1e-3
+r34 25 26 1e-3
+r35 24 25 1e-3
+r36 15 23 1e-3
+r37 15 24 1e-3
+r38 22 23 1e-3
+r39 12 22 1e-3
+r40 4 22 1e-3
+r41 10 4 1e-3
+r42 21 10 1e-3
+.ends
+
+.subckt PM_NEURON%XI5/XI2/NET17 VSS 6 7 1 3
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI5/XI5/NET17 VSS 6 7 1 3
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%R1 VSS 50 54 94 98 132 133 136 137 139 18 27 40 5 17 7 39 22
++ 6 30 35 32 42 36 29 41 31 19 28 20 21 16 38 37 24 1 23 34 14 15 25 2 26 33
+r1 139 138 1e-3
+r2 17 138 1e-3
+r3 137 135 1e-3
+r4 6 135 1e-3
+r5 18 6 1e-3
+r6 136 18 1e-3
+r7 133 131 1e-3
+r8 7 131 1e-3
+r9 16 7 1e-3
+r10 132 16 1e-3
+r11 5 128 1e-3
+r12 6 123 1e-3
+r13 7 118 1e-3
+r14 128 129 1e-3
+r15 127 129 1e-3
+r16 126 127 1e-3
+r17 125 126 1e-3
+r18 123 124 1e-3
+r19 122 123 1e-3
+r20 122 125 1e-3
+r21 121 124 1e-3
+r22 120 121 1e-3
+r23 119 120 1e-3
+r24 27 119 1e-3
+r25 116 117 1e-3
+r26 116 118 1e-3
+r27 115 117 1e-3
+r28 114 115 1e-3
+r29 28 114 1e-3
+r30 21 112 1e-3
+r31 21 27 1e-3
+r32 19 110 1e-3
+r33 19 28 1e-3
+r34 111 112 1e-3
+r35 30 108 1e-3
+r36 30 111 1e-3
+r37 109 110 1e-3
+r38 29 109 1e-3
+r39 20 108 1e-3
+r40 20 29 1e-3
+r41 31 108 1e-3
+r42 22 104 1e-3
+r43 22 31 1e-3
+r44 32 103 1e-3
+r45 32 104 1e-3
+r46 100 101 1e-3
+r47 35 100 1e-3
+r48 35 103 1e-3
+r49 98 97 1e-3
+r50 96 97 1e-3
+r51 94 95 1e-3
+r52 92 95 1e-3
+r53 15 92 1e-3
+r54 15 96 1e-3
+r55 90 91 1e-3
+r56 90 101 1e-3
+r57 89 91 1e-3
+r58 88 89 1e-3
+r59 87 88 1e-3
+r60 40 87 1e-3
+r61 2 85 1e-3
+r62 2 15 1e-3
+r63 39 77 1e-3
+r64 39 40 1e-3
+r65 84 85 1e-3
+r66 83 84 1e-3
+r67 82 83 1e-3
+r68 81 82 1e-3
+r69 80 81 1e-3
+r70 33 80 1e-3
+r71 33 75 1e-3
+r72 26 75 1e-3
+r73 26 33 1e-3
+r74 76 77 1e-3
+r75 41 76 1e-3
+r76 41 73 1e-3
+r77 38 75 1e-3
+r78 73 74 1e-3
+r79 36 70 1e-3
+r80 36 74 1e-3
+r81 34 66 1e-3
+r82 34 38 1e-3
+r83 68 69 1e-3
+r84 68 70 1e-3
+r85 42 67 1e-3
+r86 42 69 1e-3
+r87 65 66 1e-3
+r88 64 65 1e-3
+r89 64 67 1e-3
+r90 62 64 1e-3
+r91 37 62 1e-3
+r92 25 60 1e-3
+r93 23 60 1e-3
+r94 60 64 1e-3
+r95 59 60 1e-3
+r96 58 59 1e-3
+r97 57 58 1e-3
+r98 56 57 1e-3
+r99 24 56 1e-3
+r100 1 52 1e-3
+r101 1 56 1e-3
+r102 54 53 1e-3
+r103 52 53 1e-3
+r104 51 52 1e-3
+r105 50 51 1e-3
+r106 50 14 1e-3
+r107 5 17 1e-3
+.ends
+
+.subckt PM_NEURON%WA1 VSS 7 12 18 32 36 2 1 8 5 6 9
+r1 36 35 1e-3
+r2 34 35 1e-3
+r3 32 33 1e-3
+r4 30 33 1e-3
+r5 6 30 1e-3
+r6 6 34 1e-3
+r7 2 27 1e-3
+r8 2 6 1e-3
+r9 26 27 1e-3
+r10 8 26 1e-3
+r11 24 27 1e-3
+r12 23 24 1e-3
+r13 22 23 1e-3
+r14 9 22 1e-3
+r15 9 20 1e-3
+r16 7 20 1e-3
+r17 1 15 1e-3
+r18 1 20 1e-3
+r19 18 17 1e-3
+r20 16 17 1e-3
+r21 15 16 1e-3
+r22 14 15 1e-3
+r23 13 14 1e-3
+r24 12 13 1e-3
+r25 12 5 1e-3
+.ends
+
+.subckt PM_NEURON%XA1 VSS 7 12 18 38 41 6 8 2 9 1 5
+r1 41 40 1e-3
+r2 38 39 1e-3
+r3 6 39 1e-3
+r4 6 40 1e-3
+r5 2 32 1e-3
+r6 2 6 1e-3
+r7 34 35 1e-3
+r8 33 34 1e-3
+r9 32 33 1e-3
+r10 8 32 1e-3
+r11 31 35 1e-3
+r12 30 31 1e-3
+r13 29 30 1e-3
+r14 28 29 1e-3
+r15 27 28 1e-3
+r16 26 27 1e-3
+r17 25 26 1e-3
+r18 9 25 1e-3
+r19 9 23 1e-3
+r20 22 23 1e-3
+r21 21 22 1e-3
+r22 20 21 1e-3
+r23 7 20 1e-3
+r24 1 15 1e-3
+r25 1 20 1e-3
+r26 18 17 1e-3
+r27 16 17 1e-3
+r28 15 16 1e-3
+r29 14 15 1e-3
+r30 13 14 1e-3
+r31 12 13 1e-3
+r32 12 5 1e-3
+.ends
+
+.subckt PM_NEURON%XB1 VSS 26 12 18 29 32 5 7 1 8 9 2 6
+r1 32 31 1e-3
+r2 29 30 1e-3
+r3 5 30 1e-3
+r4 5 31 1e-3
+r5 26 1 1e-3
+r6 1 5 1e-3
+r7 26 25 1e-3
+r8 7 25 1e-3
+r9 23 24 1e-3
+r10 26 23 1e-3
+r11 9 22 1e-3
+r12 9 24 1e-3
+r13 20 22 1e-3
+r14 8 20 1e-3
+r15 2 15 1e-3
+r16 2 20 1e-3
+r17 18 17 1e-3
+r18 16 17 1e-3
+r19 15 16 1e-3
+r20 14 15 1e-3
+r21 13 14 1e-3
+r22 12 13 1e-3
+r23 12 6 1e-3
+.ends
+
+.subckt PM_NEURON%XI2/XI2/NET43 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI5/XI5/NET3 VSS 11 20 21 2 9 1 7 8
+r1 21 19 1e-3
+r2 2 19 1e-3
+r3 8 2 1e-3
+r4 20 8 1e-3
+r5 2 17 1e-3
+r6 16 17 1e-3
+r7 15 16 1e-3
+r8 14 15 1e-3
+r9 13 14 1e-3
+r10 12 13 1e-3
+r11 9 12 1e-3
+r12 1 9 1e-3
+r13 11 10 1e-3
+r14 7 10 1e-3
+r15 1 7 1e-3
+.ends
+
+.subckt PM_NEURON%WB1 VSS 36 12 18 43 47 9 8 7 1 2 6 5
+r1 47 46 1e-3
+r2 45 46 1e-3
+r3 43 44 1e-3
+r4 41 44 1e-3
+r5 5 41 1e-3
+r6 5 45 1e-3
+r7 36 1 1e-3
+r8 1 5 1e-3
+r9 36 35 1e-3
+r10 34 35 1e-3
+r11 33 34 1e-3
+r12 32 33 1e-3
+r13 7 32 1e-3
+r14 30 31 1e-3
+r15 30 33 1e-3
+r16 29 31 1e-3
+r17 28 29 1e-3
+r18 27 28 1e-3
+r19 26 27 1e-3
+r20 9 25 1e-3
+r21 9 26 1e-3
+r22 23 24 1e-3
+r23 23 25 1e-3
+r24 8 20 1e-3
+r25 8 24 1e-3
+r26 2 15 1e-3
+r27 2 20 1e-3
+r28 18 17 1e-3
+r29 16 17 1e-3
+r30 15 16 1e-3
+r31 14 15 1e-3
+r32 13 14 1e-3
+r33 12 13 1e-3
+r34 12 6 1e-3
+.ends
+
+.subckt PM_NEURON%XI5/NET14 VSS 21 49 53 57 58 9 14 13 1 16 17 15 11 10 4 3
+r1 58 56 1e-3
+r2 3 56 1e-3
+r3 11 3 1e-3
+r4 57 11 1e-3
+r5 53 52 1e-3
+r6 51 52 1e-3
+r7 49 50 1e-3
+r8 47 50 1e-3
+r9 9 47 1e-3
+r10 9 51 1e-3
+r11 3 45 1e-3
+r12 1 38 1e-3
+r13 1 9 1e-3
+r14 45 46 1e-3
+r15 44 46 1e-3
+r16 43 44 1e-3
+r17 15 43 1e-3
+r18 39 40 1e-3
+r19 38 39 1e-3
+r20 14 38 1e-3
+r21 13 33 1e-3
+r22 13 15 1e-3
+r23 36 37 1e-3
+r24 36 40 1e-3
+r25 35 37 1e-3
+r26 17 34 1e-3
+r27 17 35 1e-3
+r28 32 33 1e-3
+r29 31 32 1e-3
+r30 30 31 1e-3
+r31 29 30 1e-3
+r32 28 29 1e-3
+r33 26 27 1e-3
+r34 26 34 1e-3
+r35 25 26 1e-3
+r36 25 28 1e-3
+r37 24 27 1e-3
+r38 16 23 1e-3
+r39 16 24 1e-3
+r40 22 23 1e-3
+r41 12 22 1e-3
+r42 4 22 1e-3
+r43 10 4 1e-3
+r44 21 10 1e-3
+.ends
+
+.subckt PM_NEURON%XI2/XI2/NET42 VSS 11 22 23 7 9 1 8 2
+r1 23 21 1e-3
+r2 2 21 1e-3
+r3 8 2 1e-3
+r4 22 8 1e-3
+r5 2 19 1e-3
+r6 18 19 1e-3
+r7 17 18 1e-3
+r8 16 17 1e-3
+r9 15 16 1e-3
+r10 14 15 1e-3
+r11 13 14 1e-3
+r12 12 13 1e-3
+r13 9 12 1e-3
+r14 1 9 1e-3
+r15 11 10 1e-3
+r16 7 10 1e-3
+r17 1 7 1e-3
+.ends
+
+.subckt PM_NEURON%XI3/XI2/NET40 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI3/XI2/NET3 VSS 11 24 25 8 2 9 7 1
+r1 25 23 1e-3
+r2 2 23 1e-3
+r3 8 2 1e-3
+r4 24 8 1e-3
+r5 2 21 1e-3
+r6 20 21 1e-3
+r7 19 20 1e-3
+r8 18 19 1e-3
+r9 17 18 1e-3
+r10 16 17 1e-3
+r11 15 16 1e-3
+r12 14 15 1e-3
+r13 13 14 1e-3
+r14 12 13 1e-3
+r15 9 12 1e-3
+r16 1 9 1e-3
+r17 11 10 1e-3
+r18 7 10 1e-3
+r19 1 7 1e-3
+.ends
+
+.subckt PM_NEURON%XI2/NET3 VSS 36 58 63 66 69 72 82 87 92 24 32 18 31 15 1 17 2
++ 16 30 22 27 25 21 28 29 4 9 10 26 20 23 19 3
+r1 92 91 1e-3
+r2 90 91 1e-3
+r3 89 90 1e-3
+r4 88 89 1e-3
+r5 87 88 1e-3
+r6 87 16 1e-3
+r7 82 83 1e-3
+r8 80 83 1e-3
+r9 15 80 1e-3
+r10 79 89 1e-3
+r11 2 79 1e-3
+r12 2 88 1e-3
+r13 1 76 1e-3
+r14 1 15 1e-3
+r15 78 79 1e-3
+r16 77 78 1e-3
+r17 76 77 1e-3
+r18 24 76 1e-3
+r19 74 76 1e-3
+r20 73 74 1e-3
+r21 30 73 1e-3
+r22 28 31 1e-3
+r23 28 30 1e-3
+r24 20 9 1e-3
+r25 72 20 1e-3
+r26 9 55 1e-3
+r27 69 68 1e-3
+r28 66 67 1e-3
+r29 18 67 1e-3
+r30 18 68 1e-3
+r31 63 62 1e-3
+r32 61 62 1e-3
+r33 60 61 1e-3
+r34 58 59 1e-3
+r35 17 59 1e-3
+r36 17 60 1e-3
+r37 29 53 1e-3
+r38 29 31 1e-3
+r39 55 56 1e-3
+r40 21 49 1e-3
+r41 21 56 1e-3
+r42 4 47 1e-3
+r43 4 18 1e-3
+r44 3 45 1e-3
+r45 3 17 1e-3
+r46 52 53 1e-3
+r47 51 52 1e-3
+r48 32 50 1e-3
+r49 32 51 1e-3
+r50 48 49 1e-3
+r51 25 41 1e-3
+r52 25 48 1e-3
+r53 46 47 1e-3
+r54 45 46 1e-3
+r55 44 45 1e-3
+r56 43 44 1e-3
+r57 42 43 1e-3
+r58 42 50 1e-3
+r59 27 42 1e-3
+r60 23 40 1e-3
+r61 23 41 1e-3
+r62 23 27 1e-3
+r63 26 39 1e-3
+r64 26 40 1e-3
+r65 38 39 1e-3
+r66 22 38 1e-3
+r67 22 35 1e-3
+r68 10 35 1e-3
+r69 19 35 1e-3
+r70 36 19 1e-3
+.ends
+
+.subckt PM_NEURON%NET21 VSS 38 68 69 90 93 103 106 2 30 21 29 20 12 26 25 11 31
++ 28 23 19 27 22 1 18 16 24 14 17 5 15 6 13
+r1 106 105 1e-3
+r2 103 104 1e-3
+r3 12 104 1e-3
+r4 12 105 1e-3
+r5 2 99 1e-3
+r6 2 12 1e-3
+r7 20 99 1e-3
+r8 97 98 1e-3
+r9 97 99 1e-3
+r10 96 98 1e-3
+r11 29 96 1e-3
+r12 24 88 1e-3
+r13 24 29 1e-3
+r14 93 92 1e-3
+r15 90 91 1e-3
+r16 11 91 1e-3
+r17 11 92 1e-3
+r18 87 88 1e-3
+r19 86 87 1e-3
+r20 85 86 1e-3
+r21 84 85 1e-3
+r22 83 84 1e-3
+r23 82 83 1e-3
+r24 81 82 1e-3
+r25 30 80 1e-3
+r26 30 81 1e-3
+r27 1 78 1e-3
+r28 1 11 1e-3
+r29 23 77 1e-3
+r30 23 80 1e-3
+r31 19 78 1e-3
+r32 76 77 1e-3
+r33 75 76 1e-3
+r34 28 75 1e-3
+r35 74 78 1e-3
+r36 73 74 1e-3
+r37 27 73 1e-3
+r38 22 71 1e-3
+r39 22 27 1e-3
+r40 22 28 1e-3
+r41 70 71 1e-3
+r42 31 70 1e-3
+r43 31 64 1e-3
+r44 69 67 1e-3
+r45 5 67 1e-3
+r46 14 5 1e-3
+r47 68 14 1e-3
+r48 64 65 1e-3
+r49 62 65 1e-3
+r50 61 62 1e-3
+r51 60 61 1e-3
+r52 26 60 1e-3
+r53 5 59 1e-3
+r54 21 55 1e-3
+r55 21 26 1e-3
+r56 58 59 1e-3
+r57 57 58 1e-3
+r58 56 57 1e-3
+r59 17 56 1e-3
+r60 54 55 1e-3
+r61 53 54 1e-3
+r62 52 53 1e-3
+r63 51 52 1e-3
+r64 25 51 1e-3
+r65 25 49 1e-3
+r66 16 48 1e-3
+r67 16 17 1e-3
+r68 49 50 1e-3
+r69 48 49 1e-3
+r70 47 50 1e-3
+r71 46 47 1e-3
+r72 45 46 1e-3
+r73 44 45 1e-3
+r74 43 44 1e-3
+r75 42 43 1e-3
+r76 41 42 1e-3
+r77 18 40 1e-3
+r78 18 41 1e-3
+r79 39 40 1e-3
+r80 15 39 1e-3
+r81 6 15 1e-3
+r82 13 6 1e-3
+r83 38 13 1e-3
+.ends
+
+.subckt PM_NEURON%NET6 VSS 44 66 67 98 101 104 107 115 120 31 35 29 13 34 26 33
++ 2 14 19 24 20 25 17 28 21 30 22 3 27 32 1 15 23 18 8 7 16
+r1 120 119 1e-3
+r2 118 119 1e-3
+r3 117 118 1e-3
+r4 115 116 1e-3
+r5 15 116 1e-3
+r6 15 117 1e-3
+r7 3 112 1e-3
+r8 3 15 1e-3
+r9 111 112 1e-3
+r10 110 111 1e-3
+r11 109 110 1e-3
+r12 27 109 1e-3
+r13 107 106 1e-3
+r14 104 105 1e-3
+r15 14 105 1e-3
+r16 14 106 1e-3
+r17 101 100 1e-3
+r18 98 99 1e-3
+r19 13 99 1e-3
+r20 13 100 1e-3
+r21 96 109 1e-3
+r22 95 96 1e-3
+r23 94 95 1e-3
+r24 93 94 1e-3
+r25 92 93 1e-3
+r26 34 88 1e-3
+r27 34 92 1e-3
+r28 2 26 1e-3
+r29 2 14 1e-3
+r30 1 84 1e-3
+r31 1 13 1e-3
+r32 88 89 1e-3
+r33 86 89 1e-3
+r34 26 78 1e-3
+r35 26 86 1e-3
+r36 84 85 1e-3
+r37 82 85 1e-3
+r38 25 81 1e-3
+r39 25 82 1e-3
+r40 21 77 1e-3
+r41 21 81 1e-3
+r42 33 78 1e-3
+r43 77 81 1e-3
+r44 32 77 1e-3
+r45 29 75 1e-3
+r46 29 33 1e-3
+r47 28 31 1e-3
+r48 28 32 1e-3
+r49 74 75 1e-3
+r50 73 74 1e-3
+r51 72 73 1e-3
+r52 71 72 1e-3
+r53 31 71 1e-3
+r54 70 71 1e-3
+r55 69 70 1e-3
+r56 68 69 1e-3
+r57 35 68 1e-3
+r58 35 62 1e-3
+r59 67 65 1e-3
+r60 7 65 1e-3
+r61 17 7 1e-3
+r62 66 17 1e-3
+r63 30 62 1e-3
+r64 7 61 1e-3
+r65 20 24 1e-3
+r66 20 62 1e-3
+r67 60 61 1e-3
+r68 59 60 1e-3
+r69 58 59 1e-3
+r70 22 56 1e-3
+r71 22 58 1e-3
+r72 55 56 1e-3
+r73 19 54 1e-3
+r74 19 55 1e-3
+r75 19 24 1e-3
+r76 53 54 1e-3
+r77 52 53 1e-3
+r78 51 52 1e-3
+r79 50 51 1e-3
+r80 49 50 1e-3
+r81 48 49 1e-3
+r82 47 48 1e-3
+r83 23 46 1e-3
+r84 23 47 1e-3
+r85 45 46 1e-3
+r86 18 45 1e-3
+r87 8 18 1e-3
+r88 16 8 1e-3
+r89 44 16 1e-3
+.ends
+
+.subckt PM_NEURON%R2 VSS 28 29 73 74 76 79 19 12 21 16 15 3 14 10 4 11 17 20 1
++ 18 9
+r1 79 78 1e-3
+r2 76 77 1e-3
+r3 9 77 1e-3
+r4 9 78 1e-3
+r5 1 69 1e-3
+r6 1 9 1e-3
+r7 74 72 1e-3
+r8 3 72 1e-3
+r9 11 3 1e-3
+r10 73 11 1e-3
+r11 17 69 1e-3
+r12 18 20 1e-3
+r13 3 64 1e-3
+r14 67 69 1e-3
+r15 66 67 1e-3
+r16 20 66 1e-3
+r17 20 60 1e-3
+r18 64 65 1e-3
+r19 63 65 1e-3
+r20 62 63 1e-3
+r21 14 62 1e-3
+r22 60 61 1e-3
+r23 59 61 1e-3
+r24 21 58 1e-3
+r25 21 59 1e-3
+r26 12 45 1e-3
+r27 12 14 1e-3
+r28 56 58 1e-3
+r29 55 56 1e-3
+r30 54 55 1e-3
+r31 53 54 1e-3
+r32 52 53 1e-3
+r33 51 52 1e-3
+r34 50 51 1e-3
+r35 49 50 1e-3
+r36 48 49 1e-3
+r37 47 48 1e-3
+r38 46 47 1e-3
+r39 19 46 1e-3
+r40 44 45 1e-3
+r41 43 44 1e-3
+r42 42 43 1e-3
+r43 41 42 1e-3
+r44 40 41 1e-3
+r45 39 40 1e-3
+r46 38 39 1e-3
+r47 37 38 1e-3
+r48 35 36 1e-3
+r49 35 37 1e-3
+r50 16 34 1e-3
+r51 16 36 1e-3
+r52 16 19 1e-3
+r53 13 33 1e-3
+r54 13 34 1e-3
+r55 32 33 1e-3
+r56 31 32 1e-3
+r57 30 31 1e-3
+r58 15 30 1e-3
+r59 4 15 1e-3
+r60 29 27 1e-3
+r61 4 27 1e-3
+r62 10 4 1e-3
+r63 28 10 1e-3
+.ends
+
+.subckt PM_NEURON%XI2/XI2/NET40 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI2/XI2/NET3 VSS 11 22 23 7 9 1 8 2
+r1 23 21 1e-3
+r2 2 21 1e-3
+r3 8 2 1e-3
+r4 22 8 1e-3
+r5 2 19 1e-3
+r6 18 19 1e-3
+r7 17 18 1e-3
+r8 16 17 1e-3
+r9 15 16 1e-3
+r10 14 15 1e-3
+r11 13 14 1e-3
+r12 12 13 1e-3
+r13 9 12 1e-3
+r14 1 9 1e-3
+r15 11 10 1e-3
+r16 7 10 1e-3
+r17 1 7 1e-3
+.ends
+
+.subckt PM_NEURON%NET19 VSS 60 86 87 90 95 103 128 131 154 157 160 163 52 45 37
++ 12 26 40 35 18 34 33 36 17 44 1 47 11 46 41 51 25 24 28 27 32 2 21 39 50 38
++ 30 42 31 29 48 5 4 3 49 19 20 43 23 22
+r1 163 162 1e-3
+r2 160 161 1e-3
+r3 21 161 1e-3
+r4 21 162 1e-3
+r5 5 152 1e-3
+r6 5 21 1e-3
+r7 29 30 1e-3
+r8 157 156 1e-3
+r9 154 155 1e-3
+r10 20 155 1e-3
+r11 20 156 1e-3
+r12 30 149 1e-3
+r13 30 152 1e-3
+r14 30 31 1e-3
+r15 4 144 1e-3
+r16 4 20 1e-3
+r17 148 149 1e-3
+r18 50 141 1e-3
+r19 50 148 1e-3
+r20 143 144 1e-3
+r21 39 142 1e-3
+r22 39 143 1e-3
+r23 140 141 1e-3
+r24 43 136 1e-3
+r25 43 140 1e-3
+r26 43 50 1e-3
+r27 138 142 1e-3
+r28 137 138 1e-3
+r29 49 137 1e-3
+r30 135 136 1e-3
+r31 134 135 1e-3
+r32 133 134 1e-3
+r33 48 133 1e-3
+r34 131 130 1e-3
+r35 128 129 1e-3
+r36 19 129 1e-3
+r37 19 130 1e-3
+r38 42 126 1e-3
+r39 42 48 1e-3
+r40 42 49 1e-3
+r41 3 124 1e-3
+r42 3 19 1e-3
+r43 47 126 1e-3
+r44 124 125 1e-3
+r45 38 121 1e-3
+r46 38 125 1e-3
+r47 41 120 1e-3
+r48 41 47 1e-3
+r49 119 120 1e-3
+r50 119 121 1e-3
+r51 46 119 1e-3
+r52 118 119 1e-3
+r53 117 118 1e-3
+r54 52 116 1e-3
+r55 52 117 1e-3
+r56 115 116 1e-3
+r57 114 115 1e-3
+r58 51 114 1e-3
+r59 112 114 1e-3
+r60 111 112 1e-3
+r61 110 111 1e-3
+r62 109 110 1e-3
+r63 108 109 1e-3
+r64 107 108 1e-3
+r65 45 107 1e-3
+r66 40 101 1e-3
+r67 40 45 1e-3
+r68 104 105 1e-3
+r69 103 104 1e-3
+r70 103 17 1e-3
+r71 100 101 1e-3
+r72 99 100 1e-3
+r73 44 98 1e-3
+r74 44 99 1e-3
+r75 1 88 1e-3
+r76 1 104 1e-3
+r77 1 105 1e-3
+r78 95 94 1e-3
+r79 93 94 1e-3
+r80 92 93 1e-3
+r81 91 92 1e-3
+r82 90 91 1e-3
+r83 90 18 1e-3
+r84 88 89 1e-3
+r85 88 98 1e-3
+r86 36 88 1e-3
+r87 87 85 1e-3
+r88 11 85 1e-3
+r89 23 11 1e-3
+r90 86 23 1e-3
+r91 83 92 1e-3
+r92 2 83 1e-3
+r93 2 91 1e-3
+r94 27 81 1e-3
+r95 27 89 1e-3
+r96 11 78 1e-3
+r97 81 83 1e-3
+r98 80 81 1e-3
+r99 37 80 1e-3
+r100 78 79 1e-3
+r101 77 79 1e-3
+r102 76 77 1e-3
+r103 32 76 1e-3
+r104 28 75 1e-3
+r105 28 37 1e-3
+r106 26 70 1e-3
+r107 26 32 1e-3
+r108 74 75 1e-3
+r109 73 74 1e-3
+r110 72 73 1e-3
+r111 71 72 1e-3
+r112 35 71 1e-3
+r113 34 70 1e-3
+r114 25 69 1e-3
+r115 25 34 1e-3
+r116 25 35 1e-3
+r117 68 69 1e-3
+r118 67 68 1e-3
+r119 66 67 1e-3
+r120 65 66 1e-3
+r121 64 65 1e-3
+r122 63 64 1e-3
+r123 33 62 1e-3
+r124 33 63 1e-3
+r125 61 62 1e-3
+r126 24 61 1e-3
+r127 12 61 1e-3
+r128 22 12 1e-3
+r129 60 22 1e-3
+.ends
+
+.subckt PM_NEURON%NET20 VSS 61 81 82 106 109 123 127 131 135 152 157 160 163 31
++ 46 39 40 47 36 37 44 45 35 34 32 5 41 3 33 49 4 2 42 21 18 50 20 48 19 30 38
++ 1 17 43 25 27 23 26 12 24 11 28 29 22
+r1 163 162 1e-3
+r2 160 161 1e-3
+r3 19 161 1e-3
+r4 19 162 1e-3
+r5 157 156 1e-3
+r6 155 156 1e-3
+r7 154 155 1e-3
+r8 152 153 1e-3
+r9 21 153 1e-3
+r10 21 154 1e-3
+r11 3 149 1e-3
+r12 3 19 1e-3
+r13 5 145 1e-3
+r14 5 21 1e-3
+r15 148 149 1e-3
+r16 147 148 1e-3
+r17 146 147 1e-3
+r18 33 146 1e-3
+r19 144 145 1e-3
+r20 143 144 1e-3
+r21 142 143 1e-3
+r22 35 142 1e-3
+r23 140 141 1e-3
+r24 140 146 1e-3
+r25 138 141 1e-3
+r26 137 142 1e-3
+r27 41 137 1e-3
+r28 41 138 1e-3
+r29 135 134 1e-3
+r30 133 134 1e-3
+r31 131 132 1e-3
+r32 129 132 1e-3
+r33 20 129 1e-3
+r34 20 133 1e-3
+r35 37 120 1e-3
+r36 37 137 1e-3
+r37 127 126 1e-3
+r38 125 126 1e-3
+r39 123 124 1e-3
+r40 121 124 1e-3
+r41 18 121 1e-3
+r42 18 125 1e-3
+r43 4 114 1e-3
+r44 4 20 1e-3
+r45 119 120 1e-3
+r46 118 119 1e-3
+r47 117 118 1e-3
+r48 116 117 1e-3
+r49 42 116 1e-3
+r50 2 111 1e-3
+r51 2 18 1e-3
+r52 34 114 1e-3
+r53 36 104 1e-3
+r54 36 42 1e-3
+r55 32 111 1e-3
+r56 109 108 1e-3
+r57 106 107 1e-3
+r58 17 107 1e-3
+r59 17 108 1e-3
+r60 104 114 1e-3
+r61 103 104 1e-3
+r62 102 103 1e-3
+r63 101 102 1e-3
+r64 100 101 1e-3
+r65 100 111 1e-3
+r66 40 100 1e-3
+r67 1 95 1e-3
+r68 1 17 1e-3
+r69 99 100 1e-3
+r70 98 99 1e-3
+r71 97 98 1e-3
+r72 50 97 1e-3
+r73 31 95 1e-3
+r74 45 92 1e-3
+r75 45 50 1e-3
+r76 93 95 1e-3
+r77 39 93 1e-3
+r78 91 92 1e-3
+r79 49 91 1e-3
+r80 90 93 1e-3
+r81 89 90 1e-3
+r82 88 89 1e-3
+r83 87 88 1e-3
+r84 86 87 1e-3
+r85 48 86 1e-3
+r86 44 85 1e-3
+r87 44 48 1e-3
+r88 44 49 1e-3
+r89 84 85 1e-3
+r90 83 84 1e-3
+r91 47 83 1e-3
+r92 82 80 1e-3
+r93 11 80 1e-3
+r94 23 11 1e-3
+r95 81 23 1e-3
+r96 43 46 1e-3
+r97 43 47 1e-3
+r98 11 76 1e-3
+r99 46 78 1e-3
+r100 76 77 1e-3
+r101 75 77 1e-3
+r102 74 75 1e-3
+r103 27 74 1e-3
+r104 70 78 1e-3
+r105 38 70 1e-3
+r106 25 67 1e-3
+r107 25 27 1e-3
+r108 68 70 1e-3
+r109 30 68 1e-3
+r110 66 67 1e-3
+r111 28 66 1e-3
+r112 26 65 1e-3
+r113 26 28 1e-3
+r114 26 30 1e-3
+r115 64 65 1e-3
+r116 29 63 1e-3
+r117 29 64 1e-3
+r118 62 63 1e-3
+r119 24 62 1e-3
+r120 12 62 1e-3
+r121 22 12 1e-3
+r122 61 22 1e-3
+.ends
+
+.subckt PM_NEURON%XI3/NET3 VSS 40 66 71 74 77 84 93 97 106 110 15 3 30 23 20 26
++ 29 21 17 35 34 28 33 25 1 4 24 31 18 16 10 27 32 22 9 19 2
+r1 110 109 1e-3
+r2 108 109 1e-3
+r3 106 107 1e-3
+r4 104 107 1e-3
+r5 18 104 1e-3
+r6 18 108 1e-3
+r7 4 103 1e-3
+r8 4 18 1e-3
+r9 102 103 1e-3
+r10 24 101 1e-3
+r11 24 102 1e-3
+r12 24 30 1e-3
+r13 100 101 1e-3
+r14 99 100 1e-3
+r15 29 99 1e-3
+r16 97 96 1e-3
+r17 95 96 1e-3
+r18 93 94 1e-3
+r19 91 94 1e-3
+r20 15 91 1e-3
+r21 15 95 1e-3
+r22 90 99 1e-3
+r23 89 90 1e-3
+r24 88 89 1e-3
+r25 87 88 1e-3
+r26 86 87 1e-3
+r27 85 86 1e-3
+r28 34 85 1e-3
+r29 1 79 1e-3
+r30 1 15 1e-3
+r31 20 9 1e-3
+r32 84 20 1e-3
+r33 31 64 1e-3
+r34 31 34 1e-3
+r35 25 79 1e-3
+r36 77 76 1e-3
+r37 74 75 1e-3
+r38 17 75 1e-3
+r39 17 76 1e-3
+r40 71 70 1e-3
+r41 69 70 1e-3
+r42 68 69 1e-3
+r43 66 67 1e-3
+r44 16 67 1e-3
+r45 16 68 1e-3
+r46 9 56 1e-3
+r47 63 64 1e-3
+r48 63 79 1e-3
+r49 62 63 1e-3
+r50 61 62 1e-3
+r51 60 61 1e-3
+r52 59 60 1e-3
+r53 33 59 1e-3
+r54 3 54 1e-3
+r55 3 17 1e-3
+r56 2 52 1e-3
+r57 2 16 1e-3
+r58 56 57 1e-3
+r59 21 50 1e-3
+r60 21 57 1e-3
+r61 32 48 1e-3
+r62 32 33 1e-3
+r63 53 54 1e-3
+r64 52 53 1e-3
+r65 51 52 1e-3
+r66 28 47 1e-3
+r67 28 51 1e-3
+r68 49 50 1e-3
+r69 26 49 1e-3
+r70 35 47 1e-3
+r71 35 45 1e-3
+r72 35 48 1e-3
+r73 23 47 1e-3
+r74 23 26 1e-3
+r75 45 46 1e-3
+r76 45 47 1e-3
+r77 44 46 1e-3
+r78 27 43 1e-3
+r79 27 44 1e-3
+r80 42 43 1e-3
+r81 22 42 1e-3
+r82 22 39 1e-3
+r83 10 39 1e-3
+r84 19 39 1e-3
+r85 40 19 1e-3
+.ends
+
+.subckt PM_NEURON%V2 VSS 36 42 89 90 93 94 97 101 14 16 19 6 28 21 5 18 13 22
++ 15 20 12 23 32 31 17 25 29 26 30 2 24 11 27 1
+r1 101 100 1e-3
+r2 99 100 1e-3
+r3 97 98 1e-3
+r4 95 98 1e-3
+r5 12 95 1e-3
+r6 12 99 1e-3
+r7 94 92 1e-3
+r8 6 92 1e-3
+r9 13 6 1e-3
+r10 93 13 1e-3
+r11 90 88 1e-3
+r12 5 88 1e-3
+r13 14 5 1e-3
+r14 89 14 1e-3
+r15 2 85 1e-3
+r16 2 12 1e-3
+r17 6 83 1e-3
+r18 5 79 1e-3
+r19 24 85 1e-3
+r20 83 84 1e-3
+r21 82 84 1e-3
+r22 81 82 1e-3
+r23 19 81 1e-3
+r24 79 80 1e-3
+r25 78 80 1e-3
+r26 77 78 1e-3
+r27 18 77 1e-3
+r28 76 85 1e-3
+r29 75 76 1e-3
+r30 74 75 1e-3
+r31 32 74 1e-3
+r32 17 72 1e-3
+r33 17 19 1e-3
+r34 15 69 1e-3
+r35 15 18 1e-3
+r36 27 65 1e-3
+r37 27 32 1e-3
+r38 71 72 1e-3
+r39 70 71 1e-3
+r40 21 60 1e-3
+r41 21 70 1e-3
+r42 68 69 1e-3
+r43 67 68 1e-3
+r44 66 67 1e-3
+r45 20 66 1e-3
+r46 64 65 1e-3
+r47 63 64 1e-3
+r48 62 63 1e-3
+r49 61 62 1e-3
+r50 30 61 1e-3
+r51 16 22 1e-3
+r52 16 60 1e-3
+r53 16 20 1e-3
+r54 25 57 1e-3
+r55 25 30 1e-3
+r56 22 58 1e-3
+r57 56 57 1e-3
+r58 29 56 1e-3
+r59 54 55 1e-3
+r60 54 58 1e-3
+r61 53 55 1e-3
+r62 52 53 1e-3
+r63 51 52 1e-3
+r64 50 51 1e-3
+r65 28 50 1e-3
+r66 26 31 1e-3
+r67 26 28 1e-3
+r68 26 29 1e-3
+r69 48 49 1e-3
+r70 31 48 1e-3
+r71 46 49 1e-3
+r72 45 46 1e-3
+r73 44 45 1e-3
+r74 23 44 1e-3
+r75 1 39 1e-3
+r76 1 44 1e-3
+r77 42 41 1e-3
+r78 40 41 1e-3
+r79 39 40 1e-3
+r80 38 39 1e-3
+r81 37 38 1e-3
+r82 36 37 1e-3
+r83 36 11 1e-3
+.ends
+
+.subckt PM_NEURON%XI3/XI2/NET43 VSS 6 7 3 1
+r1 7 5 1e-3
+r2 1 5 1e-3
+r3 3 1 1e-3
+r4 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI3/XI2/NET42 VSS 11 24 25 8 2 9 7 1
+r1 25 23 1e-3
+r2 2 23 1e-3
+r3 8 2 1e-3
+r4 24 8 1e-3
+r5 2 21 1e-3
+r6 20 21 1e-3
+r7 19 20 1e-3
+r8 18 19 1e-3
+r9 17 18 1e-3
+r10 16 17 1e-3
+r11 15 16 1e-3
+r12 14 15 1e-3
+r13 13 14 1e-3
+r14 12 13 1e-3
+r15 9 12 1e-3
+r16 1 9 1e-3
+r17 11 10 1e-3
+r18 7 10 1e-3
+r19 1 7 1e-3
+.ends
+
+.subckt PM_NEURON%Z2 VSS 12 8
+r1 12 13 1e-3
+r2 12 6 1e-3
+r3 11 13 1e-3
+r4 10 11 1e-3
+r5 9 10 1e-3
+r6 5 9 1e-3
+r7 1 9 1e-3
+r8 4 1 1e-3
+r9 8 4 1e-3
+.ends
+
+.subckt PM_NEURON%NET1 VSS 8
+r1 6 11 1e-3
+r2 10 11 1e-3
+r3 9 10 1e-3
+r4 5 9 1e-3
+r5 1 9 1e-3
+r6 4 1 1e-3
+r7 8 4 1e-3
+.ends
+
+.subckt PM_NEURON%B0 VSS 19 6 12 3 5 1 4
+r1 19 20 1e-3
+r2 19 5 1e-3
+r3 17 20 1e-3
+r4 16 17 1e-3
+r5 15 16 1e-3
+r6 4 15 1e-3
+r7 14 15 1e-3
+r8 1 9 1e-3
+r9 1 14 1e-3
+r10 12 11 1e-3
+r11 10 11 1e-3
+r12 9 10 1e-3
+r13 9 14 1e-3
+r14 8 9 1e-3
+r15 7 8 1e-3
+r16 6 7 1e-3
+r17 6 3 1e-3
+.ends
+
+.subckt PM_NEURON%XI2/XI1/NET27 VSS 15 27 28 31 32 11 13 10 1 12 3 2
+r1 32 30 1e-3
+r2 3 30 1e-3
+r3 12 3 1e-3
+r4 31 12 1e-3
+r5 28 26 1e-3
+r6 2 26 1e-3
+r7 11 2 1e-3
+r8 27 11 1e-3
+r9 3 24 1e-3
+r10 2 19 1e-3
+r11 23 24 1e-3
+r12 22 23 1e-3
+r13 21 22 1e-3
+r14 20 21 1e-3
+r15 19 20 1e-3
+r16 18 19 1e-3
+r17 17 18 1e-3
+r18 16 17 1e-3
+r19 13 16 1e-3
+r20 1 13 1e-3
+r21 15 14 1e-3
+r22 10 14 1e-3
+r23 1 10 1e-3
+.ends
+
+
+* End of included file NEURON.pex.netlist.pex
+
+
+
+*
+.SUBCKT NEURON VSS VDD XA1 XA0 WA1 WA0 WB1 XB1 XB0 WB0 B1 B0 Z0 Z1 Z2
+*
+* VSS VSS
+* VDD VDD
+* XA1 XA1
+* XA0 XA0
+* WA1 WA1
+* WA0 WA0
+* WB1 WB1
+* XB1 XB1
+* XB0 XB0
+* WB0 WB0
+* B1 B1
+* B0 B0
+* Z0 Z0
+* Z1 Z1
+* Z2 Z2
+*
+*
+
+MXI2/XI1/MM4 N_XI2/XI1/MM4_d N_XI2/XI1/MM4_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI2/XI1/MM1 N_XI2/XI1/MM1_d N_XI2/XI1/MM1_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI2/XI1/MM2 N_XI2/XI1/MM2_d N_XI2/XI1/MM2_g N_XI2/XI1/MM2_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI2/XI1/MM3 N_XI2/XI1/MM3_d N_XI2/XI1/MM3_g N_XI2/XI1/MM3_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI2/XI1/MM0 N_XI2/XI1/MM0_d N_XI2/XI1/MM0_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI3/XI1/MM5 N_XI3/XI1/MM5_d N_XI3/XI1/MM5_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI3/XI1/MM4 N_XI3/XI1/MM4_d N_XI3/XI1/MM4_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI3/XI1/MM3 N_XI3/XI1/MM3_d N_XI3/XI1/MM3_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI3/XI3/MM0 N_XI3/XI3/MM0_d N_XI3/XI3/MM0_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI3/XI3/MM1 N_XI3/XI3/MM1_d N_XI3/XI3/MM1_g N_XI3/XI3/MM1_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI3/XI3/MM2 N_XI3/XI3/MM2_d N_XI3/XI3/MM2_g N_XI3/XI3/MM2_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI4/XI1/MM1 N_XI4/XI1/MM1_d N_XI4/XI1/MM1_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI4/XI1/MM2 N_XI4/XI1/MM2_d N_XI4/XI1/MM2_g N_XI4/XI1/MM2_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI4/XI1/MM4 N_XI4/XI1/MM4_d N_XI4/XI1/MM4_g N_XI4/XI1/MM4_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI4/XI1/MM3 N_XI4/XI1/MM3_d N_XI4/XI1/MM3_g N_XI4/XI1/MM3_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI4/XI0/MM1 N_XI4/XI0/MM1_d N_XI4/XI0/MM1_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI4/XI1/MM0 N_XI4/XI1/MM0_d N_XI4/XI1/MM0_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI4/XI0/MM3 N_XI4/XI0/MM3_d N_XI4/XI0/MM3_g N_XI4/XI0/MM3_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI2/XI1/MM7 N_XI2/XI1/MM7_d N_XI2/XI1/MM7_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI2/XI1/MM7@2 N_XI2/XI1/MM7@2_d N_XI2/XI1/MM7@2_g VSS VSS nmos_rvt L=2e-08
++ W=5.4e-08 nfin=2
+MXI2/XI1/MM9 N_XI2/XI1/MM9_d N_XI2/XI1/MM9_g N_XI2/XI1/MM9_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI2/XI1/MM9@2 N_XI2/XI1/MM9@2_d N_XI2/XI1/MM9@2_g N_XI2/XI1/MM9@2_s VSS
++ nmos_rvt L=2e-08 W=5.4e-08 nfin=2
+MXI2/XI1/MM6 N_XI2/XI1/MM6_d N_XI2/XI1/MM6_g N_XI2/XI1/MM6_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI2/XI1/MM5 N_XI2/XI1/MM5_d N_XI2/XI1/MM5_g N_XI2/XI1/MM5_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI2/XI1/MM8 N_XI2/XI1/MM8_d N_XI2/XI1/MM8_g N_XI2/XI1/MM8_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI3/XI1/MM2 N_XI3/XI1/MM2_d N_XI3/XI1/MM2_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI3/XI1/MM1 N_XI3/XI1/MM1_d N_XI3/XI1/MM1_g N_XI3/XI1/MM1_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI3/XI1/MM0 N_XI3/XI1/MM0_d N_XI3/XI1/MM0_g N_XI3/XI1/MM0_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI3/XI3/MM5 N_XI3/XI3/MM5_d N_XI3/XI3/MM5_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI3/XI3/MM4 N_XI3/XI3/MM4_d N_XI3/XI3/MM4_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI3/XI3/MM3 N_XI3/XI3/MM3_d N_XI3/XI3/MM3_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI4/XI1/MM8 N_XI4/XI1/MM8_d N_XI4/XI1/MM8_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI4/XI1/MM7 N_XI4/XI1/MM7_d N_XI4/XI1/MM7_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI4/XI1/MM6 N_XI4/XI1/MM6_d N_XI4/XI1/MM6_g N_XI4/XI1/MM6_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI4/XI1/MM9 N_XI4/XI1/MM9_d N_XI4/XI1/MM9_g N_XI4/XI1/MM9_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI4/XI0/MM0 N_XI4/XI0/MM0_d N_XI4/XI0/MM0_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI4/XI1/MM5 N_XI4/XI1/MM5_d N_XI4/XI1/MM5_g N_XI4/XI1/MM5_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI4/XI0/MM2 N_XI4/XI0/MM2_d N_XI4/XI0/MM2_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI5/XI0/MM3 N_XI5/XI0/MM3_d N_XI5/XI0/MM3_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI5/XI0/MM4 N_XI5/XI0/MM4_d N_XI5/XI0/MM4_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI5/XI0/MM1 N_XI5/XI0/MM1_d N_XI5/XI0/MM1_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI5/XI0/MM0 N_XI5/XI0/MM0_d N_XI5/XI0/MM0_g N_XI5/XI0/MM0_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI5/XI1/MM3 N_XI5/XI1/MM3_d N_XI5/XI1/MM3_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI5/XI1/MM4 N_XI5/XI1/MM4_d N_XI5/XI1/MM4_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI5/XI1/MM1 N_XI5/XI1/MM1_d N_XI5/XI1/MM1_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI5/XI1/MM0 N_XI5/XI1/MM0_d N_XI5/XI1/MM0_g N_XI5/XI1/MM0_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI5/XI4/MM3 N_XI5/XI4/MM3_d N_XI5/XI4/MM3_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI5/XI4/MM4 N_XI5/XI4/MM4_d N_XI5/XI4/MM4_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI5/XI4/MM1 N_XI5/XI4/MM1_d N_XI5/XI4/MM1_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI5/XI4/MM0 N_XI5/XI4/MM0_d N_XI5/XI4/MM0_g N_XI5/XI4/MM0_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI5/XI3/MM3 N_XI5/XI3/MM3_d N_XI5/XI3/MM3_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI5/XI3/MM4 N_XI5/XI3/MM4_d N_XI5/XI3/MM4_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI5/XI3/MM1 N_XI5/XI3/MM1_d N_XI5/XI3/MM1_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI5/XI3/MM0 N_XI5/XI3/MM0_d N_XI5/XI3/MM0_g N_XI5/XI3/MM0_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI5/XI2/MM4 N_XI5/XI2/MM4_d N_XI5/XI2/MM4_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI5/XI2/MM5 N_XI5/XI2/MM5_d N_XI5/XI2/MM5_g N_XI5/XI2/MM5_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI5/XI2/MM3 N_XI5/XI2/MM3_d N_XI5/XI2/MM3_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI5/XI2/MM2 N_XI5/XI2/MM2_d N_XI5/XI2/MM2_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI5/XI2/MM1 N_XI5/XI2/MM1_d N_XI5/XI2/MM1_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI5/XI2/MM0 N_XI5/XI2/MM0_d N_XI5/XI2/MM0_g N_XI5/XI2/MM0_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI5/XI5/MM4 N_XI5/XI5/MM4_d N_XI5/XI5/MM4_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI5/XI5/MM5 N_XI5/XI5/MM5_d N_XI5/XI5/MM5_g N_XI5/XI5/MM5_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI5/XI5/MM3 N_XI5/XI5/MM3_d N_XI5/XI5/MM3_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI5/XI5/MM2 N_XI5/XI5/MM2_d N_XI5/XI5/MM2_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI5/XI5/MM1 N_XI5/XI5/MM1_d N_XI5/XI5/MM1_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI5/XI5/MM0 N_XI5/XI5/MM0_d N_XI5/XI5/MM0_g N_XI5/XI5/MM0_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI2/XI0/MM1 N_XI2/XI0/MM1_d N_XI2/XI0/MM1_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI2/XI0/MM0 N_XI2/XI0/MM0_d N_XI2/XI0/MM0_g VSS VSS nmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI3/XI0/MM1 N_XI3/XI0/MM1_d N_XI3/XI0/MM1_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI3/XI0/MM0 N_XI3/XI0/MM0_d N_XI3/XI0/MM0_g VSS VSS nmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI4/XI4/MM1 N_XI4/XI4/MM1_d N_XI4/XI4/MM1_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI4/XI4/MM0 N_XI4/XI4/MM0_d N_XI4/XI4/MM0_g VSS VSS nmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI4/XI3/MM1 N_XI4/XI3/MM1_d N_XI4/XI3/MM1_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI4/XI3/MM0 N_XI4/XI3/MM0_d N_XI4/XI3/MM0_g VSS VSS nmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI4/XI2/MM1 N_XI4/XI2/MM1_d N_XI4/XI2/MM1_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI4/XI2/MM0 N_XI4/XI2/MM0_d N_XI4/XI2/MM0_g VSS VSS nmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI2/XI2/MM4 N_XI2/XI2/MM4_d N_XI2/XI2/MM4_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI2/XI2/MM0 N_XI2/XI2/MM0_d N_XI2/XI2/MM0_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI2/XI2/MM3 N_XI2/XI2/MM3_d N_XI2/XI2/MM3_g N_XI2/XI2/MM3_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI2/XI2/MM2 N_XI2/XI2/MM2_d N_XI2/XI2/MM2_g N_XI2/XI2/MM2_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI2/XI2/MM1 N_XI2/XI2/MM1_d N_XI2/XI2/MM1_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI2/XI2/MM7 N_XI2/XI2/MM7_d N_XI2/XI2/MM7_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI2/XI2/MM6 N_XI2/XI2/MM6_d N_XI2/XI2/MM6_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI2/XI2/MM5 N_XI2/XI2/MM5_d N_XI2/XI2/MM5_g N_XI2/XI2/MM5_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI2/XI2/MM8 N_XI2/XI2/MM8_d N_XI2/XI2/MM8_g N_XI2/XI2/MM8_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI2/XI2/MM9 N_XI2/XI2/MM9_d N_XI2/XI2/MM9_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI3/XI2/MM4 N_XI3/XI2/MM4_d N_XI3/XI2/MM4_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI3/XI2/MM0 N_XI3/XI2/MM0_d N_XI3/XI2/MM0_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI3/XI2/MM3 N_XI3/XI2/MM3_d N_XI3/XI2/MM3_g N_XI3/XI2/MM3_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI3/XI2/MM2 N_XI3/XI2/MM2_d N_XI3/XI2/MM2_g N_XI3/XI2/MM2_s VDD pmos_rvt
++ L=2e-08 W=8.1e-08 nfin=3
+MXI3/XI2/MM1 N_XI3/XI2/MM1_d N_XI3/XI2/MM1_g VDD VDD pmos_rvt L=2e-08 W=8.1e-08
++ nfin=3
+MXI3/XI2/MM7 N_XI3/XI2/MM7_d N_XI3/XI2/MM7_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI3/XI2/MM6 N_XI3/XI2/MM6_d N_XI3/XI2/MM6_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI3/XI2/MM5 N_XI3/XI2/MM5_d N_XI3/XI2/MM5_g N_XI3/XI2/MM5_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI3/XI2/MM8 N_XI3/XI2/MM8_d N_XI3/XI2/MM8_g N_XI3/XI2/MM8_s VSS nmos_rvt
++ L=2e-08 W=5.4e-08 nfin=2
+MXI3/XI2/MM9 N_XI3/XI2/MM9_d N_XI3/XI2/MM9_g VSS VSS nmos_rvt L=2e-08 W=5.4e-08
++ nfin=2
+MXI7/MM0 N_XI7/MM0_d VDD VSS VSS nmos_rvt L=2e-08 W=8.1e-08 nfin=3
+MXI6/MM0 N_XI6/MM0_d VDD VSS VSS nmos_rvt L=2e-08 W=8.1e-08 nfin=3
+
+
+* .include "NEURON.pex.netlist.pxi"
+
+* Start of included file NEURON.pex.netlist.pxi
+x_PM_NEURON%B1 VSS B1 N_XI2/XI0/MM1_g N_XI2/XI0/MM0_g N_B1_3 N_B1_1 N_B1_4
++ N_B1_5 PM_NEURON%B1
+x_PM_NEURON%XI2/XI1/NET1 VSS N_XI2/XI1/MM3_s N_XI2/XI1/MM0_d N_XI2/XI1/NET1_3
++ N_XI2/XI1/NET1_1 PM_NEURON%XI2/XI1/NET1
+x_PM_NEURON%XI2/XI1/NET5 VSS N_XI2/XI1/MM1_d N_XI2/XI1/MM2_s N_XI2/XI1/NET5_3
++ N_XI2/XI1/NET5_1 PM_NEURON%XI2/XI1/NET5
+x_PM_NEURON%XI3/XI1/NET7 VSS N_XI3/XI1/MM2_d N_XI3/XI1/MM1_s N_XI3/XI1/NET7_3
++ N_XI3/XI1/NET7_1 PM_NEURON%XI3/XI1/NET7
+x_PM_NEURON%XI4/NET6 VSS N_XI4/XI4/MM0_d N_XI4/XI1/MM8_g N_XI4/XI1/MM1_g
++ N_XI4/XI4/MM1_d N_XI4/NET6_9 N_XI4/NET6_1 N_XI4/NET6_18 N_XI4/NET6_15
++ N_XI4/NET6_13 N_XI4/NET6_16 N_XI4/NET6_10 N_XI4/NET6_11 N_XI4/NET6_4
++ N_XI4/NET6_3 PM_NEURON%XI4/NET6
+x_PM_NEURON%XI3/XI1/NET3 VSS N_XI3/XI1/MM1_d N_XI3/XI1/MM0_s N_XI3/XI1/NET3_3
++ N_XI3/XI1/NET3_1 PM_NEURON%XI3/XI1/NET3
+x_PM_NEURON%XI2/XI1/NET23 VSS N_XI2/XI1/MM9_d N_XI2/XI1/MM9@2_d N_XI2/XI1/MM6_d
++ N_XI2/XI1/MM5_s N_XI2/XI1/MM8_s N_XI2/XI1/NET23_10 N_XI2/XI1/NET23_1
++ N_XI2/XI1/NET23_13 N_XI2/XI1/NET23_11 N_XI2/XI1/NET23_12 N_XI2/XI1/NET23_3
++ N_XI2/XI1/NET23_2 PM_NEURON%XI2/XI1/NET23
+x_PM_NEURON%XI3/XI3/NET1 VSS N_XI3/XI3/MM0_d N_XI3/XI3/MM1_s N_XI3/XI3/NET1_3
++ N_XI3/XI3/NET1_1 PM_NEURON%XI3/XI3/NET1
+x_PM_NEURON%XI3/XI3/NET5 VSS N_XI3/XI3/MM2_s N_XI3/XI3/MM1_d N_XI3/XI3/NET5_3
++ N_XI3/XI3/NET5_1 PM_NEURON%XI3/XI3/NET5
+x_PM_NEURON%V3 VSS N_XI4/XI4/MM0_g N_XI4/XI4/MM1_g N_XI3/XI3/MM2_d
++ N_XI3/XI3/MM3_d N_XI3/XI3/MM5_d N_XI3/XI3/MM4_d N_V3_13 N_V3_3 N_V3_20 N_V3_5
++ N_V3_15 N_V3_21 N_V3_14 N_V3_16 N_V3_4 N_V3_18 N_V3_22 N_V3_19 N_V3_12
++ N_V3_23 N_V3_1 PM_NEURON%V3
+x_PM_NEURON%V1 VSS N_XI4/XI3/MM1_g N_XI4/XI3/MM0_g N_XI3/XI1/MM0_d
++ N_XI3/XI1/MM3_d N_XI3/XI1/MM5_d N_XI3/XI1/MM4_d N_V1_14 N_V1_23 N_V1_21
++ N_V1_16 N_V1_22 N_V1_5 N_V1_29 N_V1_18 N_V1_3 N_V1_28 N_V1_15 N_V1_19 N_V1_25
++ N_V1_24 N_V1_13 N_V1_17 N_V1_4 N_V1_27 N_V1_20 N_V1_26 N_V1_12 N_V1_1
++ PM_NEURON%V1
+x_PM_NEURON%XI4/XI0/NET5 VSS N_XI4/XI0/MM1_d N_XI4/XI0/MM3_s N_XI4/XI0/NET5_3
++ N_XI4/XI0/NET5_1 PM_NEURON%XI4/XI0/NET5
+x_PM_NEURON%Z1 VSS Z1 N_XI4/XI0/MM0_d N_XI4/XI0/MM2_d N_XI4/XI0/MM3_d N_Z1_7
++ N_Z1_1 N_Z1_2 N_Z1_9 N_Z1_11 N_Z1_8 N_Z1_12 PM_NEURON%Z1
+x_PM_NEURON%XA0 VSS XA0 XA0 N_XI5/XI1/MM3_g N_XI5/XI1/MM1_g N_XA0_3 N_XA0_1
++ PM_NEURON%XA0
+x_PM_NEURON%WA0 VSS WA0 N_XI5/XI1/MM4_g N_XI5/XI1/MM0_g N_WA0_3 N_WA0_1
++ PM_NEURON%WA0
+cc_325 WA0 XA0 0.00134467f $X=0.137 $Y=0.418
+x_PM_NEURON%XI5/XI1/NET35 VSS N_XI5/XI1/MM1_d N_XI5/XI1/MM0_s N_XI5/XI1/NET35_1
++ N_XI5/XI1/NET35_3 PM_NEURON%XI5/XI1/NET35
+x_PM_NEURON%XI4/NET1 VSS N_XI4/XI2/MM0_d N_XI4/XI2/MM1_d N_XI4/XI0/MM3_g
++ N_XI4/XI0/MM2_g N_XI4/NET1_9 N_XI4/NET1_12 N_XI4/NET1_1 N_XI4/NET1_16
++ N_XI4/NET1_15 N_XI4/NET1_10 N_XI4/NET1_11 N_XI4/NET1_13 N_XI4/NET1_14
++ N_XI4/NET1_4 N_XI4/NET1_3 PM_NEURON%XI4/NET1
+x_PM_NEURON%XI4/NET9 VSS N_XI4/XI3/MM0_d N_XI4/XI3/MM1_d N_XI4/XI1/MM9_g
++ N_XI4/XI1/MM3_g N_XI4/NET9_18 N_XI4/NET9_20 N_XI4/NET9_21 N_XI4/NET9_15
++ N_XI4/NET9_17 N_XI4/NET9_13 N_XI4/NET9_9 N_XI4/NET9_1 N_XI4/NET9_16
++ N_XI4/NET9_19 N_XI4/NET9_14 N_XI4/NET9_4 N_XI4/NET9_12 N_XI4/NET9_3
++ N_XI4/NET9_11 N_XI4/NET9_10 PM_NEURON%XI4/NET9
+x_PM_NEURON%XI4/XI1/NET40 VSS N_XI4/XI1/MM8_d N_XI4/XI1/MM7_d N_XI4/XI1/MM6_s
++ N_XI4/XI1/MM9_s N_XI4/XI1/MM5_s N_XI4/XI1/NET40_10 N_XI4/XI1/NET40_13
++ N_XI4/XI1/NET40_1 N_XI4/XI1/NET40_11 N_XI4/XI1/NET40_2 N_XI4/XI1/NET40_12
++ N_XI4/XI1/NET40_3 PM_NEURON%XI4/XI1/NET40
+x_PM_NEURON%XI4/XI1/NET42 VSS N_XI4/XI1/MM1_d N_XI4/XI1/MM2_s N_XI4/XI1/NET42_3
++ N_XI4/XI1/NET42_1 PM_NEURON%XI4/XI1/NET42
+x_PM_NEURON%XI4/XI1/NET9 VSS N_XI4/XI1/MM4_s N_XI4/XI1/MM3_d N_XI4/XI1/NET9_3
++ N_XI4/XI1/NET9_1 PM_NEURON%XI4/XI1/NET9
+x_PM_NEURON%XI4/XI1/NET39 VSS N_XI4/XI1/MM3_s N_XI4/XI1/MM0_d N_XI4/XI1/NET39_3
++ N_XI4/XI1/NET39_1 PM_NEURON%XI4/XI1/NET39
+x_PM_NEURON%XI5/XI3/NET35 VSS N_XI5/XI3/MM1_d N_XI5/XI3/MM0_s N_XI5/XI3/NET35_3
++ N_XI5/XI3/NET35_1 PM_NEURON%XI5/XI3/NET35
+x_PM_NEURON%XI5/XI0/NET35 VSS N_XI5/XI0/MM1_d N_XI5/XI0/MM0_s N_XI5/XI0/NET35_3
++ N_XI5/XI0/NET35_1 PM_NEURON%XI5/XI0/NET35
+x_PM_NEURON%XB0 VSS XB0 N_XI5/XI4/MM1_g N_XI5/XI4/MM3_g N_XB0_3 N_XB0_4 N_XB0_1
++ PM_NEURON%XB0
+x_PM_NEURON%XI5/XI4/NET35 VSS N_XI5/XI4/MM1_d N_XI5/XI4/MM0_s N_XI5/XI4/NET35_1
++ N_XI5/XI4/NET35_3 PM_NEURON%XI5/XI4/NET35
+x_PM_NEURON%WB0 VSS WB0 N_XI5/XI4/MM0_g N_XI5/XI4/MM4_g N_WB0_3 N_WB0_1
++ PM_NEURON%WB0
+x_PM_NEURON%Z0 VSS Z0 N_XI4/XI1/MM6_d N_XI4/XI1/MM9_d N_XI4/XI1/MM5_d
++ N_XI4/XI1/MM2_d N_XI4/XI1/MM4_d N_Z0_12 N_Z0_15 N_Z0_1 N_Z0_2 N_Z0_16 N_Z0_10
++ N_Z0_11 N_Z0_17 N_Z0_3 PM_NEURON%Z0
+x_PM_NEURON%XI5/XI2/NET3 VSS N_XI5/XI2/MM2_d N_XI5/XI2/MM1_d N_XI5/XI2/MM0_s
++ N_XI5/XI2/NET3_2 N_XI5/XI2/NET3_8 N_XI5/XI2/NET3_1 N_XI5/XI2/NET3_9
++ N_XI5/XI2/NET3_7 PM_NEURON%XI5/XI2/NET3
+x_PM_NEURON%XI5/NET13 VSS N_XI5/XI0/MM0_d N_XI5/XI2/MM0_g N_XI5/XI2/MM3_g
++ N_XI5/XI0/MM3_d N_XI5/XI0/MM4_d N_XI5/NET13_9 N_XI5/NET13_16 N_XI5/NET13_1
++ N_XI5/NET13_17 N_XI5/NET13_15 N_XI5/NET13_14 N_XI5/NET13_11 N_XI5/NET13_3
++ N_XI5/NET13_10 N_XI5/NET13_4 PM_NEURON%XI5/NET13
+x_PM_NEURON%XI5/XI2/NET17 VSS N_XI5/XI2/MM4_d N_XI5/XI2/MM5_s N_XI5/XI2/NET17_1
++ N_XI5/XI2/NET17_3 PM_NEURON%XI5/XI2/NET17
+x_PM_NEURON%XI5/XI5/NET17 VSS N_XI5/XI5/MM4_d N_XI5/XI5/MM5_s N_XI5/XI5/NET17_1
++ N_XI5/XI5/NET17_3 PM_NEURON%XI5/XI5/NET17
+x_PM_NEURON%R1 VSS N_XI4/XI1/MM6_g N_XI4/XI1/MM4_g N_XI4/XI0/MM1_g
++ N_XI4/XI0/MM0_g N_XI2/XI1/MM5_d N_XI2/XI1/MM8_d N_XI2/XI1/MM2_d
++ N_XI2/XI1/MM3_d N_XI2/XI1/MM4_d N_R1_18 N_R1_27 N_R1_40 N_R1_5 N_R1_17 N_R1_7
++ N_R1_39 N_R1_22 N_R1_6 N_R1_30 N_R1_35 N_R1_32 N_R1_42 N_R1_36 N_R1_29
++ N_R1_41 N_R1_31 N_R1_19 N_R1_28 N_R1_20 N_R1_21 N_R1_16 N_R1_38 N_R1_37
++ N_R1_24 N_R1_1 N_R1_23 N_R1_34 N_R1_14 N_R1_15 N_R1_25 N_R1_2 N_R1_26 N_R1_33
++ PM_NEURON%R1
+x_PM_NEURON%WA1 VSS WA1 N_XI5/XI0/MM0_g N_XI5/XI0/MM4_g N_XI5/XI2/MM2_g
++ N_XI5/XI2/MM4_g N_WA1_2 N_WA1_1 N_WA1_8 N_WA1_5 N_WA1_6 N_WA1_9 PM_NEURON%WA1
+cc_808 WA1 XA1 0.00185763f $X=0.135 $Y=0.151
+x_PM_NEURON%XA1 VSS XA1 N_XI5/XI0/MM1_g N_XI5/XI0/MM3_g N_XI5/XI2/MM1_g
++ N_XI5/XI2/MM5_g N_XA1_6 N_XA1_8 N_XA1_2 N_XA1_9 N_XA1_1 N_XA1_5 PM_NEURON%XA1
+x_PM_NEURON%XB1 VSS XB1 N_XI5/XI3/MM3_g N_XI5/XI3/MM1_g N_XI5/XI5/MM5_g
++ N_XI5/XI5/MM1_g N_XB1_5 N_XB1_7 N_XB1_1 N_XB1_8 N_XB1_9 N_XB1_2 N_XB1_6
++ PM_NEURON%XB1
+x_PM_NEURON%XI2/XI2/NET43 VSS N_XI2/XI2/MM0_d N_XI2/XI2/MM3_s N_XI2/XI2/NET43_3
++ N_XI2/XI2/NET43_1 PM_NEURON%XI2/XI2/NET43
+x_PM_NEURON%XI5/XI5/NET3 VSS N_XI5/XI5/MM2_d N_XI5/XI5/MM1_d N_XI5/XI5/MM0_s
++ N_XI5/XI5/NET3_2 N_XI5/XI5/NET3_9 N_XI5/XI5/NET3_1 N_XI5/XI5/NET3_7
++ N_XI5/XI5/NET3_8 PM_NEURON%XI5/XI5/NET3
+x_PM_NEURON%WB1 VSS WB1 N_XI5/XI3/MM4_g N_XI5/XI3/MM0_g N_XI5/XI5/MM4_g
++ N_XI5/XI5/MM2_g N_WB1_9 N_WB1_8 N_WB1_7 N_WB1_1 N_WB1_2 N_WB1_6 N_WB1_5
++ PM_NEURON%WB1
+x_PM_NEURON%XI5/NET14 VSS N_XI5/XI3/MM0_d N_XI5/XI5/MM3_g N_XI5/XI5/MM0_g
++ N_XI5/XI3/MM3_d N_XI5/XI3/MM4_d N_XI5/NET14_9 N_XI5/NET14_14 N_XI5/NET14_13
++ N_XI5/NET14_1 N_XI5/NET14_16 N_XI5/NET14_17 N_XI5/NET14_15 N_XI5/NET14_11
++ N_XI5/NET14_10 N_XI5/NET14_4 N_XI5/NET14_3 PM_NEURON%XI5/NET14
+x_PM_NEURON%XI2/XI2/NET42 VSS N_XI2/XI2/MM4_d N_XI2/XI2/MM2_s N_XI2/XI2/MM1_d
++ N_XI2/XI2/NET42_7 N_XI2/XI2/NET42_9 N_XI2/XI2/NET42_1 N_XI2/XI2/NET42_8
++ N_XI2/XI2/NET42_2 PM_NEURON%XI2/XI2/NET42
+x_PM_NEURON%XI3/XI2/NET40 VSS N_XI3/XI2/MM6_d N_XI3/XI2/MM5_s N_XI3/XI2/NET40_3
++ N_XI3/XI2/NET40_1 PM_NEURON%XI3/XI2/NET40
+x_PM_NEURON%XI3/XI2/NET3 VSS N_XI3/XI2/MM7_d N_XI3/XI2/MM8_s N_XI3/XI2/MM9_d
++ N_XI3/XI2/NET3_8 N_XI3/XI2/NET3_2 N_XI3/XI2/NET3_9 N_XI3/XI2/NET3_7
++ N_XI3/XI2/NET3_1 PM_NEURON%XI3/XI2/NET3
+x_PM_NEURON%XI2/NET3 VSS N_XI2/XI0/MM0_d N_XI2/XI2/MM4_g N_XI2/XI2/MM7_g
++ N_XI2/XI2/MM0_g N_XI2/XI2/MM6_g N_XI2/XI0/MM1_d N_XI2/XI1/MM7_g
++ N_XI2/XI1/MM7@2_g N_XI2/XI1/MM4_g N_XI2/NET3_24 N_XI2/NET3_32 N_XI2/NET3_18
++ N_XI2/NET3_31 N_XI2/NET3_15 N_XI2/NET3_1 N_XI2/NET3_17 N_XI2/NET3_2
++ N_XI2/NET3_16 N_XI2/NET3_30 N_XI2/NET3_22 N_XI2/NET3_27 N_XI2/NET3_25
++ N_XI2/NET3_21 N_XI2/NET3_28 N_XI2/NET3_29 N_XI2/NET3_4 N_XI2/NET3_9
++ N_XI2/NET3_10 N_XI2/NET3_26 N_XI2/NET3_20 N_XI2/NET3_23 N_XI2/NET3_19
++ N_XI2/NET3_3 PM_NEURON%XI2/NET3
+x_PM_NEURON%NET21 VSS N_XI5/XI5/MM0_d N_XI5/XI5/MM5_d N_XI5/XI5/MM3_d
++ N_XI2/XI1/MM6_g N_XI2/XI1/MM2_g N_XI2/XI2/MM2_g N_XI2/XI2/MM8_g N_NET21_2
++ N_NET21_30 N_NET21_21 N_NET21_29 N_NET21_20 N_NET21_12 N_NET21_26 N_NET21_25
++ N_NET21_11 N_NET21_31 N_NET21_28 N_NET21_23 N_NET21_19 N_NET21_27 N_NET21_22
++ N_NET21_1 N_NET21_18 N_NET21_16 N_NET21_24 N_NET21_14 N_NET21_17 N_NET21_5
++ N_NET21_15 N_NET21_6 N_NET21_13 PM_NEURON%NET21
+x_PM_NEURON%NET6 VSS N_XI5/XI2/MM0_d N_XI5/XI2/MM5_d N_XI5/XI2/MM3_d
++ N_XI2/XI1/MM5_g N_XI2/XI1/MM3_g N_XI2/XI2/MM3_g N_XI2/XI2/MM5_g
++ N_XI2/XI2/MM1_g N_XI2/XI2/MM9_g N_NET6_31 N_NET6_35 N_NET6_29 N_NET6_13
++ N_NET6_34 N_NET6_26 N_NET6_33 N_NET6_2 N_NET6_14 N_NET6_19 N_NET6_24
++ N_NET6_20 N_NET6_25 N_NET6_17 N_NET6_28 N_NET6_21 N_NET6_30 N_NET6_22
++ N_NET6_3 N_NET6_27 N_NET6_32 N_NET6_1 N_NET6_15 N_NET6_23 N_NET6_18 N_NET6_8
++ N_NET6_7 N_NET6_16 PM_NEURON%NET6
+x_PM_NEURON%R2 VSS N_XI2/XI2/MM5_d N_XI2/XI2/MM8_d N_XI2/XI2/MM3_d
++ N_XI2/XI2/MM2_d N_XI4/XI1/MM7_g N_XI4/XI1/MM2_g N_R2_19 N_R2_12 N_R2_21
++ N_R2_16 N_R2_15 N_R2_3 N_R2_14 N_R2_10 N_R2_4 N_R2_11 N_R2_17 N_R2_20 N_R2_1
++ N_R2_18 N_R2_9 PM_NEURON%R2
+x_PM_NEURON%XI2/XI2/NET40 VSS N_XI2/XI2/MM6_d N_XI2/XI2/MM5_s N_XI2/XI2/NET40_3
++ N_XI2/XI2/NET40_1 PM_NEURON%XI2/XI2/NET40
+x_PM_NEURON%XI2/XI2/NET3 VSS N_XI2/XI2/MM7_d N_XI2/XI2/MM8_s N_XI2/XI2/MM9_d
++ N_XI2/XI2/NET3_7 N_XI2/XI2/NET3_9 N_XI2/XI2/NET3_1 N_XI2/XI2/NET3_8
++ N_XI2/XI2/NET3_2 PM_NEURON%XI2/XI2/NET3
+x_PM_NEURON%NET19 VSS N_XI5/XI4/MM0_d N_XI5/XI4/MM3_d N_XI5/XI4/MM4_d
++ N_XI2/XI1/MM9@2_g N_XI2/XI1/MM1_g N_XI2/XI1/MM9_g N_XI3/XI1/MM1_g
++ N_XI3/XI1/MM4_g N_XI3/XI3/MM4_g N_XI3/XI3/MM1_g N_XI3/XI2/MM2_g
++ N_XI3/XI2/MM8_g N_NET19_52 N_NET19_45 N_NET19_37 N_NET19_12 N_NET19_26
++ N_NET19_40 N_NET19_35 N_NET19_18 N_NET19_34 N_NET19_33 N_NET19_36 N_NET19_17
++ N_NET19_44 N_NET19_1 N_NET19_47 N_NET19_11 N_NET19_46 N_NET19_41 N_NET19_51
++ N_NET19_25 N_NET19_24 N_NET19_28 N_NET19_27 N_NET19_32 N_NET19_2 N_NET19_21
++ N_NET19_39 N_NET19_50 N_NET19_38 N_NET19_30 N_NET19_42 N_NET19_31 N_NET19_29
++ N_NET19_48 N_NET19_5 N_NET19_4 N_NET19_3 N_NET19_49 N_NET19_19 N_NET19_20
++ N_NET19_43 N_NET19_23 N_NET19_22 PM_NEURON%NET19
+x_PM_NEURON%NET20 VSS N_XI5/XI1/MM0_d N_XI5/XI1/MM3_d N_XI5/XI1/MM4_d
++ N_XI2/XI1/MM8_g N_XI2/XI1/MM0_g N_XI3/XI1/MM0_g N_XI3/XI1/MM3_g
++ N_XI3/XI3/MM3_g N_XI3/XI3/MM2_g N_XI3/XI2/MM1_g N_XI3/XI2/MM9_g
++ N_XI3/XI2/MM3_g N_XI3/XI2/MM5_g N_NET20_31 N_NET20_46 N_NET20_39 N_NET20_40
++ N_NET20_47 N_NET20_36 N_NET20_37 N_NET20_44 N_NET20_45 N_NET20_35 N_NET20_34
++ N_NET20_32 N_NET20_5 N_NET20_41 N_NET20_3 N_NET20_33 N_NET20_49 N_NET20_4
++ N_NET20_2 N_NET20_42 N_NET20_21 N_NET20_18 N_NET20_50 N_NET20_20 N_NET20_48
++ N_NET20_19 N_NET20_30 N_NET20_38 N_NET20_1 N_NET20_17 N_NET20_43 N_NET20_25
++ N_NET20_27 N_NET20_23 N_NET20_26 N_NET20_12 N_NET20_24 N_NET20_11 N_NET20_28
++ N_NET20_29 N_NET20_22 PM_NEURON%NET20
+x_PM_NEURON%XI3/NET3 VSS N_XI3/XI0/MM0_d N_XI3/XI2/MM4_g N_XI3/XI2/MM7_g
++ N_XI3/XI2/MM0_g N_XI3/XI2/MM6_g N_XI3/XI0/MM1_d N_XI3/XI1/MM2_g
++ N_XI3/XI1/MM5_g N_XI3/XI3/MM5_g N_XI3/XI3/MM0_g N_XI3/NET3_15 N_XI3/NET3_3
++ N_XI3/NET3_30 N_XI3/NET3_23 N_XI3/NET3_20 N_XI3/NET3_26 N_XI3/NET3_29
++ N_XI3/NET3_21 N_XI3/NET3_17 N_XI3/NET3_35 N_XI3/NET3_34 N_XI3/NET3_28
++ N_XI3/NET3_33 N_XI3/NET3_25 N_XI3/NET3_1 N_XI3/NET3_4 N_XI3/NET3_24
++ N_XI3/NET3_31 N_XI3/NET3_18 N_XI3/NET3_16 N_XI3/NET3_10 N_XI3/NET3_27
++ N_XI3/NET3_32 N_XI3/NET3_22 N_XI3/NET3_9 N_XI3/NET3_19 N_XI3/NET3_2
++ PM_NEURON%XI3/NET3
+x_PM_NEURON%V2 VSS N_XI4/XI2/MM1_g N_XI4/XI2/MM0_g N_XI3/XI2/MM3_d
++ N_XI3/XI2/MM2_d N_XI3/XI2/MM5_d N_XI3/XI2/MM8_d N_XI4/XI1/MM5_g
++ N_XI4/XI1/MM0_g N_V2_14 N_V2_16 N_V2_19 N_V2_6 N_V2_28 N_V2_21 N_V2_5 N_V2_18
++ N_V2_13 N_V2_22 N_V2_15 N_V2_20 N_V2_12 N_V2_23 N_V2_32 N_V2_31 N_V2_17
++ N_V2_25 N_V2_29 N_V2_26 N_V2_30 N_V2_2 N_V2_24 N_V2_11 N_V2_27 N_V2_1
++ PM_NEURON%V2
+x_PM_NEURON%XI3/XI2/NET43 VSS N_XI3/XI2/MM0_d N_XI3/XI2/MM3_s N_XI3/XI2/NET43_3
++ N_XI3/XI2/NET43_1 PM_NEURON%XI3/XI2/NET43
+x_PM_NEURON%XI3/XI2/NET42 VSS N_XI3/XI2/MM4_d N_XI3/XI2/MM2_s N_XI3/XI2/MM1_d
++ N_XI3/XI2/NET42_8 N_XI3/XI2/NET42_2 N_XI3/XI2/NET42_9 N_XI3/XI2/NET42_7
++ N_XI3/XI2/NET42_1 PM_NEURON%XI3/XI2/NET42
+x_PM_NEURON%Z2 VSS Z2 N_XI6/MM0_d PM_NEURON%Z2
+x_PM_NEURON%NET1 VSS N_XI7/MM0_d PM_NEURON%NET1
+x_PM_NEURON%B0 VSS B0 N_XI3/XI0/MM1_g N_XI3/XI0/MM0_g N_B0_3 N_B0_5 N_B0_1
++ N_B0_4 PM_NEURON%B0
+x_PM_NEURON%XI2/XI1/NET27 VSS N_XI2/XI1/MM7_d N_XI2/XI1/MM7@2_d N_XI2/XI1/MM9_s
++ N_XI2/XI1/MM9@2_s N_XI2/XI1/MM6_s N_XI2/XI1/NET27_11 N_XI2/XI1/NET27_13
++ N_XI2/XI1/NET27_10 N_XI2/XI1/NET27_1 N_XI2/XI1/NET27_12 N_XI2/XI1/NET27_3
++ N_XI2/XI1/NET27_2 PM_NEURON%XI2/XI1/NET27
+
+
+* End of included file NEURON.pex.netlist.pxi
+.ENDS
+*
+

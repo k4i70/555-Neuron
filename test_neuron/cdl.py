@@ -35,7 +35,7 @@ def leaf_eval(cell, vals):
     """vals: dict pin->0/1 for inputs. Returns output value by connectivity."""
     on = []
     for m in cell['mos']:
-        gv = vals.get(m['g'])
+        gv = {'VDD': 1, 'VSS': 0}.get(m['g'], vals.get(m['g']))   # tie cells
         isn = m['model'].startswith('n')
         if gv is None:
             raise ValueError('gate driven by internal node in %s' % cell['name'])
@@ -59,7 +59,7 @@ def leaf_tables(subs):
     for name, c in subs.items():
         if c['inst'] or not c['mos']:
             continue
-        gates = sorted({m['g'] for m in c['mos']})
+        gates = sorted({m['g'] for m in c['mos']} - {'VDD', 'VSS'})
         outs = [p for p in c['pins'] if p not in gates and p not in ('VDD', 'VSS')]
         assert len(outs) == 1, (name, outs)
         y = outs[0]

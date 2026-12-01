@@ -86,7 +86,7 @@ else:
         sys.exit('no PEX node found for schematic nets: %s' % ', '.join(sorted(bad)))
     inv = 'TB_INV'
     # save only pins + one node per internal net (a full PEX dump would be many GB)
-    nodes = sorted(set(PINS + ['Z0', 'Z1']) | {'src_' + p for p in PINS} | {'mid_' + p for p in PINS}
+    nodes = sorted(set(PINS + [q for q in gsubs['NEURON']['pins'] if q not in PINS + ['VDD', 'VSS']]) | {'src_' + p for p in PINS} | {'mid_' + p for p in PINS}
                    | set(nodemap.values()))
     probes = '\n'.join('.probe tran ' + ' '.join('v(%s)' % n for n in nodes[i:i + 6])
                         for i in range(0, len(nodes), 6))
