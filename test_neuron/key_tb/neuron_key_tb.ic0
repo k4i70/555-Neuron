@@ -1,7 +1,7 @@
 * "simulator" "PrimeSim HSPICE"
 * "version" "Y-2026.03 linux64"
 * "format" "HSP"
-* "rundate" "19:34:40 12/03/2026 "
+* "rundate" "19:41:03 12/03/2026 "
 * "netlist" "neuron_key_tb.sp "
 * "runtitle" "* neuron key-case functional testbench (hspice), vdd = 0.9 v"
 * time =  0.000e+00       
