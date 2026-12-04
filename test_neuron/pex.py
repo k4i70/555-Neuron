@@ -90,3 +90,57 @@ def node_map(gates, info, prefix='xdut'):
         else:
             m[net] = pre + node
     return m, bad
+
+
+def sink_map(gates, info, prefix='xdut'):
+    """PEX gate-terminal nodes of every receiving transistor, so interconnect delay
+    (driver terminal -> receiver gate terminal) can be split from gate delay.
+    Pins are matched by the net the terminal sits on in the extraction, not by device
+    name: LVS may swap logically equivalent inputs (e.g. NAND2 A/B) in the layout.
+    Returns {'<gate path>|<pin>': {'n': [nodes], 'p': [nodes]}} ('xdut.<pex node>')."""
+    pre = prefix + '.'
+    out = {}
+    for g in gates:
+        rel = g['path'][len(pre):].replace('.', '/').lower()
+        terms = []                                     # (gate node, 'n'/'p') of this gate
+        for mos in g['mos']:
+            base = '%s/%s' % (rel, mos['name'].lower())
+            for k, dv in info['dev'].items():          # multi-finger: MM7, MM7@2, ...
+                if k == base or k.startswith(base + '@'):
+                    terms.append((dv['g'], 'n' if mos['model'].startswith('n') else 'p'))
+        for pin, net in g['ins'].items():
+            key = (net[len(pre):] if net.startswith(pre) else net).replace('.', '/').lower()
+            nodes = info['netnodes'].get(key, set())
+            d = {'n': [], 'p': []}
+            for node, typ in terms:
+                if node in nodes:
+                    d[typ].append(pre + node)
+            if d['n'] or d['p']:
+                out['%s|%s' % (g['path'], pin)] = {k: sorted(set(v)) for k, v in d.items()}
+    return out
+
+
+def driver_map(gates, info, prefix='xdut'):
+    """Driver terminals (drain/source on the output net) of every gate, split by type:
+    {'<net>': {'n': [nodes], 'p': [nodes]}}. A rising output starts at the PMOS side,
+    a falling one at the NMOS side; with several in parallel the earliest one to cross
+    is the conducting device."""
+    pre = prefix + '.'
+    m = {}
+    for g in gates:
+        rel = g['path'][len(pre):].replace('.', '/').lower()
+        net = g['out']
+        key = (net[len(pre):] if net.startswith(pre) else net).replace('.', '/').lower()
+        cands = info['netnodes'].get(key, set())
+        d = {'n': set(), 'p': set()}
+        for mos in g['mos']:
+            if g['y'] not in (mos['d'], mos['s']):
+                continue
+            base = '%s/%s' % (rel, mos['name'].lower())
+            for k, dv in info['dev'].items():
+                if k == base or k.startswith(base + '@'):
+                    for term in (dv['d'], dv['s']):
+                        if term in cands:
+                            d['n' if mos['model'].startswith('n') else 'p'].add(pre + term)
+        m[net] = {k: sorted(v) for k, v in d.items()}
+    return m

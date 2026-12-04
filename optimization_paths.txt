@@ -1,5 +1,22 @@
-- [ ] Extra fingers (neuron_text/optimized_fins.txt)
-- [ ] Make nmos all 3 fins
-- [ ] NOR3 6 -> 3 gates
+- [x] Extra fingers (neuron_text/optimized_fins.txt)
+	- More potential for fixes, difficulty in routing and layout at the gate level, also extra area
+- [x] NOR3 6 -> 3 gates
 - [ ] Remove dummy gates
-- [ ] Move pulldown layout into the output stage, saves 1 gate
+	- [ ] Move pulldown layout into the output stage, saves 1 gate
+- [ ] Move net 6 up, move 19 to M3 away from net 20, up and around
+- [x] Remove pulldown entirely
+- [ ] Net 21 remove right side m2 and bring over the top
+
+## More candidates (Dec 3, measured on unoptimized NEURON.pex.netlist, 0.9 V, 3P/2N FO4 load; baseline worst 62.1 ps)
+- [ ] Reroute V2 (UCNT/XI2 MAJI5M -> OUT/XI1.C + OUT/XI2): 0.65 fF, 2/3 coupling (OUT/NET1 0.096 = its own inverted copy -> Miller, NET20 0.075, NET19 0.063)
+	- removing V2 wire C: Z0 fall 62.1 -> 55.1, worst 62.1 -> 59.7 (Z0 rise then limits). 0 area
+- [ ] Reroute R1 (NCNT OAI221 -> OUT/XI1.A + OUT/XI0): 0.85 fF, 70% coupling (XI2/NET3 0.078, NET6 0.075, Z0 0.069)
+	- removing R1 wire C: Z0 rise 60.2 -> 54.8. R1 + V2 + NET20 together: worst 62.1 -> 50.5 (upper bound). C matters, R does not
+- [ ] Re-score extra fingers for delay x area at 0.9 V post-layout (old sweep was 0.7 V schematic, min delay per budget)
+	- ~44 CPP wide -> 1 finger ~2.3% area -> must buy >= ~1.4 ps. OAI221 NMOS 2->3 fins gave 0.2 ps (and loads NET20) -> revert; test dropping OAI221 MM9 2nd finger
+- [ ] Masked sign in FRONT2 so NCNT no longer needs ZA/ZB (logic verified on all 243 inputs)
+	- FRONT2 OAI21 -> NNA = !(net13 & (XA1&WA0 | WA1&XA0)) ("A not negative", 0 when product is 0)
+	- NCNT OAI221 -> R1 = NAND3(NNA, NNB, !B1); R2 = MAJI(NNA, !B1, NNB)
+	- NET20/NET19 lose the OAI221 load (5 of 25 / 22 gate fins); R1 gate gets simpler. ~+2 CPP before dropping OAI221 fingers; needs sim
+- [ ] Split NET20/NET19 fanout: a second FRONT2 NAND2 per operand that drives only UCNT/XI2 (MAJI5M, 10 of 25 fins on NET20, on the worst path)
+	- NAND2 PDN is the 18.4 ps first stage of the worst arc; costs ~2 CPP per copy; needs sim

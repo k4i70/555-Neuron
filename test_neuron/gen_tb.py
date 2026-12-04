@@ -64,7 +64,7 @@ def strip_cdl(text):
     return '\n'.join(re.sub(r'\s/\s+(\S+)\s*$', r' \1', l) if l[:1] in 'Xx' else l
                      for l in text.splitlines() if not l.startswith('.PARAM'))
 
-nodemap, probes = {}, ''
+nodemap, sinks, drivers, probes = {}, {}, {}, ''
 if not PEX:
     subs = C.parse(CDL)
     dut = strip_cdl(open(CDL).read())
@@ -85,9 +85,15 @@ else:
     if bad:
         sys.exit('no PEX node found for schematic nets: %s' % ', '.join(sorted(bad)))
     inv = 'TB_INV'
+    # receiver gate terminals + n/p driver terminals of every net: lets analyze.py split each
+    # stage into interconnect RC (driver terminal -> receiver gate) and gate delay
+    gg = C.flatten_gates(gsubs, C.leaf_tables(gsubs), 'NEURON')
+    sinks = P.sink_map(gg, info)
+    drivers = P.driver_map(gg, info)
     # save only pins + one node per internal net (a full PEX dump would be many GB)
     nodes = sorted(set(PINS + [q for q in gsubs['NEURON']['pins'] if q not in PINS + ['VDD', 'VSS']]) | {'src_' + p for p in PINS} | {'mid_' + p for p in PINS}
-                   | set(nodemap.values()))
+                   | set(nodemap.values()) | {n for d in drivers.values() for v in d.values() for n in v}
+                   | {n for d in sinks.values() for v in d.values() for n in v})
     probes = '\n'.join('.probe tran ' + ' '.join('v(%s)' % n for n in nodes[i:i + 6])
                         for i in range(0, len(nodes), 6))
 
@@ -119,6 +125,6 @@ MM1 OUT IN VDD VDD pmos_rvt w=81.0n l=20n nfin=3
 """
 open('neuron_tb.sp', 'w').write(deck)
 json.dump(dict(vdd=VDD, half=HALF, tr=TR, events=events, ops=OPS, tstop=TSTOP,
-               sim=os.path.abspath(CDL), pex=PEX, nodemap=nodemap),
+               sim=os.path.abspath(CDL), pex=PEX, nodemap=nodemap, sinks=sinks, drivers=drivers),
           open('events.json', 'w'))
-print('events', len(events), 'tstop %.1f ns' % (TSTOP * 1e9), '(PEX, %d probed nets)' % len(nodemap) if PEX else '')
+print('events', len(events), 'tstop %.1f ns' % (TSTOP * 1e9), '(PEX, %d nets, %d receiver nodes)' % (len(nodemap), sum(len(v) for d in sinks.values() for v in d.values())) if PEX else '')

@@ -64,6 +64,8 @@ for i, n in enumerate(hnames):
 for net, node in ev.get('nodemap', {}).items():
     W[net.lower()] = W[node]
 names = list(W)
+SINKS = ev.get('sinks', {})      # '<gate path>|<pin>' -> {'n': [nodes], 'p': [nodes]} (PEX only)
+DRV = ev.get('drivers', {})      # net -> {'n': [...], 'p': [...]} driver terminals (PEX only)
 
 def crossings(v, lvl):
     s = v > lvl
@@ -88,6 +90,13 @@ for g in gates:
 # friendly hierarchical names
 HN = {'xdut.XI0': 'FRONT_A', 'xdut.XI1': 'FRONT_B', 'xdut.XI2': 'NCNT',
       'xdut.XI3': 'UCNT', 'xdut.XI4': 'OUT', 'xdut.XI5': 'FRONT2'}
+def nname(n):
+    """'xdut.XI5.net14' -> 'FRONT2/net14', 'xdut.net20' -> 'net20', 'XA0' -> 'XA0'"""
+    for k, v in HN.items():
+        if n.startswith(k + '.'):
+            return '%s/%s' % (v, n[len(k) + 1:])
+    return n[5:] if n.startswith('xdut.') else n
+
 def gname(g):
     p = g['path']
     for k, v in HN.items():
@@ -124,6 +133,33 @@ def slew(n, tmid, d):
 # ---------------- per-event analysis ----------------
 func_fail, glitches, arcs, paths = [], [], [], []
 stage_stats = defaultdict(list)       # (gate path, pin, 'PUN'/'PDN') -> delays
+wire_stats = defaultdict(list)        # (net, receiver gate path, pin, 'PUN'/'PDN') -> interconnect delays
+
+def first_cross(nodes, a, b):
+    ts = [last_cross(nd, a, b)[0] for nd in nodes if nd in X]
+    ts = [t for t in ts if t is not None]
+    return min(ts) if ts else None
+
+def drv_cross(net, rising, a, b):
+    """Time the net's active driver terminal crosses 50%: PMOS side for a rising net,
+    NMOS side for a falling one (earliest of parallel devices = the conducting one).
+    Top-level inputs are driven by the testbench at the pin."""
+    if net in PINS:
+        return last_cross(net, a, b)[0]
+    d = DRV.get(net)
+    if not d:
+        return None
+    return first_cross(d['p' if rising else 'n'] or d['n'] + d['p'], a, b)
+
+def recv_cross(path, pin, typ, a, b):
+    """Latest 50% crossing in (a, b] over the receiver gate terminals of path|pin;
+    typ 'n' for an output pull-down (NMOS turns on), 'p' for a pull-up."""
+    sk = SINKS.get('%s|%s' % (path, pin))
+    if not sk:
+        return None
+    ts = [last_cross(nd, a, b)[0] for nd in (sk[typ] or sk['n'] + sk['p']) if nd in X]
+    ts = [t for t in ts if t is not None]
+    return max(ts) if ts else None
 prev = (0, 0, 0, 0, 0)
 for (te, st) in events:
     t_end = te + HALF
@@ -161,9 +197,28 @@ for (te, st) in events:
                 if best is None:
                     break
                 net_dir = 'PUN' if dnet > 0 else 'PDN'
+                # split (PEX): interconnect = input net's active driver terminal -> this
+                # gate's transistor gate terminal; gate = gate terminal -> own active driver
+                # terminal; last stage adds the wire from its driver terminal to the Z pin.
+                # The pieces telescope: their sum over a path is pin -> Z exactly.
+                wire = gate_d = owire = None
+                if SINKS:
+                    slack = 5e-12
+                    tout = drv_cross(net, dnet > 0, te, tnet + slack)
+                    tin = drv_cross(best[3], best[1] > 0, te, best[0] + slack)
+                    tr = recv_cross(g['path'], best[2], 'n' if dnet < 0 else 'p', te, tnet + slack)
+                    if None not in (tout, tin, tr):
+                        wire, gate_d = tr - tin, tout - tr
+                        if net == o:
+                            owire = tnet - tout
                 stages.append(dict(gate=gname(g), path=g['path'], cell=g['cell'], pin=best[2],
                                    net=net, dir=net_dir, delay=tnet - best[0],
-                                   slew=slew(net, tnet, dnet)))
+                                   slew=slew(net, tnet, dnet), in_net=best[3], wire=wire,
+                                   gate_d=gate_d, owire=owire))
+                if wire is not None:
+                    wire_stats[(best[3], g['path'], best[2], net_dir)].append(wire)
+                if owire is not None:
+                    wire_stats[(o, o + ' pin', '-', net_dir)].append(owire)
                 stage_stats[(g['path'], best[2], net_dir)].append(tnet - best[0])
                 net, tnet, dnet = best[3], best[0], best[1]
             stages.reverse()
@@ -214,9 +269,14 @@ for i, a in enumerate(uniq[:15]):
     print('#%-2d %6.1f ps  %s %s  (from %s, ops %s: %s -> %s)'
           % (i + 1, a['delay'] * 1e12, a['out'], a['dir'], a['src'], '+'.join(a['ops']), a['frm'], a['to']))
     for s in a['stages']:
-        print('      %-28s pin %-2s %s %5.1f ps  slew %s'
+        split = ''
+        if s.get('wire') is not None:
+            split = '  = wire %4.1f (%s) + gate %4.1f' % (s['wire'] * 1e12, nname(s['in_net']), s['gate_d'] * 1e12)
+            if s.get('owire') is not None:
+                split += ' + wire %4.1f (%s pin)' % (s['owire'] * 1e12, s['net'])
+        print('      %-28s pin %-2s %s %5.1f ps  slew %-5s%s'
               % (s['gate'], s['pin'], s['dir'], s['delay'] * 1e12,
-                 '%.1f' % (s['slew'] * 1e12) if s['slew'] else '-'))
+                 '%.1f' % (s['slew'] * 1e12) if s['slew'] else '-', split))
 
 # per-gate criticality: weighted presence in arcs within 85% of worst
 worst = arcs[0]['delay']
@@ -230,6 +290,54 @@ for a in crit:
 rank = sorted(gc.items(), key=lambda kv: -kv[1][1])
 for (gn, d), (n, tot, mx) in rank[:20]:
     print('  %-28s %s  on %4d arcs  avg %5.1f ps  max %5.1f ps' % (gn, d, n, tot / n * 1e12, mx * 1e12))
+
+def wire_total(a):
+    w = [s['wire'] for s in a['stages']] + [s['owire'] for s in a['stages'] if s.get('owire') is not None]
+    return None if any(x is None for x in w) else sum(w)
+
+net_rank = []
+if SINKS:
+    split = [(a, wire_total(a)) for a in crit]
+    split = [(a, w) for a, w in split if w is not None]
+    if split:
+        a0, w0 = next(((a, w) for a, w in split if a is arcs[0]), split[0])
+        fr = np.array([w / a['delay'] for a, w in split])
+        print('\nInterconnect vs gate delay (PEX: wire = net driver terminal -> receiver transistor gate terminal)')
+        print('  worst arc %.1f ps: interconnect %.1f ps (%.0f%%), gates %.1f ps'
+              % (a0['delay'] * 1e12, w0 * 1e12, 100 * w0 / a0['delay'], (a0['delay'] - w0) * 1e12))
+        print('  arcs >= 85%% of worst (%d): interconnect share mean %.0f%%, min %.0f%%, max %.0f%%'
+              % (len(split), 100 * fr.mean(), 100 * fr.min(), 100 * fr.max()))
+        print('  note: wire RC only; the wire/coupling C also slows the driving gate, which is')
+        print('  counted under gate delay. Use ablate.py on a net for the full routing upper bound.')
+
+    # per net: interconnect delay on critical arcs, and worst over all events
+    nc = defaultdict(lambda: [0, 0.0, 0.0, set()])   # net -> [n crit arcs, sum, max, sinks]
+    for a in crit:
+        for s in a['stages']:
+            for net, w, sink in ((s['in_net'], s.get('wire'), '%s.%s' % (s['gate'].split('(')[0], s['pin'])),
+                                 (s['net'], s.get('owire'), s['net'] + ' pin')):
+                if w is None:
+                    continue
+                v = nc[net]; v[0] += 1; v[1] += w; v[2] = max(v[2], w); v[3].add(sink)
+    wa = defaultdict(float)
+    for (net, p, pin, d), v in wire_stats.items():
+        wa[net] = max(wa[net], max(v))
+    net_rank = sorted(nc.items(), key=lambda kv: -kv[1][2])
+    print('\nSlowest nets: interconnect delay on arcs >= 85%% of worst (%d arcs)' % len(crit))
+    print('  %-16s %6s %8s %8s %9s  %s' % ('net', 'arcs', 'avg ps', 'max ps', 'all max', 'critical sinks'))
+    for net, (n, tot, mx, sk) in net_rank[:15]:
+        print('  %-16s %6d %8.1f %8.1f %9.1f  %s' % (nname(net), n, tot / n * 1e12, mx * 1e12, wa[net] * 1e12,
+                                                   ', '.join(sorted(sk))))
+
+    print('\nInterconnect delay per net -> receiver pin (worst over all events)')
+    rows = defaultdict(lambda: {'PUN': None, 'PDN': None})
+    for (net, p, pin, d), v in wire_stats.items():
+        rows[(net, p, pin)][d] = max(v)
+    for (net, p, pin) in sorted(rows, key=lambda k: -max(x or 0 for x in rows[k].values()))[:25]:
+        r = rows[(net, p, pin)]
+        f = lambda x: '%5.1f' % (x * 1e12) if x is not None else '    -'
+        rcv = '%s pin' % net if pin == '-' else '%s.%s' % (gname(gl[p]).split('(')[0], pin)
+        print('  %-16s -> %-22s rise-out %s  fall-out %s ps' % (nname(net), rcv, f(r['PUN']), f(r['PDN'])))
 
 print('\nPer-gate worst stage delay (all events)')
 gs = defaultdict(lambda: {'PUN': 0, 'PDN': 0})
@@ -245,5 +353,6 @@ json.dump(dict(vdd=VDD, n_events=len(events), func_fail=func_fail, glitches=len(
                arcs_top=arcs[:300], uniq=uniq[:40],
                gate_crit=[(k[0], k[1], v[0], v[1] / v[0], v[2]) for k, v in rank],
                gate_worst={gname(gl[p]): gs[p] for p in gs},
-               per_op={'%s->%s' % k: v for k, v in by.items()}),
+               per_op={'%s->%s' % k: v for k, v in by.items()},
+               net_crit=[(nname(k), v[0], v[1] / v[0], v[2]) for k, v in net_rank]),
           open(rd + '/results.json', 'w'), default=float, indent=1)
