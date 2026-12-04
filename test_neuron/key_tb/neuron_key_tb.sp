@@ -4,7 +4,7 @@
 * Operand encoding (sign-magnitude ternary, <op>1 = sign, <op>0 = magnitude):
 *     0 -> 00     +1 -> 01     -1 -> 11
 * Inputs come from key_vectors.vec (one vector / 500 ps), through 2 INV stages
-* (realistic slews), outputs each drive an FO4 inverter load.
+* (realistic slews), outputs each drive an FO4 load (4x INV, 3-fin PMOS / 2-fin NMOS).
 *
 * case           B  WA XA WB XB   sum  expected Z1Z0  purpose
 * ALL_ZERO       0  0  0  0  0     0   00  reset / all zero
@@ -19,17 +19,18 @@
 * ZERO_TO_MAX   +1 +1 +1 -1 -1    +3   11  Z 00->11 swing
 * Z0F_SETUP     +1 -1  0 +1  0    +1   01  setup
 * Z0_FALL       +1 -1 -1 +1  0    +2   10  XA 0->-1: WORST CASE (Z0 fall, critical path
-*                                           NAND2 -> MAJI5M -> OAI32, 63.6 ps in exhaustive run)
+*                                           NAND2 -> MAJI5M -> OAI32, 62.1 ps in exhaustive run)
 * Z0R_SETUP      0 -1  0 +1 -1    -1   00  setup
-* Z0_RISE        0 -1  0 -1 -1    +1   01  WB +1->-1: worst Z0 rise (62.6 ps)
+* Z0_RISE        0 -1  0 -1 -1    +1   01  WB +1->-1: worst Z0 rise (60.2 ps)
 * Z1R_SETUP     +1 -1  0 -1  0    +1   01  setup
-* Z1_RISE       +1 -1 -1 -1  0    +2   10  XA 0->-1: worst Z1 rise (58.1 ps)
+* Z1_RISE       +1 -1 -1 -1  0    +2   10  XA 0->-1: worst Z1 rise (56.6 ps)
 * Z1_FALL       +1 -1  0 -1  0    +1   01  XA -1->0: Z1 fall
 *
 .option post=1 probe ingold=2 measform=3
 .include "/srv/auto/apps/asap7pdk/2022-fixed/asap7PDK_r1p7/models/hspice/7nm_TT_160803.pm"
 .include "../../NEURON.pex.netlist"
 
+* input driver INV (schematic INV from NEURON_cur.cdl, 3n/3p)
 .SUBCKT TB_INV IN OUT VDD VSS
 MM0 OUT IN VSS VSS nmos_rvt w=81.0n l=20n nfin=3
 MM1 OUT IN VDD VDD pmos_rvt w=81.0n l=20n nfin=3
@@ -63,15 +64,20 @@ xd2_XB1 mid_XB1 XB1 VDD VSS TB_INV
 
 * DUT (PEX port order)
 xdut VSS VDD XA1 XA0 WA1 WA0 WB1 XB1 XB0 WB0 B1 B0 Z0 Z1 Z2 NEURON
-* FO4 load on each output
-xl0_Z0 Z0 lo0_Z0 VDD VSS TB_INV
-xl1_Z0 Z0 lo1_Z0 VDD VSS TB_INV
-xl2_Z0 Z0 lo2_Z0 VDD VSS TB_INV
-xl3_Z0 Z0 lo3_Z0 VDD VSS TB_INV
-xl0_Z1 Z1 lo0_Z1 VDD VSS TB_INV
-xl1_Z1 Z1 lo1_Z1 VDD VSS TB_INV
-xl2_Z1 Z1 lo2_Z1 VDD VSS TB_INV
-xl3_Z1 Z1 lo3_Z1 VDD VSS TB_INV
+* FO4 load on each output: 4x schematic-level INV (PMOS 3 fins, NMOS 2 fins),
+* plain nmos_rvt/pmos_rvt devices, no extracted parasitics
+.SUBCKT TB_LOAD IN OUT VDD VSS
+MM0 OUT IN VSS VSS nmos_rvt w=54.0n l=20n nfin=2
+MM1 OUT IN VDD VDD pmos_rvt w=81.0n l=20n nfin=3
+.ENDS
+xl0_Z0 Z0 lo0_Z0 VDD VSS TB_LOAD
+xl1_Z0 Z0 lo1_Z0 VDD VSS TB_LOAD
+xl2_Z0 Z0 lo2_Z0 VDD VSS TB_LOAD
+xl3_Z0 Z0 lo3_Z0 VDD VSS TB_LOAD
+xl0_Z1 Z1 lo0_Z1 VDD VSS TB_LOAD
+xl1_Z1 Z1 lo1_Z1 VDD VSS TB_LOAD
+xl2_Z1 Z1 lo2_Z1 VDD VSS TB_LOAD
+xl3_Z1 Z1 lo3_Z1 VDD VSS TB_LOAD
 
 .probe tran v(B1) v(B0) v(WA1) v(WA0) v(XA1) v(XA0) v(WB1) v(WB0) v(XB1) v(XB0) v(Z1) v(Z0)
 

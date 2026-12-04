@@ -7,16 +7,16 @@
   this software is strictly prohibited.
   Input File: neuron_key_tb.sp                                                  
   Command line options: /srv/auto/apps/synopsys-2026/hspice/Y-2026.03/hspice/linux64/hspice -i neuron_key_tb.sp -o neuron_key_tb
-  Start time: Thu Dec  3 19:50:54 2026
+  Start time: Thu Dec  3 20:21:14 2026
  lic:  
  lic: FLEXlm: SDK_15.3  
  lic: USER:   agminer              HOSTNAME: linux-2632 
- lic: HOSTID: 7f0101               PID:      419712 
+ lic: HOSTID: 7f0101               PID:      429772 
  lic: Using FLEXlm license file: 
  lic: 27180@synopsys.license.cae.wisc.edu 
  lic: Checkout 1 hspice 
  lic: License/Maintenance for hspice will expire on 23-jan-2027/2024.09 
- lic: 21(in_use)/50(total) FLOATING license(s) on SERVER 27180@synopsys.license.cae.wisc.edu 
+ lic: 1(in_use)/50(total) FLOATING license(s) on SERVER 27180@synopsys.license.cae.wisc.edu 
  lic:   
 1****** PrimeSim HSPICE -- Y-2026.03 linux64 (Feb 26 2026 10510643) ******
  ******  
@@ -47,14 +47,14 @@
        19 xd1_xb1.                        tb_inv             1.00 
        20 xd2_xb1.                        tb_inv             1.00 
        21 xdut.                           neuron             1.00 
-       22 xl0_z0.                         tb_inv             1.00 
-       23 xl1_z0.                         tb_inv             1.00 
-       24 xl2_z0.                         tb_inv             1.00 
-       25 xl3_z0.                         tb_inv             1.00 
-       26 xl0_z1.                         tb_inv             1.00 
-       27 xl1_z1.                         tb_inv             1.00 
-       28 xl2_z1.                         tb_inv             1.00 
-       29 xl3_z1.                         tb_inv             1.00 
+       22 xl0_z0.                         tb_load            1.00 
+       23 xl1_z0.                         tb_load            1.00 
+       24 xl2_z0.                         tb_load            1.00 
+       25 xl3_z0.                         tb_load            1.00 
+       26 xl0_z1.                         tb_load            1.00 
+       27 xl1_z1.                         tb_load            1.00 
+       28 xl2_z1.                         tb_load            1.00 
+       29 xl3_z1.                         tb_load            1.00 
        30 xdut.x_pm_neuron%b1.            pm_neuron%b1       1.00 
        31 xdut.x_pm_neuron%xi2/xi1/net1.  pm_neuron%xi2/xi1/net1
                                                                  1.00 
@@ -2020,10 +2020,10 @@
   Opening plot unit= 15
  file=neuron_key_tb.pa0
 
-  dc   first L1 norm       =  3.246e-13
-  dc   first RF max norm   =  9.176e-05
-  dc   max L1 norm         =  8.302e-11
-  dc   max RF max norm     =  5.717e-02
+  dc   first L1 norm       =  3.243e-13
+  dc   first RF max norm   =  3.405e-04
+  dc   max L1 norm         =  8.014e-11
+  dc   max RF max norm     =  5.708e-02
   Number of refinement used in TRAN= 0
  
 
@@ -2040,9 +2040,9 @@
   Solver for TRAN is                               = HSP_RIGHT
   Number of fill-ins for this solver               = 3710
   Threads count of tran solver                     = 1
-  Test info of hss = wall_time 3.72887e-04, cpu_time 0.00000e+00, ticks 9.954400e+05, NFLOPs= 34002
-  Test info of hspright = wall_time 3.19481e-05, cpu_time 0.00000e+00, ticks 8.090000e+04, NFLOPs= 21855
-  Test info of hspmt = wall_time 5.71728e-05, cpu_time 0.00000e+00, ticks 1.443882e+05, NFLOPs= 4780
+  Test info of hss = wall_time 3.69072e-04, cpu_time 0.00000e+00, ticks 9.855280e+05, NFLOPs= 34002
+  Test info of hspright = wall_time 1.66893e-05, cpu_time 0.00000e+00, ticks 4.111400e+04, NFLOPs= 21855
+  Test info of hspmt = wall_time 4.61578e-05, cpu_time 0.00000e+00, ticks 1.224718e+05, NFLOPs= 4780
  ******  
  * neuron key-case functional testbench (hspice), vdd = 0.9 v
 
@@ -2063,16 +2063,16 @@
  + 0:wb1     = 1.576e-07  0:wb1_src = 0.000e+00  0:xa0     = 1.555e-07
  + 0:xa0_src = 0.000e+00  0:xa1     = 1.566e-07  0:xa1_src = 0.000e+00
  + 0:xb0     = 1.555e-07  0:xb0_src = 0.000e+00  0:xb1     = 1.566e-07
- + 0:xb1_src = 0.000e+00  0:z0      = 9.242e-07  0:z1      = 2.459e-07
+ + 0:xb1_src = 0.000e+00  0:z0      = 9.182e-07  0:z1      = 2.429e-07
  + 0:z2      = 5.887e-09 21:n_xi2/xi= 9.000e-01 21:n_xi2/xi= 3.304e-07
  +21:n_xi2/xi= 9.000e-01 21:n_xi2/xi= 2.087e-07 21:n_xi2/xi= 3.304e-07
  +21:n_xi2/xi= 3.304e-07 21:n_xi2/xi= 3.322e-07 21:n_xi2/xi= 3.350e-07
  +21:n_xi2/xi= 3.378e-07 21:n_xi2/xi= 3.377e-07 21:n_xi2/xi= 3.351e-07
  +21:n_xi2/xi= 2.021e-07 21:n_xi2/xi= 2.087e-07 21:n_xi2/xi= 2.087e-07
  +21:n_xi2/xi= 2.036e-07 21:n_xi5/xi= 3.167e-02 21:n_xi5/xi= 3.167e-02
- +21:n_xi4/xi= 4.539e-07 21:n_xi4/xi= 4.574e-07 21:n_xi4/xi= 4.539e-07
- +21:n_xi4/xi= 4.619e-07 21:n_xi4/xi= 4.619e-07 21:n_xi4/xi= 4.699e-07
- +21:n_xi4/xi= 4.699e-07 21:n_xi4/xi= 3.588e-02 21:n_xi4/xi= 3.588e-02
+ +21:n_xi4/xi= 4.510e-07 21:n_xi4/xi= 4.545e-07 21:n_xi4/xi= 4.510e-07
+ +21:n_xi4/xi= 4.589e-07 21:n_xi4/xi= 4.589e-07 21:n_xi4/xi= 4.669e-07
+ +21:n_xi4/xi= 4.669e-07 21:n_xi4/xi= 3.588e-02 21:n_xi4/xi= 3.588e-02
  +21:n_xi4/xi= 9.000e-01 21:n_xi4/xi= 9.000e-01 21:n_xi5/xi= 3.167e-02
  +21:n_xi5/xi= 3.167e-02 21:n_xi5/xi= 3.167e-02 21:n_xi5/xi= 3.167e-02
  +21:n_xi5/xi= 3.167e-02 21:n_xi5/xi= 3.167e-02 21:n_xi5/xi= 9.000e-01
@@ -2255,19 +2255,19 @@
  +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
  +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
  +21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01 21:n_xi4/ne= 9.000e-01
- +21:n_xi4/xi= 2.409e-07 21:n_xi4/xi= 5.162e-07 21:n_xi4/xi= 9.000e-01
- +21:n_xi4/xi= 5.162e-07 21:n_xi4/xi= 2.408e-07 21:n_xi4/xi= 9.000e-01
- +21:n_xi4/xi= 2.504e-07 21:n_xi4/xi= 9.000e-01 21:n_xi4/xi= 9.000e-01
+ +21:n_xi4/xi= 2.379e-07 21:n_xi4/xi= 5.162e-07 21:n_xi4/xi= 9.000e-01
+ +21:n_xi4/xi= 5.162e-07 21:n_xi4/xi= 2.379e-07 21:n_xi4/xi= 9.000e-01
+ +21:n_xi4/xi= 2.474e-07 21:n_xi4/xi= 9.000e-01 21:n_xi4/xi= 9.000e-01
  +21:n_xi4/xi= 9.000e-01 21:n_xi4/xi= 9.000e-01 21:n_xi4/xi= 9.000e-01
  +21:n_xi4/xi= 1.493e-07 21:n_xi4/xi= 3.588e-02 21:n_xi4/xi= 9.000e-01
- +21:n_xi4/xi= 9.365e-07 21:n_xi4/xi= 1.454e-07 21:n_xi4/xi= 3.588e-02
+ +21:n_xi4/xi= 9.304e-07 21:n_xi4/xi= 1.454e-07 21:n_xi4/xi= 3.588e-02
  +21:n_xi4/xi= 3.588e-02 21:n_xi4/xi= 9.000e-01 21:n_xi4/xi= 9.000e-01
- +21:n_xi4/xi= 9.365e-07 21:n_xi4/xi= 5.162e-07 21:n_xi4/xi= 3.588e-02
- +21:n_xi4/xi= 9.199e-07 21:n_xi4/xi= 1.492e-07 21:n_xi4/xi= 4.699e-07
- +21:n_xi4/xi= 9.121e-07 21:n_xi4/xi= 5.162e-07 21:n_xi4/xi= 4.619e-07
- +21:n_xi4/xi= 4.619e-07 21:n_xi4/xi= 1.454e-07 21:n_xi4/xi= 4.539e-07
- +21:n_xi4/xi= 9.000e-01 21:n_xi4/xi= 9.120e-07 21:n_xi4/xi= 9.000e-01
- +21:n_xi4/xi= 4.699e-07 21:n_xi4/xi= 3.588e-02 21:n_xi4/xi= 3.588e-02
+ +21:n_xi4/xi= 9.304e-07 21:n_xi4/xi= 5.162e-07 21:n_xi4/xi= 3.588e-02
+ +21:n_xi4/xi= 9.139e-07 21:n_xi4/xi= 1.492e-07 21:n_xi4/xi= 4.669e-07
+ +21:n_xi4/xi= 9.062e-07 21:n_xi4/xi= 5.162e-07 21:n_xi4/xi= 4.589e-07
+ +21:n_xi4/xi= 4.589e-07 21:n_xi4/xi= 1.454e-07 21:n_xi4/xi= 4.510e-07
+ +21:n_xi4/xi= 9.000e-01 21:n_xi4/xi= 9.061e-07 21:n_xi4/xi= 9.000e-01
+ +21:n_xi4/xi= 4.669e-07 21:n_xi4/xi= 3.588e-02 21:n_xi4/xi= 3.588e-02
  +21:n_xi4/xi= 9.000e-01 21:n_xi4/xi= 1.493e-07 21:n_xi4/xi= 9.000e-01
  +21:n_xi4/xi= 1.493e-07 21:n_xi4/xi= 9.000e-01 21:n_xi4/xi= 2.087e-06
  +21:n_xi4/xi= 9.000e-01 21:n_xi4/xi= 2.087e-06 21:n_xi4/xi= 9.000e-01
@@ -2304,12 +2304,12 @@
  +21:n_xi5/xi= 9.000e-01 21:n_xi5/xi= 1.567e-07 21:n_xi5/xi= 9.000e-01
  +21:n_xi5/xi= 8.469e-01 21:n_xi5/xi= 8.469e-01 21:n_xi5/xi= 8.469e-01
  +21:n_xi5/xi= 8.469e-01 21:n_xi5/xi= 8.469e-01 21:n_xi6/mm= 5.887e-09
- +21:n_xi7/mm= 5.887e-09 21:n_z0_1  = 9.364e-07 21:n_z0_10 = 9.121e-07
- +21:n_z0_11 = 9.199e-07 21:n_z0_12 = 9.364e-07 21:n_z0_15 = 9.269e-07
- +21:n_z0_16 = 9.155e-07 21:n_z0_17 = 9.208e-07 21:n_z0_2  = 9.121e-07
- +21:n_z0_3  = 9.199e-07 21:n_z1_1  = 2.409e-07 21:n_z1_11 = 2.427e-07
- +21:n_z1_12 = 2.445e-07 21:n_z1_2  = 2.504e-07 21:n_z1_7  = 2.409e-07
- +21:n_z1_8  = 2.504e-07 21:n_z1_9  = 2.482e-07 30:7       = 1.570e-07
+ +21:n_xi7/mm= 5.887e-09 21:n_z0_1  = 9.304e-07 21:n_z0_10 = 9.062e-07
+ +21:n_z0_11 = 9.139e-07 21:n_z0_12 = 9.304e-07 21:n_z0_15 = 9.209e-07
+ +21:n_z0_16 = 9.095e-07 21:n_z0_17 = 9.148e-07 21:n_z0_2  = 9.062e-07
+ +21:n_z0_3  = 9.139e-07 21:n_z1_1  = 2.379e-07 21:n_z1_11 = 2.397e-07
+ +21:n_z1_12 = 2.415e-07 21:n_z1_2  = 2.474e-07 21:n_z1_7  = 2.379e-07
+ +21:n_z1_8  = 2.474e-07 21:n_z1_9  = 2.452e-07 30:7       = 1.570e-07
  +30:8       = 1.570e-07 30:9       = 1.570e-07 30:10      = 1.570e-07
  +30:11      = 1.570e-07 30:14      = 1.569e-07 30:15      = 1.569e-07
  +30:17      = 1.569e-07 30:19      = 1.569e-07 31:5       = 8.640e-01
@@ -2346,12 +2346,12 @@
  +40:70      = 2.081e-06 40:71      = 2.082e-06 40:72      = 2.092e-06
  +40:73      = 2.093e-06 40:74      = 2.094e-06 40:75      = 2.095e-06
  +40:76      = 2.096e-06 40:77      = 2.097e-06 40:78      = 2.097e-06
- +40:84      = 2.101e-06 41:5       = 9.000e-01 42:10      = 2.443e-07
- +42:14      = 2.408e-07 42:17      = 2.430e-07 42:18      = 2.433e-07
- +42:19      = 2.436e-07 42:20      = 2.439e-07 42:21      = 2.449e-07
- +42:22      = 2.459e-07 42:24      = 2.455e-07 42:25      = 2.460e-07
- +42:26      = 2.463e-07 42:27      = 2.474e-07 42:28      = 2.487e-07
- +42:29      = 2.484e-07 43:6       = 1.555e-07 43:7       = 1.555e-07
+ +40:84      = 2.101e-06 41:5       = 9.000e-01 42:10      = 2.413e-07
+ +42:14      = 2.379e-07 42:17      = 2.400e-07 42:18      = 2.403e-07
+ +42:19      = 2.406e-07 42:20      = 2.410e-07 42:21      = 2.419e-07
+ +42:22      = 2.430e-07 42:24      = 2.425e-07 42:25      = 2.430e-07
+ +42:26      = 2.433e-07 42:27      = 2.444e-07 42:28      = 2.457e-07
+ +42:29      = 2.454e-07 43:6       = 1.555e-07 43:7       = 1.555e-07
  +43:8       = 1.555e-07 43:9       = 1.555e-07 43:10      = 1.555e-07
  +43:13      = 1.555e-07 44:6       = 1.565e-07 44:7       = 1.565e-07
  +44:8       = 1.565e-07 44:9       = 1.565e-07 44:10      = 1.565e-07
@@ -2369,27 +2369,27 @@
  +47:46      = 9.000e-01 47:47      = 9.000e-01 47:48      = 9.000e-01
  +47:49      = 9.000e-01 47:50      = 9.000e-01 47:51      = 9.000e-01
  +47:54      = 9.000e-01 47:58      = 9.000e-01 47:59      = 9.000e-01
- +48:14      = 4.539e-07 48:16      = 4.580e-07 48:17      = 4.585e-07
- +48:18      = 4.597e-07 48:19      = 4.608e-07 48:20      = 4.613e-07
- +48:21      = 4.619e-07 48:22      = 4.625e-07 48:23      = 4.630e-07
- +48:24      = 4.636e-07 48:25      = 4.638e-07 48:26      = 4.644e-07
- +48:27      = 4.653e-07 48:28      = 4.659e-07 48:29      = 4.664e-07
- +48:31      = 4.619e-07 48:35      = 4.699e-07 49:5       = 3.588e-02
+ +48:14      = 4.510e-07 48:16      = 4.550e-07 48:17      = 4.556e-07
+ +48:18      = 4.567e-07 48:19      = 4.578e-07 48:20      = 4.584e-07
+ +48:21      = 4.589e-07 48:22      = 4.595e-07 48:23      = 4.601e-07
+ +48:24      = 4.606e-07 48:25      = 4.608e-07 48:26      = 4.614e-07
+ +48:27      = 4.623e-07 48:28      = 4.629e-07 48:29      = 4.634e-07
+ +48:31      = 4.589e-07 48:35      = 4.669e-07 49:5       = 3.588e-02
  +50:5       = 3.588e-02 51:5       = 9.000e-01 52:5       = 3.167e-02
  +53:5       = 3.167e-02 54:6       = 1.555e-07 54:7       = 1.555e-07
  +54:8       = 1.555e-07 54:9       = 1.555e-07 54:10      = 1.555e-07
  +54:14      = 1.555e-07 54:15      = 1.555e-07 55:5       = 3.167e-02
  +56:6       = 1.565e-07 56:7       = 1.565e-07 56:8       = 1.565e-07
  +56:9       = 1.565e-07 56:10      = 1.565e-07 56:11      = 1.565e-07
- +56:14      = 1.564e-07 57:13      = 9.203e-07 57:14      = 9.263e-07
- +57:19      = 9.121e-07 57:22      = 9.169e-07 57:23      = 9.182e-07
- +57:24      = 9.188e-07 57:25      = 9.193e-07 57:26      = 9.199e-07
- +57:27      = 9.215e-07 57:28      = 9.227e-07 57:29      = 9.236e-07
- +57:30      = 9.239e-07 57:32      = 9.244e-07 57:33      = 9.247e-07
- +57:34      = 9.251e-07 57:35      = 9.259e-07 57:38      = 9.278e-07
- +57:39      = 9.283e-07 57:40      = 9.290e-07 57:41      = 9.299e-07
- +57:42      = 9.308e-07 57:43      = 9.315e-07 57:44      = 9.321e-07
- +57:45      = 9.326e-07 57:46      = 9.331e-07 57:48      = 9.364e-07
+ +56:14      = 1.564e-07 57:13      = 9.143e-07 57:14      = 9.203e-07
+ +57:19      = 9.061e-07 57:22      = 9.110e-07 57:23      = 9.122e-07
+ +57:24      = 9.128e-07 57:25      = 9.133e-07 57:26      = 9.139e-07
+ +57:27      = 9.155e-07 57:28      = 9.167e-07 57:29      = 9.176e-07
+ +57:30      = 9.179e-07 57:32      = 9.184e-07 57:33      = 9.187e-07
+ +57:34      = 9.191e-07 57:35      = 9.198e-07 57:38      = 9.218e-07
+ +57:39      = 9.223e-07 57:40      = 9.230e-07 57:41      = 9.239e-07
+ +57:42      = 9.248e-07 57:43      = 9.255e-07 57:44      = 9.260e-07
+ +57:45      = 9.266e-07 57:46      = 9.271e-07 57:48      = 9.304e-07
  +58:10      = 8.469e-01 58:12      = 8.469e-01 58:13      = 8.469e-01
  +58:14      = 8.469e-01 58:15      = 8.469e-01 58:16      = 8.469e-01
  +58:17      = 8.469e-01 58:19      = 8.469e-01 59:12      = 9.000e-01
@@ -2635,47 +2635,47 @@
  * neuron key-case functional testbench (hspice), vdd = 0.9 v
 
  ****** transient analysis tnom=  25.000 temp=  25.000 ******
- z0_all_zero= 9.2419e-07
- z1_all_zero= 2.4589e-07
- z0_bias_pos= 9.0033e-01
- z1_bias_pos= 6.1614e-06
- z0_bias_neg= 6.0357e-06
- z1_bias_neg= 6.4018e-06
- z0_zero_weight= 5.0764e-05
- z1_zero_weight= 1.0079e-05
- z0_one_product= 9.0007e-01
- z1_one_product= 2.9172e-06
- z0_neg_times_neg= 1.5220e-04
- z1_neg_times_neg= 9.0002e-01
- z0_max_out= 8.9992e-01
+ z0_all_zero= 9.1816e-07
+ z1_all_zero= 2.4291e-07
+ z0_bias_pos= 8.9968e-01
+ z1_bias_pos=-7.5071e-06
+ z0_bias_neg= 2.3268e-04
+ z1_bias_neg= 1.4367e-05
+ z0_zero_weight= 6.8663e-05
+ z1_zero_weight= 2.4762e-07
+ z0_one_product= 9.0038e-01
+ z1_one_product= 4.1417e-06
+ z0_neg_times_neg= 1.4826e-04
+ z1_neg_times_neg= 9.0000e-01
+ z0_max_out= 8.9991e-01
  z1_max_out= 9.0000e-01
- z0_min_sum= 1.2201e-05
- z1_min_sum= 2.1722e-05
- z0_cancel= 4.8002e-05
- z1_cancel= 1.0482e-05
+ z0_min_sum= 2.1298e-05
+ z1_min_sum= 7.2587e-05
+ z0_cancel= 4.9775e-05
+ z1_cancel= 1.0527e-05
  z0_zero_to_max= 8.9991e-01
- z1_zero_to_max= 9.0000e-01
+ z1_zero_to_max= 9.0001e-01
  z0_z0f_setup= 9.0000e-01
- z1_z0f_setup= 1.8851e-07
- z0_z0_fall= 1.7129e-04
- z1_z0_fall= 8.9978e-01
- z0_z0r_setup=-1.6708e-07
- z1_z0r_setup= 2.9907e-06
- z0_z0_rise= 8.9963e-01
- z1_z0_rise=-8.0057e-06
+ z1_z0f_setup= 7.2231e-06
+ z0_z0_fall= 1.6315e-04
+ z1_z0_fall= 9.0000e-01
+ z0_z0r_setup=-3.4979e-07
+ z1_z0r_setup=-8.8287e-06
+ z0_z0_rise= 9.0042e-01
+ z1_z0_rise= 1.0833e-05
  z0_z1r_setup= 9.0002e-01
- z1_z1r_setup= 3.0068e-07
- z0_z1_rise= 7.7683e-05
- z1_z1_rise= 8.9975e-01
+ z1_z1r_setup= 7.7159e-07
+ z0_z1_rise= 2.0944e-04
+ z1_z1_rise= 8.9993e-01
  z0_z1_fall= 9.0000e-01
- z1_z1_fall=-1.1470e-05
- tpd_z0_fall= 6.3528e-11  targ= 5.5742e-09   trig= 5.5106e-09
- tpd_z0_fall_z1rise= 5.7411e-11  targ= 5.5680e-09   trig= 5.5106e-09
- tpd_z0_rise= 6.2823e-11  targ= 6.5749e-09   trig= 6.5121e-09
- tpd_z1_rise= 5.8091e-11  targ= 7.5687e-09   trig= 7.5106e-09
- tpd_z1_rise_z0fall= 6.2191e-11  targ= 7.5728e-09   trig= 7.5106e-09
- tpd_z1_fall= 4.2981e-11  targ= 8.0537e-09   trig= 8.0108e-09
- tpd_z1_fall_z0rise= 4.8053e-11  targ= 8.0588e-09   trig= 8.0108e-09
+ z1_z1_fall= 3.6784e-06
+ tpd_z0_fall= 6.2118e-11  targ= 5.5728e-09   trig= 5.5106e-09
+ tpd_z0_fall_z1rise= 5.5984e-11  targ= 5.5666e-09   trig= 5.5106e-09
+ tpd_z0_rise= 5.9596e-11  targ= 6.5717e-09   trig= 6.5121e-09
+ tpd_z1_rise= 5.6866e-11  targ= 7.5675e-09   trig= 7.5106e-09
+ tpd_z1_rise_z0fall= 6.0642e-11  targ= 7.5713e-09   trig= 7.5106e-09
+ tpd_z1_fall= 4.2277e-11  targ= 8.0530e-09   trig= 8.0108e-09
+ tpd_z1_fall_z0rise= 4.5457e-11  targ= 8.0562e-09   trig= 8.0108e-09
 
           ***** job concluded
  ******  
@@ -2686,13 +2686,13 @@
  ******  Machine Information  ******
  CPU:
  model name	: Intel(R) Core(TM) i5-14600
- cpu MHz	: 800.000
+ cpu MHz	: 4909.755
  CPU(s)		: 20
   
  OS:
  Linux version 6.12.118+deb13-amd64 (debian-kernel@lists.debian.org) (x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP PREEMPT_DYNAMIC Debian 6.12.118-1 (2026-11-20)
 
- System loadavg : 1.52 0.84 0.63 4/2318 419785
+ System loadavg : 1.51 0.82 0.55 3/2395 429787
 
 
   ******  PrimeSim HSPICE Threads Information  ******
@@ -2717,20 +2717,20 @@
   ******  Runtime Statistics (seconds)  ******
 
   analysis           time    # points   tot. iter  conv.iter
-  op point           0.06           1          74
-  transient          0.51        8501        2392         838 rev=        16
-  readin             0.05
+  op point           0.07           1          74
+  transient          0.49        8501        2358         831 rev=        16
+  readin             0.06
   errchk             0.02
-  setup              0.04
+  setup              0.02
   output             0.00
 
 
-           peak memory used        494.31 megabytes
-           total cpu time            0.68 seconds
-           total elapsed time        0.73 seconds
-           job started at     19:50:54 12/03/2026
-           job ended   at     19:50:54 12/03/2026
-           job total runtime         0.73 seconds
+           peak memory used        496.88 megabytes
+           total cpu time            0.66 seconds
+           total elapsed time        0.72 seconds
+           job started at     20:21:14 12/03/2026
+           job ended   at     20:21:14 12/03/2026
+           job total runtime         0.72 seconds
 
 
  lic: Release hspice token(s) 

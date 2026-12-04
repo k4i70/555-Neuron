@@ -106,8 +106,13 @@ vss VSS 0 0
 
 * DUT pins connected by name (PEX and schematic port orders differ)
 xdut {' '.join(ports)} NEURON
-* FO4 load on each output
-{chr(10).join(f'xl{i}_{o} {o} lo{i}_{o} VDD VSS {inv}' for o in ('Z0','Z1') for i in range(4))}
+* FO4 load on each output: 4x schematic-level INV (PMOS 3 fins, NMOS 2 fins),
+* plain nmos_rvt/pmos_rvt devices, no extracted parasitics
+.SUBCKT TB_LOAD IN OUT VDD VSS
+MM0 OUT IN VSS VSS nmos_rvt w=54.0n l=20n nfin=2
+MM1 OUT IN VDD VDD pmos_rvt w=81.0n l=20n nfin=3
+.ENDS
+{chr(10).join(f'xl{i}_{o} {o} lo{i}_{o} VDD VSS TB_LOAD' for o in ('Z0','Z1') for i in range(4))}
 {probes}
 .tran 1p {TSTOP*1e12:.0f}p
 .end
