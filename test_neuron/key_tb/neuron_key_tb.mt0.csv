@@ -1,0 +1,5 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='Y-2026.03 linux64' PARAM_COUNT=0
+$OPTION MEASFORM=3
+.TITLE '* neuron key-case functional testbench (hspice), vdd = 0.9 v'
+z0_c0,z1_c0,z0_c1,z1_c1,z0_c2,z1_c2,z0_c3,z1_c3,z0_c4,z1_c4,z0_c5,z1_c5,z0_c6,z1_c6,z0_c7,z1_c7,z0_c8,z1_c8,z0_c9,z1_c9,z0_w1a,z1_w1a,z0_w1b,z1_w1b,z0_w2a,z1_w2a,z0_w2b,z1_w2b,z0_w3a,z1_w3a,z0_w3b,z1_w3b,z0_w3c,z1_w3c,tpd_w1b_z0fall,tpd_w1b_z1rise,tpd_w2b_z0rise,tpd_w3b_z1rise,tpd_w3b_z0fall,tpd_w3c_z1fall,tpd_w3c_z0rise,temper,alter#
+ 9.242e-07, 2.459e-07, 9.003e-01, 6.161e-06, 6.036e-06, 6.402e-06, 5.076e-05, 1.008e-05, 9.001e-01, 2.917e-06, 1.522e-04, 9.000e-01, 8.999e-01, 9.000e-01, 1.220e-05, 2.172e-05, 4.800e-05, 1.048e-05, 8.999e-01, 9.000e-01, 9.000e-01, 1.885e-07, 1.713e-04, 8.998e-01,-1.671e-07, 2.991e-06, 8.996e-01,-8.006e-06, 9.000e-01, 3.007e-07, 7.768e-05, 8.998e-01, 9.000e-01,-1.147e-05, 6.353e-11, 5.741e-11, 6.282e-11, 5.809e-11, 6.219e-11, 4.298e-11, 4.805e-11, 2.500e+01,1
