@@ -13,8 +13,8 @@ CASES = [
     ('MIN_SUM',  -1, +1, -1, -1, +1, 'minimum sum, Z 11->00'),
     ('CANCEL',  +1, +1, -1,  0,  0, 'exact cancellation'),
     ('ZERO_TO_MAX',  +1, +1, +1, -1, -1, 'Z 00->11'),
-    ('WC_SETUP', +1, -1,  0, +1,  0, 'setup'),
-    ('WORST_CASE', +1, -1, -1, +1,  0, 'WORST CASE: XA 0->-1'),
+    ('Z0F_SETUP', +1, -1,  0, +1,  0, 'setup'),
+    ('Z0_FALL', +1, -1, -1, +1,  0, 'WORST CASE (slowest arc): Z0 fall, XA 0->-1'),
     ('Z0R_SETUP',  0, -1,  0, +1, -1, 'setup'),
     ('Z0_RISE',  0, -1,  0, -1, -1, 'worst Z0 rise: WB +1->-1'),
     ('Z1R_SETUP', +1, -1,  0, -1,  0, 'setup'),
@@ -41,4 +41,4 @@ print('\n%d/%d cases pass\n' % (len(CASES) - fails, len(CASES)))
 print('Propagation delays (DUT input pin 50% -> output 50%):')
 for k, v in m.items():
     if k.startswith('tpd_'):
-        print('  %-18s %6.1f ps' % (k[4:], v * 1e12))
+        print('  %-18s %6.1f ps%s' % (k[4:], v * 1e12, '   <-- WORST CASE' if k == 'tpd_z0_fall' else ''))

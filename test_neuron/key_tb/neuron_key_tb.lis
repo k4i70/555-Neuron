@@ -7,16 +7,16 @@
   this software is strictly prohibited.
   Input File: neuron_key_tb.sp                                                  
   Command line options: /srv/auto/apps/synopsys-2026/hspice/Y-2026.03/hspice/linux64/hspice -i neuron_key_tb.sp -o neuron_key_tb
-  Start time: Thu Dec  3 19:41:03 2026
+  Start time: Thu Dec  3 19:50:54 2026
  lic:  
  lic: FLEXlm: SDK_15.3  
  lic: USER:   agminer              HOSTNAME: linux-2632 
- lic: HOSTID: 7f0101               PID:      400605 
+ lic: HOSTID: 7f0101               PID:      419712 
  lic: Using FLEXlm license file: 
  lic: 27180@synopsys.license.cae.wisc.edu 
  lic: Checkout 1 hspice 
  lic: License/Maintenance for hspice will expire on 23-jan-2027/2024.09 
- lic: 1(in_use)/50(total) FLOATING license(s) on SERVER 27180@synopsys.license.cae.wisc.edu 
+ lic: 21(in_use)/50(total) FLOATING license(s) on SERVER 27180@synopsys.license.cae.wisc.edu 
  lic:   
 1****** PrimeSim HSPICE -- Y-2026.03 linux64 (Feb 26 2026 10510643) ******
  ******  
@@ -2040,9 +2040,9 @@
   Solver for TRAN is                               = HSP_RIGHT
   Number of fill-ins for this solver               = 3710
   Threads count of tran solver                     = 1
-  Test info of hss = wall_time 3.70026e-04, cpu_time 0.00000e+00, ticks 9.857900e+05, NFLOPs= 34002
-  Test info of hspright = wall_time 1.59740e-05, cpu_time 0.00000e+00, ticks 4.034200e+04, NFLOPs= 21855
-  Test info of hspmt = wall_time 4.72069e-05, cpu_time 0.00000e+00, ticks 1.262140e+05, NFLOPs= 4780
+  Test info of hss = wall_time 3.72887e-04, cpu_time 0.00000e+00, ticks 9.954400e+05, NFLOPs= 34002
+  Test info of hspright = wall_time 3.19481e-05, cpu_time 0.00000e+00, ticks 8.090000e+04, NFLOPs= 21855
+  Test info of hspmt = wall_time 5.71728e-05, cpu_time 0.00000e+00, ticks 1.443882e+05, NFLOPs= 4780
  ******  
  * neuron key-case functional testbench (hspice), vdd = 0.9 v
 
@@ -2655,10 +2655,10 @@
  z1_cancel= 1.0482e-05
  z0_zero_to_max= 8.9991e-01
  z1_zero_to_max= 9.0000e-01
- z0_wc_setup= 9.0000e-01
- z1_wc_setup= 1.8851e-07
- z0_worst_case= 1.7129e-04
- z1_worst_case= 8.9978e-01
+ z0_z0f_setup= 9.0000e-01
+ z1_z0f_setup= 1.8851e-07
+ z0_z0_fall= 1.7129e-04
+ z1_z0_fall= 8.9978e-01
  z0_z0r_setup=-1.6708e-07
  z1_z0r_setup= 2.9907e-06
  z0_z0_rise= 8.9963e-01
@@ -2669,8 +2669,8 @@
  z1_z1_rise= 8.9975e-01
  z0_z1_fall= 9.0000e-01
  z1_z1_fall=-1.1470e-05
- tpd_worst_case_z0fall= 6.3528e-11  targ= 5.5742e-09   trig= 5.5106e-09
- tpd_worst_case_z1rise= 5.7411e-11  targ= 5.5680e-09   trig= 5.5106e-09
+ tpd_z0_fall= 6.3528e-11  targ= 5.5742e-09   trig= 5.5106e-09
+ tpd_z0_fall_z1rise= 5.7411e-11  targ= 5.5680e-09   trig= 5.5106e-09
  tpd_z0_rise= 6.2823e-11  targ= 6.5749e-09   trig= 6.5121e-09
  tpd_z1_rise= 5.8091e-11  targ= 7.5687e-09   trig= 7.5106e-09
  tpd_z1_rise_z0fall= 6.2191e-11  targ= 7.5728e-09   trig= 7.5106e-09
@@ -2686,13 +2686,13 @@
  ******  Machine Information  ******
  CPU:
  model name	: Intel(R) Core(TM) i5-14600
- cpu MHz	: 4812.239
+ cpu MHz	: 800.000
  CPU(s)		: 20
   
  OS:
  Linux version 6.12.118+deb13-amd64 (debian-kernel@lists.debian.org) (x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP PREEMPT_DYNAMIC Debian 6.12.118-1 (2026-11-20)
 
- System loadavg : 0.74 0.72 0.54 5/2200 400610
+ System loadavg : 1.52 0.84 0.63 4/2318 419785
 
 
   ******  PrimeSim HSPICE Threads Information  ******
@@ -2719,19 +2719,19 @@
   analysis           time    # points   tot. iter  conv.iter
   op point           0.06           1          74
   transient          0.51        8501        2392         838 rev=        16
-  readin             0.07
+  readin             0.05
   errchk             0.02
-  setup              0.03
+  setup              0.04
   output             0.00
 
 
-           peak memory used        494.34 megabytes
+           peak memory used        494.31 megabytes
            total cpu time            0.68 seconds
-           total elapsed time        0.75 seconds
-           job started at     19:41:03 12/03/2026
-           job ended   at     19:41:04 12/03/2026
-           job total runtime         0.75 seconds
+           total elapsed time        0.73 seconds
+           job started at     19:50:54 12/03/2026
+           job ended   at     19:50:54 12/03/2026
+           job total runtime         0.73 seconds
 
 
  lic: Release hspice token(s) 
- lic: total license checkout elapse time:        0.05(s)
+ lic: total license checkout elapse time:        0.04(s)

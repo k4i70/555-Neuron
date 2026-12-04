@@ -17,8 +17,8 @@
 * MIN_SUM       -1 +1 -1 -1 +1    -3   00  minimum sum, every input toggles, Z 11->00
 * CANCEL        +1 +1 -1  0  0     0   00  exact cancellation
 * ZERO_TO_MAX   +1 +1 +1 -1 -1    +3   11  Z 00->11 swing
-* WC_SETUP      +1 -1  0 +1  0    +1   01  setup
-* WORST_CASE    +1 -1 -1 +1  0    +2   10  XA 0->-1: WORST CASE (Z0 fall, critical path
+* Z0F_SETUP     +1 -1  0 +1  0    +1   01  setup
+* Z0_FALL       +1 -1 -1 +1  0    +2   10  XA 0->-1: WORST CASE (Z0 fall, critical path
 *                                           NAND2 -> MAJI5M -> OAI32, 63.6 ps in exhaustive run)
 * Z0R_SETUP      0 -1  0 +1 -1    -1   00  setup
 * Z0_RISE        0 -1  0 -1 -1    +1   01  WB +1->-1: worst Z0 rise (62.6 ps)
@@ -96,10 +96,10 @@ xl3_Z1 Z1 lo3_Z1 VDD VSS TB_INV
 .meas tran z1_CANCEL   find v(z1) at=4490p
 .meas tran z0_ZERO_TO_MAX   find v(z0) at=4990p
 .meas tran z1_ZERO_TO_MAX   find v(z1) at=4990p
-.meas tran z0_WC_SETUP  find v(z0) at=5490p
-.meas tran z1_WC_SETUP  find v(z1) at=5490p
-.meas tran z0_WORST_CASE  find v(z0) at=5990p
-.meas tran z1_WORST_CASE  find v(z1) at=5990p
+.meas tran z0_Z0F_SETUP  find v(z0) at=5490p
+.meas tran z1_Z0F_SETUP  find v(z1) at=5490p
+.meas tran z0_Z0_FALL  find v(z0) at=5990p
+.meas tran z1_Z0_FALL  find v(z1) at=5990p
 .meas tran z0_Z0R_SETUP  find v(z0) at=6490p
 .meas tran z1_Z0R_SETUP  find v(z1) at=6490p
 .meas tran z0_Z0_RISE  find v(z0) at=6990p
@@ -112,9 +112,9 @@ xl3_Z1 Z1 lo3_Z1 VDD VSS TB_INV
 .meas tran z1_Z1_FALL  find v(z1) at=8490p
 
 * ---- propagation delays (DUT input pin 50% -> output 50%) ----
-* worst case: WORST_CASE, XA0 rises at ~5.5 ns
-.meas tran tpd_worst_case_z0fall trig v(xa0) val=0.45 td=5400p rise=1 targ v(z0) val=0.45 td=5400p fall=1
-.meas tran tpd_worst_case_z1rise trig v(xa0) val=0.45 td=5400p rise=1 targ v(z1) val=0.45 td=5400p rise=1
+* worst case: Z0_FALL, XA0 rises at ~5.5 ns
+.meas tran tpd_z0_fall trig v(xa0) val=0.45 td=5400p rise=1 targ v(z0) val=0.45 td=5400p fall=1
+.meas tran tpd_z0_fall_z1rise trig v(xa0) val=0.45 td=5400p rise=1 targ v(z1) val=0.45 td=5400p rise=1
 .meas tran tpd_z0_rise trig v(wb1) val=0.45 td=6400p rise=1 targ v(z0) val=0.45 td=6400p rise=1
 .meas tran tpd_z1_rise trig v(xa0) val=0.45 td=7400p rise=1 targ v(z1) val=0.45 td=7400p rise=1
 .meas tran tpd_z1_rise_z0fall trig v(xa0) val=0.45 td=7400p rise=1 targ v(z0) val=0.45 td=7400p fall=1
